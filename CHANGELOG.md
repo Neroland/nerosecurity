@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.2]
+
+### Changed
+
+- Build: every Gradle script is now Kotlin DSL (`settings.gradle.kts`, `stonecutter.gradle.kts` and each loader's `build.gradle.kts`). The conversion is one to one: the jars, their contents and the build tasks are unchanged. The inert root `build.gradle` is now an inert `build.gradle.kts`, kept so Dependabot still finds the Gradle project.
+
 ## [0.8.1]
 
 - Fabric supports Minecraft 1.20 through 1.20.6. Forge supports 1.20 through 1.20.4 and 1.20.6. NeoForge supports 1.20.4 through 1.20.6, with the Forge jar for legacy NeoForge 1.20.1.

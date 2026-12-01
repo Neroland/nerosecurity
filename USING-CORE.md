@@ -10,7 +10,7 @@ the loader with a clear message instead of failing later with a missing-method e
 
 Core is a published Maven artifact, never bundled into the NeroSecurity jar:
 `za.co.neroland.nerolandcore:nerolandcore-<loader>-<mc>:<nerolandcore_version>`, with the version set
-once in `gradle.properties` (`nerolandcore_version`). `stonecutter.gradle` resolves it from:
+once in `gradle.properties` (`nerolandcore_version`). `stonecutter.gradle.kts` resolves it from:
 
 1. `mavenLocal()` first — run Core's own `publishToMavenLocal` to build against a local Core.
 2. GitHub Packages (`https://maven.pkg.github.com/Neroland/neroland-core`), for CI and fresh clones.
