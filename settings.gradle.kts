@@ -12,7 +12,7 @@ pluginManagement {
         id("net.neoforged.moddev") version "2.0.148"     // common (NeoForm) + neoforge
         id("net.fabricmc.fabric-loom") version "1.18.4" // fabric — 1.17 handles de-obf 26.x (omit mappings)
         id("net.fabricmc.fabric-loom-remap") version "1.18.4" // fabric on obfuscated 1.21.x (Mojang mappings + remapJar)
-        id("net.minecraftforge.gradle") version "7.0.40" // forge — FG 7 handles de-obf 26.x
+        id("net.minecraftforge.gradle") version "7.0.41" // forge — FG 7 handles de-obf 26.x
         id("net.minecraftforge.renamer") version "1.1.8"
         id("net.minecraftforge.jarjar") version "0.2.3"  // forge Jar-in-Jar dependencies
         id("dev.kikugie.stonecutter") version "0.10"    // version axis (per-MC nodes)
