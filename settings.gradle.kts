@@ -9,7 +9,7 @@ pluginManagement {
     // Plugin versions are declared here so each module applies them by id only.
     plugins {
         id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-        id("net.neoforged.moddev") version "2.0.148"     // common (NeoForm) + neoforge
+        id("net.neoforged.moddev") version "2.0.149"     // common (NeoForm) + neoforge
         id("net.fabricmc.fabric-loom") version "1.18.4" // fabric — 1.17 handles de-obf 26.x (omit mappings)
         id("net.fabricmc.fabric-loom-remap") version "1.18.4" // fabric on obfuscated 1.21.x (Mojang mappings + remapJar)
         id("net.minecraftforge.gradle") version "7.0.40" // forge — FG 7 handles de-obf 26.x
