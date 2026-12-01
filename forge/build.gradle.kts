@@ -25,6 +25,8 @@ fun rootPropOrNull(name: String): String? = rootProject.findProperty(name)?.toSt
 
 // MC version comes from the Stonecutter node (e.g. :forge:26.1.2), not a global property.
 val mc: String = stonecutter.current.version
+// A cell neroeconomy has no build for compiles against a neighbouring line (neroeconomy_mc_* in gradle.properties).
+val neroeconomyMc = (findProperty("neroeconomy_mc_forge_$mc") ?: findProperty("neroeconomy_mc_$mc") ?: mc).toString()
 val preComponents = stonecutter.eval(mc, "<1.20.5")
 if (preComponents) {
     apply(plugin = "net.minecraftforge.renamer")
@@ -52,6 +54,9 @@ fun compatOn(flag: String): Boolean = (rootPropOrNull("${flag}_$mc") ?: rootProp
 // Minecraft range: 1.21.x cells are bounded to their API line (gradle.properties); 26.x keep [mc,).
 val mcCeiling = prop("mc_ceiling_$mc")
 val mcFloor = prop("mc_floor_$mc") ?: mc
+// A cell a sibling has no build for compiles against a neighbouring line of it (<sibling>_mc_*, siblings_mc_*).
+fun siblingMc(sibling: String) = (findProperty("${sibling}_mc_forge_$mc") ?: findProperty("${sibling}_mc_$mc")
+    ?: findProperty("siblings_mc_forge_$mc") ?: findProperty("siblings_mc_$mc") ?: mc).toString()
 val siblingIds = listOf("nerofactions", "nerocolonies", "nerospace")
 fun siblingVersion(id: String): String = rootProp("${id}_version")
 val siblingPkg = mapOf("nerofactions" to "factions", "nerocolonies" to "colonies", "nerospace" to "nerospace")
@@ -160,12 +165,12 @@ dependencies {
 
     // NeroEconomy — OPTIONAL. compileOnly: never bundled, never a hard requirement. Only the economy bridge
     // class imports it, and only after isModLoaded("neroeconomy"), so NeroSecurity runs without it.
-    compileOnly("za.co.neroland.neroeconomy:neroeconomy-forge-$mc:$neroeconomyVersion")
+    compileOnly("za.co.neroland.neroeconomy:neroeconomy-forge-$neroeconomyMc:$neroeconomyVersion")
 
     // Optional siblings — compileOnly, never bundled, never required (see the compat block above).
     siblingIds.forEach { id ->
         if (siblingOn.getValue(id)) {
-            val coord = "za.co.neroland.$id:$id-forge-$mc:${siblingVersion(id)}"
+            val coord = "za.co.neroland.$id:$id-forge-${siblingMc(id)}:${siblingVersion(id)}"
             compileOnly(coord)
         }
     }

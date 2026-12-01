@@ -11,7 +11,9 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 //?}
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
+//? if >=1.20.4 {
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+//?}
 import net.neoforged.neoforge.common.NeoForge;
 
 import za.co.neroland.nerosecurity.client.BerCommand;
@@ -49,7 +51,13 @@ public final class NeoForgeClientSetup {
     }
 
     public static void init(IEventBus modEventBus) {
+        //? if >=1.20.4 {
         modEventBus.addListener(NeoForgeClientSetup::onRegisterScreens);
+        //?} else {
+        /*// NeoForge 20.2 / 20.3 have no RegisterMenuScreensEvent: screens go through vanilla MenuScreens in client setup.
+        modEventBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent setup) ->
+                setup.enqueueWork(NeoForgeClientSetup::registerLegacyScreens));
+        *///?}
         modEventBus.addListener(NeoForgeClientSetup::onRegisterRenderers);
         // Deny/accept sound and flash for the acting player (DeviceFeedback payload).
         ClientDeviceFeedback.init();
@@ -85,6 +93,7 @@ public final class NeoForgeClientSetup {
                 SensorFieldRenderers::register);
     }
 
+    //? if >=1.20.4 {
     private static void onRegisterScreens(RegisterMenuScreensEvent event) {
         event.register(NeroSecurityMenus.SECURITY_HUB.get(), SecurityHubScreen::new);
         event.register(ProgrammerRegistrations.MENU.get(), KeycardProgrammerScreen::new);
@@ -95,4 +104,16 @@ public final class NeoForgeClientSetup {
         event.register(MonitorRegistrations.MENU.get(), MonitorScreen::new);
         event.register(FieldRegistrations.FIELD_MENU.get(), FieldSettingsScreen::new);
     }
+    //?} else {
+    /*private static void registerLegacyScreens() {
+        net.minecraft.client.gui.screens.MenuScreens.register(NeroSecurityMenus.SECURITY_HUB.get(), SecurityHubScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(ProgrammerRegistrations.MENU.get(), KeycardProgrammerScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(DoorRegistrations.SECURITY_DOOR_MENU.get(), SecurityDoorScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(ChestRegistrations.SECURE_CHEST_SETTINGS_MENU.get(), SecureChestSettingsScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(LaserRegistrations.SENSOR_MENU.get(), SensorSettingsScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(AlarmRegistrations.ALARM_MENU.get(), AlarmScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(MonitorRegistrations.MENU.get(), MonitorScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(FieldRegistrations.FIELD_MENU.get(), FieldSettingsScreen::new);
+    }
+    *///?}
 }
