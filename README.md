@@ -97,7 +97,7 @@ The build is the repo root, with a flattened cross-loader structure driven by St
 - `fabric/` — Fabric Loom
 - `forge/` — ForgeGradle
 - `neoforge/` — ModDevGradle
-- `stonecutter.gradle` — the real root build script; `build.gradle` is intentionally inert
+- `stonecutter.gradle.kts` — the real root build script (there is no root `build.gradle.kts`)
 - `wiki/` — the player wiki; it is published to the GitHub wiki and also bundled into the jar for the
   companion app
 
