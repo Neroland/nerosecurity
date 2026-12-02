@@ -1,55 +1,40 @@
 pluginManagement {
     repositories {
-        gradlePluginPortal()
-        mavenCentral()
+        // The Neroland convention plugins: a local build first (publishToMavenLocal in neroland-gradle), then
+        // GitHub Packages, which needs a token even for public packages: gpr.user / gpr.key, else GITHUB_ACTOR /
+        // GITHUB_TOKEN. Without one the repository is left out, so a build that has the plugins locally still works.
+        mavenLocal()
+        val gprUser = providers.gradleProperty("gpr.user").orElse(providers.environmentVariable("GITHUB_ACTOR")).orNull
+        val gprKey = providers.gradleProperty("gpr.key").orElse(providers.environmentVariable("GITHUB_TOKEN")).orNull
+        if (gprUser != null && gprKey != null) {
+            maven {
+                name = "NerolandGradle"
+                url = uri("https://maven.pkg.github.com/Neroland/neroland-gradle")
+                credentials {
+                    username = gprUser
+                    password = gprKey
+                }
+                content { includeGroupByRegex("""za\.co\.neroland(\..+)?""") }
+            }
+        }
+        // Loader mavens before the portal: under load the portal's marker lookups for fabric-loom fail.
         maven("https://maven.fabricmc.net/")            // Fabric Loom, Loader, API
         maven("https://maven.neoforged.net/releases/")  // NeoForge / NeoForm / ModDevGradle
         maven("https://maven.minecraftforge.net/")      // ForgeGradle / Forge
-    }
-    // Plugin versions are declared here so each module applies them by id only.
-    plugins {
-        id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-        id("net.neoforged.moddev") version "2.0.148"     // common (NeoForm) + neoforge
-        id("net.fabricmc.fabric-loom") version "1.18.4" // fabric — 1.17 handles de-obf 26.x (omit mappings)
-        id("net.fabricmc.fabric-loom-remap") version "1.18.4" // fabric on obfuscated 1.21.x (Mojang mappings + remapJar)
-        id("net.minecraftforge.gradle") version "7.0.40" // forge — FG 7 handles de-obf 26.x
-        id("net.minecraftforge.renamer") version "1.1.8"
-        id("net.minecraftforge.jarjar") version "0.2.3"  // forge Jar-in-Jar dependencies
-        id("dev.kikugie.stonecutter") version "0.10"    // version axis (per-MC nodes)
+        maven("https://maven.kikugie.dev/releases")     // Stonecutter
+        gradlePluginPortal()
+        mavenCentral()
     }
 }
 
+// The Stonecutter version tree (:<loader>:<mc> for every mc_versions entry; NeoForge from 1.20.2, Forge without
+// 1.20.5), foojay, and the plugin versions every node uses all come from za.co.neroland.settings.
 plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention")
-    id("dev.kikugie.stonecutter")
+    id("za.co.neroland.settings") version "0.1.0"
 }
 
 rootProject.name = "nerosecurity"
 
-// ---------------------------------------------------------------------------
-// Stonecutter version tree.
-//
-//   branch  -> loader   (fabric, neoforge, forge) : its own dir + build.gradle.kts
-//   version -> MC build (mc_versions in gradle.properties) : a real subproject per cell
-//
-// Each loader x version cell is a DISTINCT Gradle project with its own resolved classpath, which is
-// what lets VS Code switch versions on selection (one .classpath per node).
-//
-// `common` is NOT a node — it is shared source pulled into every node via the root project's
-// commonJava/commonResources extras (see stonecutter.gradle.kts). The authoritative loader source
-// stays in fabric/src + neoforge/src + forge/src; Stonecutter links it into the active node.
-// ---------------------------------------------------------------------------
-stonecutter {
-    create(rootProject) {
-        // Kotlin DSL: the controller is stonecutter.gradle.kts and every node runs its branch's build.gradle.kts.
-        kotlinController = true
-        centralScript = "build.gradle.kts"
-        // 1.21.x: one cell per API line (1.21.8 also covers 1.21.7, 1.21.10 also covers 1.21.9 - see
-        // mc_floor_<v> / mc_ceiling_<v> in gradle.properties).
-        val mcVersions = providers.gradleProperty("mc_versions").get().split(',')
-        branch("fabric") { versions(mcVersions) }
-        branch("neoforge") { versions(mcVersions.filter { it !in listOf("1.20", "1.20.1") }) }
-        branch("forge") { versions(mcVersions.filter { it != "1.20.5" }) }
-        vcsVersion = "26.2"   // reset point for commits / default checkout
-    }
+neroland {
+    vcsVersion = "26.2"   // reset point for commits / default checkout
 }
