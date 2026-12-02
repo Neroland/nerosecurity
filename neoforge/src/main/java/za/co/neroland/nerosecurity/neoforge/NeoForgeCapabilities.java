@@ -2,8 +2,10 @@ package za.co.neroland.nerosecurity.neoforge;
 
 import net.minecraft.core.Direction;
 import net.neoforged.bus.api.IEventBus;
+//? if >=1.20.3 {
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+//?}
 //? if >=1.21.9 {
 import net.neoforged.neoforge.transfer.DelegatingResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -40,6 +42,7 @@ public final class NeoForgeCapabilities {
     private NeoForgeCapabilities() {
     }
 
+    //? if >=1.20.3 {
     /** Called once from the NeoForge entry point. */
     public static void register(IEventBus modEventBus) {
         modEventBus.addListener(NeoForgeCapabilities::onRegisterCapabilities);
@@ -75,6 +78,59 @@ public final class NeoForgeCapabilities {
                 (be, side) -> new GatedChestItemHandler(be, side == null ? Direction.UP : side));
         *///?}
     }
+    //?} else {
+    /*// NeoForge 20.2: the Forge-style attach system (before the 20.3 capability rework). Doors answer on their
+    // controller block entity only (block-only capabilities need 20.3); otherwise the same surface as above.
+    public static void register(IEventBus modEventBus) {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addGenericListener(
+                net.minecraft.world.level.block.entity.BlockEntity.class, NeoForgeCapabilities::attach);
+    }
+
+    private static final net.minecraft.resources.Identifier ID =
+            net.minecraft.resources.Identifier.fromNamespaceAndPath("nerosecurity", "caps");
+
+    private static void attach(net.neoforged.neoforge.event.AttachCapabilitiesEvent<
+            net.minecraft.world.level.block.entity.BlockEntity> event) {
+        var be = event.getObject();
+        var type = be.getType();
+        java.util.function.Function<Direction, za.co.neroland.nerolandcore.energy.NeroEnergyStorage> energy = null;
+        if (type == DoorRegistrations.SECURITY_DOOR_ENTITY.get() || type == DoorRegistrations.BLAST_DOOR_ENTITY.get()) {
+            energy = side -> DoorEnergyAccess.of(cast(be), side);
+        } else if (type == LaserRegistrations.LASER_GRID_NODE_ENTITY.get()) {
+            energy = side -> LaserEnergyAccess.of(cast(be), side);
+        } else if (type == CameraRegistrations.SECURITY_CAMERA_ENTITY.get()) {
+            energy = side -> CameraEnergyAccess.of(cast(be), side);
+        } else if (type == FieldRegistrations.EMITTER_BE.get()) {
+            energy = side -> FieldEnergyAccess.of(cast(be), side);
+        }
+        boolean chest = be instanceof SecureChestBlockEntity;
+        if (energy == null && !chest) {
+            return;
+        }
+        var energyView = energy;
+        event.addCapability(ID, new net.neoforged.neoforge.common.capabilities.ICapabilityProvider() {
+            @Override
+            public <C> net.neoforged.neoforge.common.util.LazyOptional<C> getCapability(
+                    net.neoforged.neoforge.common.capabilities.Capability<C> cap, @org.jetbrains.annotations.Nullable Direction side) {
+                if (cap == NeoForgeEnergyLookup.ENERGY && energyView != null) {
+                    var storage = energyView.apply(side);
+                    return storage == null ? net.neoforged.neoforge.common.util.LazyOptional.empty()
+                            : net.neoforged.neoforge.common.util.LazyOptional.of(() -> storage).cast();
+                }
+                if (cap == net.neoforged.neoforge.common.capabilities.Capabilities.ITEM_HANDLER && chest) {
+                    return net.neoforged.neoforge.common.util.LazyOptional.<IItemHandler>of(() -> new GatedChestItemHandler(
+                            (SecureChestBlockEntity) be, side == null ? Direction.UP : side)).cast();
+                }
+                return net.neoforged.neoforge.common.util.LazyOptional.empty();
+            }
+        });
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T> T cast(Object be) {
+        return (T) be;
+    }
+    *///?}
 
     //? if >=1.21.9 {
     /** The secure chest's item handler: the sided vanilla view, closed whenever automation is not allowed. */

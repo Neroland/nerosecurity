@@ -14,7 +14,11 @@ import java.util.Set;
 import java.util.UUID;
 
 import net.minecraft.network.chat.Component;
+//? if >=1.20.3 {
 import net.minecraft.network.chat.contents.PlainTextContents;
+//?} else {
+/*import net.minecraft.network.chat.contents.LiteralContents;
+*///?}
 import net.minecraft.network.chat.contents.TranslatableContents;
 
 import org.junit.jupiter.api.Test;
@@ -101,7 +105,11 @@ class AlarmChatRecipientsTest {
 
     private static String literal(Object arg) {
         Component c = (Component) arg;
+        //? if >=1.20.3 {
         return assertInstanceOf(PlainTextContents.class, c.getContents()).text();
+        //?} else {
+        /*return assertInstanceOf(LiteralContents.class, c.getContents()).text();
+        *///?}
     }
 
     /** Every key, literal and argument in the tree, without resolving any language. */
@@ -112,9 +120,15 @@ class AlarmChatRecipientsTest {
             for (Object arg : t.getArgs()) {
                 out.append(arg instanceof Component nested ? flatten(nested) : String.valueOf(arg)).append('|');
             }
+        //? if >=1.20.3 {
         } else if (c.getContents() instanceof PlainTextContents p) {
             out.append(p.text()).append('|');
         }
+        //?} else {
+        /*} else if (c.getContents() instanceof LiteralContents p) {
+            out.append(p.text()).append('|');
+        }
+        *///?}
         for (Component sibling : c.getSiblings()) {
             out.append(flatten(sibling));
         }

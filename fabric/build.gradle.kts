@@ -21,6 +21,8 @@ fun rootPropOrNull(name: String): String? = rootProject.findProperty(name)?.toSt
 
 // MC version comes from the Stonecutter node (e.g. :fabric:26.1.2), not a global property.
 val mc: String = stonecutter.current.version
+// A cell neroeconomy has no build for compiles against a neighbouring line (neroeconomy_mc_* in gradle.properties).
+val neroeconomyMc = (findProperty("neroeconomy_mc_fabric_$mc") ?: findProperty("neroeconomy_mc_$mc") ?: mc).toString()
 // Minecraft before 26.1 ships obfuscated, so those cells need mappings and a remapped jar.
 val obfuscated = mc.startsWith("1.")
 apply(plugin = if (obfuscated) "net.fabricmc.fabric-loom-remap" else "net.fabricmc.fabric-loom")
@@ -49,6 +51,9 @@ val branchDir = project.parent!!.projectDir
 // artifact at all. Manifest floors are the compiled versions (ecosystem floor rule).
 // A per-Minecraft-version flag (`<x>_compat_<mc>`) overrides the global one for this cell only.
 fun compatOn(flag: String): Boolean = (rootPropOrNull("${flag}_$mc") ?: rootPropOrNull(flag) ?: "true").trim() == "true"
+// A cell a sibling has no build for compiles against a neighbouring line of it (<sibling>_mc_*, siblings_mc_*).
+fun siblingMc(sibling: String) = (findProperty("${sibling}_mc_fabric_$mc") ?: findProperty("${sibling}_mc_$mc")
+    ?: findProperty("siblings_mc_fabric_$mc") ?: findProperty("siblings_mc_$mc") ?: mc).toString()
 val siblingIds = listOf("nerofactions", "nerocolonies", "nerospace")
 fun siblingVersion(id: String): String = rootProp("${id}_version")
 val siblingPkg = mapOf("nerofactions" to "factions", "nerocolonies" to "colonies", "nerospace" to "nerospace")
@@ -135,7 +140,7 @@ dependencies {
     // NeroEconomy — OPTIONAL. compileOnly: never bundled, never a hard requirement. Only the economy bridge
     // class imports it, and only after isModLoaded("neroeconomy"), so NeroSecurity runs without it.
     // On 1.21.x the sibling Nero mods are intermediary-named mod jars, so Loom must remap them (mod*).
-    val neroEconomyCoord = "za.co.neroland.neroeconomy:neroeconomy-fabric-$mc:$neroeconomyVersion"
+    val neroEconomyCoord = "za.co.neroland.neroeconomy:neroeconomy-fabric-$neroeconomyMc:$neroeconomyVersion"
     if (obfuscated) {
         "modCompileOnly"(neroEconomyCoord)
     } else {
@@ -153,7 +158,7 @@ dependencies {
     // Optional siblings — compileOnly, never bundled, never required (see the compat block above).
     siblingIds.forEach { id ->
         if (siblingOn.getValue(id)) {
-            val coord = "za.co.neroland.$id:$id-fabric-$mc:${siblingVersion(id)}"
+            val coord = "za.co.neroland.$id:$id-fabric-${siblingMc(id)}:${siblingVersion(id)}"
             if (obfuscated) {
                 "modCompileOnly"(coord)
             } else {

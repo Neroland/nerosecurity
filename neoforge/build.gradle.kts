@@ -19,6 +19,8 @@ fun rootPropOrNull(name: String): String? = rootProject.findProperty(name)?.toSt
 
 // MC version comes from the Stonecutter node (e.g. :neoforge:26.1.2), not a global property.
 val mc: String = stonecutter.current.version
+// A cell neroeconomy has no build for compiles against a neighbouring line (neroeconomy_mc_* in gradle.properties).
+val neroeconomyMc = (findProperty("neroeconomy_mc_neoforge_$mc") ?: findProperty("neroeconomy_mc_$mc") ?: mc).toString()
 val neoVersion = prop("neo_version_$mc")
 val jeiMc = if (mc == "1.20.5") "1.20.6" else mc
 val jeiVersion = prop("jei_version_$jeiMc")
@@ -41,6 +43,9 @@ fun compatOn(flag: String): Boolean = (rootPropOrNull("${flag}_$mc") ?: rootProp
 // Minecraft range: 1.21.x cells are bounded to their API line (gradle.properties); 26.x keep [mc,).
 val mcCeiling = prop("mc_ceiling_$mc")
 val mcFloor = prop("mc_floor_$mc") ?: mc
+// A cell a sibling has no build for compiles against a neighbouring line of it (<sibling>_mc_*, siblings_mc_*).
+fun siblingMc(sibling: String) = (findProperty("${sibling}_mc_neoforge_$mc") ?: findProperty("${sibling}_mc_$mc")
+    ?: findProperty("siblings_mc_neoforge_$mc") ?: findProperty("siblings_mc_$mc") ?: mc).toString()
 val siblingIds = listOf("nerofactions", "nerocolonies", "nerospace")
 fun siblingVersion(id: String): String = rootProp("${id}_version")
 val siblingPkg = mapOf("nerofactions" to "factions", "nerocolonies" to "colonies", "nerospace" to "nerospace")
@@ -127,16 +132,16 @@ dependencies {
 
     // NeroEconomy — OPTIONAL. compileOnly: never bundled, never a hard requirement. Only the economy bridge
     // class imports it, and only after isModLoaded("neroeconomy"), so NeroSecurity runs without it.
-    compileOnly("za.co.neroland.neroeconomy:neroeconomy-neoforge-$mc:$neroeconomyVersion")
+    compileOnly("za.co.neroland.neroeconomy:neroeconomy-neoforge-$neroeconomyMc:$neroeconomyVersion")
     // Dev clients load NeroEconomy only with -PwithNeroEconomy; the default run proves it stays optional.
     if (project.hasProperty("withNeroEconomy")) {
-        runtimeOnly("za.co.neroland.neroeconomy:neroeconomy-neoforge-$mc:$neroeconomyVersion")
+        runtimeOnly("za.co.neroland.neroeconomy:neroeconomy-neoforge-$neroeconomyMc:$neroeconomyVersion")
     }
 
     // Optional siblings — compileOnly, never bundled, never required (see the compat block above).
     siblingIds.forEach { id ->
         if (siblingOn.getValue(id)) {
-            val coord = "za.co.neroland.$id:$id-neoforge-$mc:${siblingVersion(id)}"
+            val coord = "za.co.neroland.$id:$id-neoforge-${siblingMc(id)}:${siblingVersion(id)}"
             compileOnly(coord)
             // Dev clients load a sibling only with -PwithNeroFactions / -PwithNeroColonies / -PwithNerospace.
             if (project.hasProperty(siblingRun.getValue(id))) {
@@ -209,7 +214,8 @@ val generateModMetadata = tasks.register<ProcessResources>("generateModMetadata"
         filesMatching("META-INF/neoforge.mods.toml") {
             name = "mods.toml"
             filter { line: String ->
-                line.replace("type = \"required\"", "mandatory = true")
+                (if (stonecutter.eval(mc, "<1.20.4") && line in listOf("[[mixins]]", "config = \"nerosecurity-common.mixins.json\"")) "" else line)
+                        .replace("type = \"required\"", "mandatory = true")
                         .replace("type = \"optional\"", "mandatory = false")
             }
         }
@@ -253,9 +259,16 @@ val generateWikiResources = tasks.register<Copy>("generateWikiResources") {
 }
 sourceSets.main.get().resources.srcDir(generateWikiResources)
 
-// NeoForge 20.5's POM predates the ModDevGradle variants. The original userdev jar supplies the
-// game patches and the original POM supplies dependencies for the compile and test classpaths.
-if (mc == "1.20.5") {
+// NeoForge before 20.4 has no [[mixins]] table (stripped above); the jar manifest declares the config instead.
+if (stonecutter.eval(mc, "<1.20.4")) {
+    tasks.named<Jar>("jar") {
+        manifest.attributes(mapOf("MixinConfigs" to "nerosecurity-common.mixins.json"))
+    }
+}
+
+// These NeoForge POMs (20.2, 20.3, 20.5) predate the ModDevGradle variants. The original userdev jar supplies
+// the game patches and the original POM supplies dependencies for the compile and test classpaths.
+if (mc in listOf("1.20.2", "1.20.3", "1.20.5")) {
     dependencies.components.withModule("net.neoforged:neoforge") {
         val details = this
         if (details.id.version == neoVersion) {
