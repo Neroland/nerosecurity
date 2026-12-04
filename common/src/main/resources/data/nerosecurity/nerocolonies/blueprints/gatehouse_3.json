@@ -1,0 +1,107 @@
+{
+  "name": "blueprint.nerosecurity.gatehouse_3",
+  "category": "defence",
+  "stage": "growing",
+  "priority": 53,
+  "max": 2,
+  "level": 3,
+  "unlocks": ["nerocolonies:guard"],
+  "roles": ["guard_post"],
+  "capacity": {"housing": 0, "storage": 0, "jobs": 0},
+  "palette": {
+    "#": "nerolandcore:nero_alloy_block",
+    "A": "nerolandcore:plasma_glass_block",
+    "B": "nerolandcore:starsteel_block",
+    "C": "nerolandcore:void_crystal_block",
+    "D": "nerosecurity:security_monitor[facing=south,lockdown=false]",
+    "_": "minecraft:air"
+  },
+  "layers": [
+    [
+      "BBBBBBBBBBBBB",
+      "BBCBBBCBBBBBB",
+      "BBBBBBBBBBBBB",
+      "BBBBBBBBBCBBB",
+      "BBBBCBBBBBBBB",
+      "BBBBBBBBBBBBB",
+      "BBBBBBBCBBBBB",
+      "BBCBBBBBBBBBB",
+      "BBBBBBBBBBBBB",
+      "BBBBBCBBBBCBB",
+      "BBBBBBBBBBBBB"
+    ],
+    [
+      "B####___####B",
+      "#___________#",
+      "#___________#",
+      "#___________#",
+      "#___________#",
+      "#__DD___DD__#",
+      "#___________#",
+      "#___________#",
+      "#___________#",
+      "#___________#",
+      "B####___####B"
+    ],
+    [
+      "B####___####B",
+      "#___________#",
+      "A___________A",
+      "#___________#",
+      "A___________A",
+      "#___________#",
+      "A___________A",
+      "#___________#",
+      "A___________A",
+      "#___________#",
+      "B####___####B"
+    ],
+    [
+      "B###########B",
+      "#___________#",
+      "#___________#",
+      "#___________#",
+      "#___________#",
+      "#___________#",
+      "#___________#",
+      "#___________#",
+      "#___________#",
+      "#___________#",
+      "B###########B"
+    ],
+    [
+      "BBBBBBBBBBBBB",
+      "B###########B",
+      "B###########B",
+      "B###########B",
+      "B###########B",
+      "B###########B",
+      "B###########B",
+      "B###########B",
+      "B###########B",
+      "B###########B",
+      "BBBBBBBBBBBBB"
+    ],
+    [
+      "B_B_B_B_B_B_B",
+      "_____________",
+      "B___________B",
+      "_____________",
+      "B___________B",
+      "_____________",
+      "B___________B",
+      "_____________",
+      "B___________B",
+      "_____________",
+      "B_B_B_B_B_B_B"
+    ]
+  ],
+  "materials": [
+    {"item": "nerolandcore:starsteel_block", "count": 96},
+    {"item": "nerolandcore:nero_alloy_block", "count": 90},
+    {"item": "nerolandcore:plasma_glass_block", "count": 8},
+    {"item": "nerolandcore:void_crystal_block", "count": 8},
+    {"item": "nerosecurity:security_monitor", "count": 2}
+  ],
+  "rotate": true
+}
