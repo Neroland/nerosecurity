@@ -441,7 +441,7 @@ public class SecurityDoorBlockEntity extends AbstractMachineBlockEntity implemen
         AABB box = new AABB(minX - RESIDENT_REACH, minY, minZ - RESIDENT_REACH,
                 maxX + 1.0D + RESIDENT_REACH, maxY + 1.0D, maxZ + 1.0D + RESIDENT_REACH);
         return !serverLevel.getEntitiesOfClass(LivingEntity.class, box,
-                e -> !(e instanceof Player) && e.isAlive() && e.getType().is(SecurityTags.DOOR_RESIDENTS)).isEmpty();
+                e -> !(e instanceof Player) && e.isAlive() && BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(e.getType()).is(SecurityTags.DOOR_RESIDENTS)).isEmpty();
     }
 
     /**
