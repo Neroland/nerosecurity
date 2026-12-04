@@ -42,6 +42,7 @@ nothing makes a door unbreakable. Owners are never locked out of their own base.
 - [NeroEconomy integration](NeroEconomy-Integration.md) — what changes when NeroEconomy is installed
 - [NeroQuests integration](NeroQuests-Integration.md) — the Access Granted quest chapter
 - [Colony Gatehouse](Colony-Gatehouse.md) — the guard post NeroColonies colonies can build
+- [Create Compatibility](Create-Compatibility.md) — which blocks Create's contraptions leave in place, and why
 
 ## See also
 

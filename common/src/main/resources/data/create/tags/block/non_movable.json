@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "nerosecurity:alarm",
+    "nerosecurity:blast_door",
+    "nerosecurity:force_field",
+    "nerosecurity:force_field_emitter",
+    "nerosecurity:keycard_programmer",
+    "nerosecurity:laser_grid_node",
+    "nerosecurity:secure_chest",
+    "nerosecurity:security_camera",
+    "nerosecurity:security_door",
+    "nerosecurity:security_hub",
+    "nerosecurity:security_monitor"
+  ]
+}

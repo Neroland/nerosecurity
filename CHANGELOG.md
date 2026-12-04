@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-04
+
+### Added
+
+- Create compatibility (data only): every NeroSecurity block is in Create's `create:non_movable` block tag
+  (`data/create/tags/block/non_movable.json`), so a Create contraption cannot carry a hub, door, secure chest,
+  sensor, alarm, monitor, programmer, emitter or field block away from the installation it is linked to by
+  position. No dependency on Create; the tag is only read when Create is installed (Create for Minecraft 1.20.1 on
+  Forge and Fabric, 1.21.1 on NeoForge). Wiki page `Create-Compatibility.md`.
+
+### Changed
+
+- Dependencies: Neroland Core 1.26.4; optional siblings NeroEconomy 0.9.2, NeroFactions 0.10.3, NeroColonies 0.11.0
+  and Nerospace 2.8.0; NeoForge, Forge 26.3 and Fabric API patch updates on their Minecraft lines.
+
 ## [0.10.0] - 2026-12-04
 
 ### Added
