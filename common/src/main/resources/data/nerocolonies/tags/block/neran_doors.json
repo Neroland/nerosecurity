@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "nerosecurity:security_door",
+    "nerosecurity:blast_door"
+  ]
+}

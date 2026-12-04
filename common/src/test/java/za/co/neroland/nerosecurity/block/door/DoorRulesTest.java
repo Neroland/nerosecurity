@@ -106,6 +106,31 @@ class DoorRulesTest {
     }
 
     @Test
+    void residentsPassNeedsEveryCondition() {
+        assertTrue(DoorRules.residentMayOpen(true, false, true, true));
+        assertFalse(DoorRules.residentMayOpen(false, false, true, true), "residents pass off");
+        assertFalse(DoorRules.residentMayOpen(true, true, true, true), "never in lockdown");
+        assertFalse(DoorRules.residentMayOpen(true, false, false, true), "never without power where power is needed");
+        assertFalse(DoorRules.residentMayOpen(true, false, true, false), "never off protected ground");
+        for (int bits = 0; bits < 16; bits++) {
+            boolean enabled = (bits & 1) != 0;
+            boolean lockdown = (bits & 2) != 0;
+            boolean power = (bits & 4) != 0;
+            boolean claim = (bits & 8) != 0;
+            assertEquals(enabled && !lockdown && power && claim,
+                    DoorRules.residentMayOpen(enabled, lockdown, power, claim), "case " + bits);
+        }
+    }
+
+    @Test
+    void residentsPassIsOnForUnlinkedDoorsAndASettingOnLinkedOnes() {
+        assertTrue(DoorRules.residentsPassEnabled(false, false), "an unlinked door always lets residents through");
+        assertTrue(DoorRules.residentsPassEnabled(false, true));
+        assertFalse(DoorRules.residentsPassEnabled(true, false), "a linked door defaults to off");
+        assertTrue(DoorRules.residentsPassEnabled(true, true));
+    }
+
+    @Test
     void redstoneModeParsingFallsBackToIgnore() {
         assertEquals(RedstoneMode.OPEN_WHILE_POWERED, RedstoneMode.byName("open"));
         assertEquals(RedstoneMode.IGNORE, RedstoneMode.byName("junk"));
