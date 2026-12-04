@@ -1,0 +1,84 @@
+{
+  "name": "blueprint.nerosecurity.gatehouse_1",
+  "category": "defence",
+  "stage": "settled",
+  "priority": 51,
+  "max": 2,
+  "level": 1,
+  "upgrade_to": "nerosecurity:gatehouse_2",
+  "unlocks": ["nerocolonies:guard"],
+  "roles": ["guard_post"],
+  "capacity": {"housing": 0, "storage": 0, "jobs": 0},
+  "palette": {
+    "#": "nerolandcore:nero_alloy_block",
+    "A": "nerolandcore:plasma_glass_block",
+    "B": "nerolandcore:starsteel_block",
+    "C": "nerolandcore:void_crystal_block",
+    "D": "nerosecurity:security_monitor[facing=south,lockdown=false]",
+    "_": "minecraft:air"
+  },
+  "layers": [
+    [
+      "BBBBBBBBB",
+      "BBBBCBBBB",
+      "BBBBBBBBB",
+      "BBCBBBBBB",
+      "BBBBBBBBB",
+      "BBBBCBBBB",
+      "BBBBBBBBB"
+    ],
+    [
+      "B##___##B",
+      "#_D_____#",
+      "#_______#",
+      "#_______#",
+      "#_______#",
+      "#_______#",
+      "B##___##B"
+    ],
+    [
+      "B##___##B",
+      "#_______#",
+      "A_______A",
+      "#_______#",
+      "A_______A",
+      "#_______#",
+      "B##___##B"
+    ],
+    [
+      "B#######B",
+      "#_______#",
+      "#_______#",
+      "#_______#",
+      "#_______#",
+      "#_______#",
+      "B#######B"
+    ],
+    [
+      "BBBBBBBBB",
+      "B#######B",
+      "B#######B",
+      "B#######B",
+      "B#######B",
+      "B#######B",
+      "BBBBBBBBB"
+    ],
+    [
+      "B_B_B_B_B",
+      "_________",
+      "B_______B",
+      "_________",
+      "B_______B",
+      "_________",
+      "B_B_B_B_B"
+    ]
+  ],
+  "materials": [
+    {"item": "nerolandcore:starsteel_block", "count": 52},
+    {"item": "nerolandcore:nero_alloy_block", "count": 41},
+    {"item": "nerolandcore:plasma_glass_block", "count": 4},
+    {"item": "nerolandcore:void_crystal_block", "count": 3},
+    {"item": "nerosecurity:security_monitor", "count": 1}
+  ],
+  "rotate": true
+}
