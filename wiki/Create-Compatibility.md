@@ -1,6 +1,6 @@
 # Create Compatibility
 
-Since 0.12.0, NeroSecurity ships optional data for [Create](https://github.com/Creators-of-Create/Create): a block tag
+NeroSecurity ships optional data for [Create](https://github.com/Creators-of-Create/Create): a block tag
 that tells Create's contraptions (mechanical pistons, bearings, gantries, rope pulleys, carts and the like) which
 NeroSecurity blocks they must leave where they are.
 
