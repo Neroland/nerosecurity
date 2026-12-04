@@ -129,4 +129,12 @@ class InstallationServiceRulesTest {
                 store.setMember(installation.id(), owner, PUBLIC, 64), "an owner cannot be removed as a member");
         assertTrue(installation.isOwner(owner));
     }
+
+    @Test
+    void linkingOnClaimedGroundNeedsLeaveToActThere() {
+        assertFalse(InstallationService.claimRefuses(false, false), "unprotected ground: no claim rule");
+        assertFalse(InstallationService.claimRefuses(false, true));
+        assertFalse(InstallationService.claimRefuses(true, true), "the claim allows this player");
+        assertTrue(InstallationService.claimRefuses(true, false), "someone else's claim refuses the link");
+    }
 }

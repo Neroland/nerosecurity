@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.11.0] - 2026-12-04
+## [0.12.0] - 2026-12-04
 
 ### Added
 
@@ -21,6 +21,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Dependencies: Neroland Core 1.26.4; optional siblings NeroEconomy 0.9.2, NeroFactions 0.10.3, NeroColonies 0.11.0
   and Nerospace 2.8.0; NeoForge, Forge 26.3 and Fabric API patch updates on their Minecraft lines.
+
+## [0.11.0] - 2026-12-04
+
+### Added
+
+- **Residents pass** on the Security Door and the Blast Door: a door opens by itself for a living non-player entity
+  whose type is in the new entity type tag `nerosecurity:door_residents` (shipped empty; NeroColonies adds its
+  Nerans), when one stands within about a block and a half of it. It opens only on protected ground (a claim any
+  mod reports to Neroland Core, a colony included), never in a lockdown and never without power where the door
+  needs power; it stays open while a resident is in the doorway, then closes on the normal auto-close. Always on
+  for an unlinked door; on a linked door a new **Residents pass** toggle in the door settings screen, off by default
+  and reset when the door is linked. A resident's opening names nobody, like a redstone opening: nothing about the
+  entity is stored, logged or published.
+- The block tag `nerocolonies:neran_doors` lists both doors, so NeroColonies' Nerans plan their paths through them
+  (inert without NeroColonies).
+- The **Gatehouse** for NeroColonies now has one Security Door per level as its south entrance (both halves, on the
+  same plot cell on every level, so an upgrade keeps it; billed once, on Gatehouse I), placed unlinked. Its
+  residents pass lets the colony's Nerans through. `tools/gen_colony_blueprints.py` checks that every door has both
+  halves and that each level has one door, in the south wall; `colony/ColonyBlueprintsTest` checks the same.
+
+### Changed
+
+- Linking a device with the Linking Tool, or placing a Security Hub, on protected ground (a claim any mod reports to
+  Neroland Core, a colony included) now needs the claim to let you act there; otherwise it is refused with "This
+  spot is claimed, and you may not build here." Nobody can link a device in someone else's claim to their own
+  installation.
 
 ## [0.10.0] - 2026-12-04
 

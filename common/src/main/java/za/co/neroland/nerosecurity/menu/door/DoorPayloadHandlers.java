@@ -52,7 +52,7 @@ public final class DoorPayloadHandlers {
             @Nullable Installation installation, AccessDecision decision, boolean ok, @Nullable Component message) {
         DeviceAccessSettings settings = door.settings();
         Services.NETWORK.sendToPlayer(player, new DoorSnapshot(door.getBlockPos(), settings.minLevel(),
-                settings.keycardOnly(), door.redstoneMode(), door.getEnergy().getAmount(),
+                settings.keycardOnly(), door.redstoneMode(), door.residentsPass(), door.getEnergy().getAmount(),
                 door.getEnergy().getCapacity(), SecurityDoorBlockEntity.lockdownActive(installation),
                 installation != null, decision.admin() ? AccessLevel.OWNER : decision.effective(),
                 installation == null ? "" : installation.name(), NeroSecurityConfig.doorRedstoneAllowed(), ok, message));
@@ -89,7 +89,7 @@ public final class DoorPayloadHandlers {
             if (mode == RedstoneMode.OPEN_WHILE_POWERED && !NeroSecurityConfig.doorRedstoneAllowed()) {
                 mode = door.redstoneMode() == RedstoneMode.OPEN_WHILE_POWERED ? mode : RedstoneMode.IGNORE;
             }
-            door.applySettings(new DeviceAccessSettings(minLevel, payload.keycardOnly()), mode);
+            door.applySettings(new DeviceAccessSettings(minLevel, payload.keycardOnly()), mode, payload.residentsPass());
             SecurityEventBus.publish(SecurityEvent.of(SecurityEventType.DEVICE_CONFIGURED, installation.id(), at,
                     player.getUUID(), System.currentTimeMillis()));
             Component done = Component.translatable("door.nerosecurity.configured");

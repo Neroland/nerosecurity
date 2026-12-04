@@ -80,6 +80,22 @@ public final class DoorRules {
                 && hasPowerToOpen;
     }
 
+    /**
+     * Whether a resident (an entity type in {@code nerosecurity:door_residents}, never a player) may open the door:
+     * residents pass must be on for this door ({@code enabled}: always on an unlinked door, the per-door setting on
+     * a linked one), the installation must not be in lockdown, the door must have power to open where it needs
+     * power, and the door must stand on protected ground ({@code inClaim}: Core's {@code ClaimChecks.isProtected}).
+     */
+    public static boolean residentMayOpen(boolean enabled, boolean lockdownActive, boolean hasPowerToOpen,
+            boolean inClaim) {
+        return enabled && !lockdownActive && hasPowerToOpen && inClaim;
+    }
+
+    /** Whether residents pass is on for a door: always on an unlinked door, the saved setting on a linked one. */
+    public static boolean residentsPassEnabled(boolean linked, boolean residentsPassSetting) {
+        return !linked || residentsPassSetting;
+    }
+
     /** An open door closes on lockdown unless an OWNER or operator opened it this cycle. */
     public static boolean lockdownCloses(boolean lockdownActive, boolean openedPrivileged) {
         return lockdownActive && !openedPrivileged;

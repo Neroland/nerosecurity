@@ -33,10 +33,11 @@ import org.junit.jupiter.api.Test;
  * NeroColonies), so this test checks the contract NeroColonies applies when it loads it: only {@code nerosecurity:},
  * {@code nerolandcore:} and {@code nerocolonies:} blocks (or air), only those namespaces as materials, at least one
  * material, never a Starter Works, {@code upgrade_to} only inside {@code nerosecurity}; plus what the generator
- * promises: the Guard trade and the {@code guard_post} role on every level, the Security Monitor as the only
- * NeroSecurity block (an unlinked monitor shows and records nothing; doors, cameras, lasers, alarms, fields, chests,
- * programmers and the hub are never placed by a colony builder), more monitors per level, and a lower level's
- * monitors on the same plot cells in the levels above. {@code tools/gen_colony_blueprints.py --check} is the fuller
+ * promises: the Guard trade and the {@code guard_post} role on every level, the Security Monitor and the Security
+ * Door as the only NeroSecurity blocks (an unlinked monitor shows and records nothing; an unlinked door is public and
+ * lets residents through on protected ground; blast doors, cameras, lasers, alarms, fields, chests, programmers and
+ * the hub are never placed by a colony builder), one door per level as the south entrance with both halves and billed
+ * once, more monitors per level, and a lower level's monitors and door on the same plot cells in the levels above. {@code tools/gen_colony_blueprints.py --check} is the fuller
  * structural check.
  */
 class ColonyBlueprintsTest {
@@ -44,8 +45,10 @@ class ColonyBlueprintsTest {
     private static final Set<String> ALLOWED = Set.of("nerosecurity", "nerolandcore", "nerocolonies");
     private static final Set<String> AIR = Set.of("minecraft:air", "minecraft:cave_air", "minecraft:void_air");
     private static final List<String> LEVELS = List.of("gatehouse_1", "gatehouse_2", "gatehouse_3");
-    private static final Set<String> FITTINGS = Set.of("nerosecurity:security_monitor");
-    /** Fittings per level (counted from the shipped files). */
+    private static final String MONITOR = "nerosecurity:security_monitor";
+    private static final String DOOR = "nerosecurity:security_door";
+    private static final Set<String> FITTINGS = Set.of(MONITOR, DOOR);
+    /** Monitors per level (counted from the shipped files). */
     private static final int[] COUNTS = {1, 2, 4};
 
     private static Path resources() {
@@ -163,7 +166,8 @@ class ColonyBlueprintsTest {
                 assertTrue(AIR.contains(block) || ALLOWED.contains(namespace(block)), id + " places " + block);
                 if ("nerosecurity".equals(namespace(block))) {
                     assertTrue(FITTINGS.contains(block), id + " places " + block
-                            + ": only the Security Monitor is safe for a colony builder to place unowned");
+                            + ": only the Security Monitor and the Security Door are safe for a colony builder"
+                            + " to place unowned");
                 }
             }
             JsonArray materials = json.getAsJsonArray("materials");
@@ -229,7 +233,7 @@ class ColonyBlueprintsTest {
     }
 
     @Test
-    @DisplayName("each level adds monitors and keeps the ones below in place")
+    @DisplayName("each level adds monitors and keeps the monitors and the door below in place")
     void fittingsGrowAndStay() throws IOException {
         Map<String, JsonObject> all = blueprints();
         JsonObject top = all.get(LEVELS.get(LEVELS.size() - 1));
@@ -238,12 +242,60 @@ class ColonyBlueprintsTest {
         for (int i = 0; i < LEVELS.size(); i++) {
             JsonObject level = all.get(LEVELS.get(i));
             String id = LEVELS.get(i);
-            assertEquals(COUNTS[i], count(level, FITTINGS), id + " monitors");
+            assertEquals(COUNTS[i], count(level, Set.of(MONITOR)), id + " monitors");
             for (int j = i + 1; j < LEVELS.size(); j++) {
                 Set<String> lower = fittedCells(level, plotWidth, plotDepth);
                 Set<String> upper = fittedCells(all.get(LEVELS.get(j)), plotWidth, plotDepth);
-                assertTrue(upper.containsAll(lower), id + "'s monitors move in " + LEVELS.get(j));
+                assertTrue(upper.containsAll(lower), id + "'s fittings move in " + LEVELS.get(j));
             }
+        }
+    }
+
+    private static int billed(JsonObject blueprint, String item) {
+        int n = 0;
+        for (JsonElement material : blueprint.getAsJsonArray("materials")) {
+            JsonObject m = material.getAsJsonObject();
+            if (item.equals(m.get("item").getAsString())) {
+                n += m.get("count").getAsInt();
+            }
+        }
+        return n;
+    }
+
+    @Test
+    @DisplayName("one Security Door per level, the south entrance, both halves placed, billed once")
+    void doorIsTheEntrance() throws IOException {
+        Map<String, JsonObject> all = blueprints();
+        for (int i = 0; i < LEVELS.size(); i++) {
+            String id = LEVELS.get(i);
+            JsonObject json = all.get(id);
+            Map<String, String> cells = grid(json);
+            List<String> controllers = new ArrayList<>();
+            for (Map.Entry<String, String> cell : cells.entrySet()) {
+                String state = cell.getValue();
+                if (!DOOR.equals(blockId(state))) {
+                    continue;
+                }
+                String[] c = cell.getKey().split(",");
+                int x = Integer.parseInt(c[0]);
+                int y = Integer.parseInt(c[1]);
+                int z = Integer.parseInt(c[2]);
+                if (state.contains("part=lower")) {
+                    controllers.add(cell.getKey());
+                    assertEquals(state.replace("part=lower", "part=upper"), cells.get(x + "," + (y + 1) + "," + z),
+                            id + ": the door controller at " + cell.getKey() + " has no upper half above it");
+                } else {
+                    assertTrue(state.contains("part=upper"), id + ": a door names no part: " + state);
+                    assertEquals(state.replace("part=upper", "part=lower"), cells.get(x + "," + (y - 1) + "," + z),
+                            id + ": the door upper half at " + cell.getKey() + " has no controller below it");
+                }
+                assertTrue(state.contains("open=false"), id + ": the door is placed shut");
+            }
+            assertEquals(1, controllers.size(), id + " doors");
+            String[] at = controllers.get(0).split(",");
+            assertEquals(1, Integer.parseInt(at[1]), id + ": the door stands on the floor");
+            assertEquals(depth(json) - 1, Integer.parseInt(at[2]), id + ": the door is in the south wall");
+            assertEquals(i == 0 ? 1 : 0, billed(json, DOOR), id + ": the door is billed once, on level I");
         }
     }
 }

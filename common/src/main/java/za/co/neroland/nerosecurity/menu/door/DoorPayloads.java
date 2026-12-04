@@ -56,11 +56,12 @@ public final class DoorPayloads {
      * Server truth for the open door screen, sent only to a player just allowed to configure this door.
      * {@code viewerLevel} lets the screen disable the OWNER button for a non-owner; {@code installationName}
      * is the linked installation's own name ({@code ""} when unlinked; never a player's); {@code redstoneAllowed}
-     * hides the redstone row on servers that forbid it; {@code ok}/{@code message} are the outcome of the action
-     * that produced the snapshot (null message = nothing to say). Display only.
+     * hides the redstone row on servers that forbid it; {@code residentsPass} is the door's residents-pass setting;
+     * {@code ok}/{@code message} are the outcome of the action that produced the snapshot (null message = nothing to
+     * say). Display only.
      */
     public record DoorSnapshot(BlockPos pos, AccessLevel minLevel, boolean keycardOnly, RedstoneMode mode,
-            long energy, long capacity, boolean lockdown, boolean linked, AccessLevel viewerLevel,
+            boolean residentsPass, long energy, long capacity, boolean lockdown, boolean linked, AccessLevel viewerLevel,
             String installationName, boolean redstoneAllowed, boolean ok, @Nullable Component message)
             implements CustomPacketPayload {
 
@@ -71,6 +72,7 @@ public final class DoorPayloads {
                     writeLevel(buf, v.minLevel);
                     buf.writeBoolean(v.keycardOnly);
                     RedstoneMode.STREAM_CODEC.encode(buf, v.mode);
+                    buf.writeBoolean(v.residentsPass);
                     buf.writeVarLong(Math.max(0L, v.energy));
                     buf.writeVarLong(Math.max(0L, v.capacity));
                     buf.writeBoolean(v.lockdown);
@@ -85,6 +87,7 @@ public final class DoorPayloads {
                     AccessLevel minLevel = readLevel(buf);
                     boolean keycardOnly = buf.readBoolean();
                     RedstoneMode mode = RedstoneMode.STREAM_CODEC.decode(buf);
+                    boolean residentsPass = buf.readBoolean();
                     long energy = Math.max(0L, buf.readVarLong());
                     long capacity = Math.max(0L, buf.readVarLong());
                     boolean lockdown = buf.readBoolean();
@@ -94,7 +97,7 @@ public final class DoorPayloads {
                     boolean redstoneAllowed = buf.readBoolean();
                     boolean ok = SnapshotMessages.readOk(buf);
                     Component message = SnapshotMessages.readMessage(buf);
-                    return new DoorSnapshot(pos, minLevel, keycardOnly, mode, energy, capacity, lockdown, linked,
+                    return new DoorSnapshot(pos, minLevel, keycardOnly, mode, residentsPass, energy, capacity, lockdown, linked,
                             viewer, name, redstoneAllowed, ok, message);
                 });
 
@@ -110,9 +113,9 @@ public final class DoorPayloads {
         }
     }
 
-    /** Set the door's access level, keycard-only flag and redstone mode. */
-    public record DoorConfigure(BlockPos pos, AccessLevel minLevel, boolean keycardOnly, RedstoneMode mode)
-            implements CustomPacketPayload {
+    /** Set the door's access level, keycard-only flag, redstone mode and residents pass. */
+    public record DoorConfigure(BlockPos pos, AccessLevel minLevel, boolean keycardOnly, RedstoneMode mode,
+            boolean residentsPass) implements CustomPacketPayload {
 
         public static final Type<DoorConfigure> TYPE = new Type<>(id("door_configure"));
         public static final StreamCodec<FriendlyByteBuf, DoorConfigure> STREAM_CODEC = StreamCodec.of(
@@ -121,9 +124,10 @@ public final class DoorPayloads {
                     writeLevel(buf, v.minLevel);
                     buf.writeBoolean(v.keycardOnly);
                     RedstoneMode.STREAM_CODEC.encode(buf, v.mode);
+                    buf.writeBoolean(v.residentsPass);
                 },
                 buf -> new DoorConfigure(buf.readBlockPos(), readLevel(buf), buf.readBoolean(),
-                        RedstoneMode.STREAM_CODEC.decode(buf)));
+                        RedstoneMode.STREAM_CODEC.decode(buf), buf.readBoolean()));
 
         @Override
         public Type<? extends CustomPacketPayload> type() {
