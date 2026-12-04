@@ -31,11 +31,41 @@ B = block of iron, O = obsidian, S = Security Door
 
 - **Level ladder**: the lowest level that opens the door. New doors start at MEMBER.
 - **Keycard only**: ignore membership; only a keycard at this level or higher opens it.
+- **Residents pass**: lets residents through on their own (see [Residents pass](#residents-pass)). Off on a
+  newly linked door.
 - **Opens while powered by redstone**: shown only when the server allows door redstone. A powered door
   opens for anyone who can power it, so the screen warns you. Redstone never opens a door during a
   lockdown. Doors never emit redstone.
 - **Power** bar and status lines: linked or not, sealed by lockdown, unpowered.
 - **Upgrades**: two slots for Hardness and Open-Speed Modules.
+
+### Residents pass
+
+Some mods have creatures or people that live in your base, such as NeroColonies' Nerans. A door's **residents
+pass** opens it for them without a player. Mods add their residents to the entity type tag
+`nerosecurity:door_residents` (NeroSecurity ships it empty; NeroColonies adds its Nerans), and a data pack can
+add or remove entries too.
+
+A few times a second a closed door looks for a resident standing within about a block and a half of it. It opens
+only when all of these hold:
+
+- Residents pass is on: always on an **unlinked** door; on a **linked** door, only when the toggle in its
+  settings is on (it is off by default, and linking a door resets it).
+- The installation is not in lockdown.
+- The door has power to open, where it needs power (a linked door on a server with `doorsRequirePower`).
+- The door stands on protected ground: a claim from any mod that reports claims to Neroland Core, such as a
+  NeroColonies colony. A linked door counts as protected ground itself (NeroSecurity protects its linked devices),
+  so on a linked door the toggle decides.
+
+The door stays open while a resident is in the doorway, then closes on the normal auto-close. A player is never a
+resident. A resident's opening is like a redstone opening: it names nobody, and nothing about the creature is
+stored or logged.
+
+### Linking on claimed ground
+
+When a device or a hub stands on someone's claim (from any mod that reports claims to Neroland Core, a colony
+included), only a player that claim lets act there may link the device or place the hub. Anyone else is told
+"This spot is claimed, and you may not build here."
 
 ### Power
 

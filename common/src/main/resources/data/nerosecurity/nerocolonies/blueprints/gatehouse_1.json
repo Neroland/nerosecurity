@@ -14,7 +14,9 @@
     "A": "nerolandcore:plasma_glass_block",
     "B": "nerolandcore:starsteel_block",
     "C": "nerolandcore:void_crystal_block",
-    "D": "nerosecurity:security_monitor[facing=south,lockdown=false]",
+    "D": "nerosecurity:security_door[animating=false,facing=south,open=false,part=lower,sealed=false]",
+    "E": "nerosecurity:security_door[animating=false,facing=south,open=false,part=upper,sealed=false]",
+    "F": "nerosecurity:security_monitor[facing=south,lockdown=false]",
     "_": "minecraft:air"
   },
   "layers": [
@@ -24,17 +26,17 @@
       "BBBBBBBBB",
       "BBCBBBBBB",
       "BBBBBBBBB",
-      "BBBBCBBBB",
+      "BBBBBCBBB",
       "BBBBBBBBB"
     ],
     [
       "B##___##B",
-      "#_D_____#",
+      "#_F_____#",
       "#_______#",
       "#_______#",
       "#_______#",
       "#_______#",
-      "B##___##B"
+      "B###D###B"
     ],
     [
       "B##___##B",
@@ -43,7 +45,7 @@
       "#_______#",
       "A_______A",
       "#_______#",
-      "B##___##B"
+      "B###E###B"
     ],
     [
       "B#######B",
@@ -75,9 +77,10 @@
   ],
   "materials": [
     {"item": "nerolandcore:starsteel_block", "count": 52},
-    {"item": "nerolandcore:nero_alloy_block", "count": 41},
+    {"item": "nerolandcore:nero_alloy_block", "count": 43},
     {"item": "nerolandcore:plasma_glass_block", "count": 4},
     {"item": "nerolandcore:void_crystal_block", "count": 3},
+    {"item": "nerosecurity:security_door", "count": 1},
     {"item": "nerosecurity:security_monitor", "count": 1}
   ],
   "rotate": true

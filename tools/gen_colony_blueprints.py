@@ -11,26 +11,30 @@ NeroSecurity ships one chain there, the Gatehouse, levels I to III. It is data o
 NeroColonies, and nothing here gates a NeroSecurity block, recipe or item.
 
 What it is: a guard post with a gate passage straight through it, south to north, and a crenellated roof. It
-opens the colony's Guard trade (``nerocolonies:guard``) and is a ``guard_post`` the Guards patrol to. Beside the
-passage stand Security Monitors, the only NeroSecurity block it places: one at level I, two at level II, four at
-level III. A monitor placed by a colony builder is unlinked, and an unlinked monitor does nothing but say so: it
-shows nothing, records nothing and publishes nothing. Its owner can link it to their own installation with the
-Linking Tool like any other monitor.
+opens the colony's Guard trade (``nerocolonies:guard``) and is a ``guard_post`` the Guards patrol to. The passage's
+south end, the entrance, is one Security Door (both halves, the same plot cell on every level, so an upgrade never
+replaces it). A door placed by a colony builder is unlinked: anyone may open it by hand, and its residents pass lets
+the entity types in ``nerosecurity:door_residents`` (NeroColonies adds its Nerans) through while it stands on
+protected ground such as a colony claim. Beside the passage stand Security Monitors: one at level I, two at level
+II, four at level III. A monitor placed by a colony builder is unlinked, and an unlinked monitor does nothing but
+say so: it shows nothing, records nothing and publishes nothing. Its owner can link either to their own installation
+with the Linking Tool like any other device.
 
-Never placed, because an unowned one is unsafe or cannot work in a colony: security and blast doors (Nerans open
-only wooden doors, so a closed security door would shut them out), cameras and laser grid nodes (any installation
-in range could link them and watch or hurt the colony), alarms, force-field emitters, secure chests, keycard
-programmers and the Security Hub (which makes an installation for whoever places it).
+Never placed, because an unowned one is unsafe or cannot work in a colony: blast doors, cameras and laser grid nodes
+(any installation in range could link them and watch or hurt the colony), alarms, force-field emitters, secure
+chests, keycard programmers and the Security Hub (which makes an installation for whoever places it).
 
 The rules checked (``check``): the mod-building purity rule NeroColonies applies (only ``nerosecurity:``,
 ``nerolandcore:`` and ``nerocolonies:`` blocks plus air, only those namespaces as materials, at least one
 material, never ``"stage": "founding"``, ``upgrade_to`` only inside ``nerosecurity``); every NeroSecurity block a
-registered block with an item and the Security Monitor; NeroColonies' default size limits; a full floor; a south
-entrance and a way through to the north side; a walkable way to every monitor; block light of at least 1 on every
-roofed cell a mob could stand on (reachable or not); no floating block; upgrades never shrink; the monitors of a
-level standing on the same plot cell, in the same state, in every higher level (an upgrade never replaces a block
-entity); more monitors per level; a bill that rises per level; the Guard trade and the guard_post role on every
-level; stage settled or growing; display names in ``en_us``. ``--check`` also fails on drift.
+registered block with an item and a Security Monitor or Security Door; every door controller (``part=lower``) with
+its upper half above it, in the same state, and the other way round; one door per level, in the south wall;
+NeroColonies' default size limits; a full floor; a south entrance and a way through to the north side, through the
+door; a walkable way to every monitor; block light of at least 1 on every roofed cell a mob could stand on
+(reachable or not); no floating block; upgrades never shrink; the monitors of a level and the door standing on the
+same plot cell, in the same state, in every higher level (an upgrade never replaces a block entity); more monitors
+per level; the door billed once (on its controller half); a bill that rises per level; the Guard trade and the
+guard_post role on every level; stage settled or growing; display names in ``en_us``. ``--check`` also fails on drift.
 
 Coordinates: x runs west -> east, z runs north -> south, y up. The FRONT is the +Z (south) side, where the
 entrance is. Layer 0 is the floor. The plot of a chain is its top level's footprint; a lower level stands
@@ -89,9 +93,18 @@ LIGHT = core("void_crystal_block")      # a steady block light of 6
 # The fitting: NeroSecurity's Security Monitor, facing into the gate passage's south end.
 MONITOR = ns("security_monitor[facing=south,lockdown=false]")
 
+# The entrance: NeroSecurity's Security Door, facing south (out of the building), shut. Both halves are placed; the
+# lower half is the controller and holds the block entity.
+DOOR = ns("security_door")
+DOOR_LOWER = ns("security_door[animating=false,facing=south,open=false,part=lower,sealed=false]")
+DOOR_UPPER = ns("security_door[animating=false,facing=south,open=false,part=upper,sealed=false]")
+DOORS = {DOOR}
+
 # Safe to place unowned: an unlinked monitor shows nothing, records nothing and publishes nothing; it needs no
-# power and holds no items. Every other NeroSecurity block is left out (see the module docstring).
-SAFE_FITTINGS = {ns("security_monitor")}
+# power and holds no items. An unlinked door is public (anyone opens it by hand), publishes nothing, and lets
+# residents through on protected ground. Every other NeroSecurity block is left out (see the module docstring).
+MONITORS = {ns("security_monitor")}
+SAFE_FITTINGS = MONITORS | DOORS
 FIXTURES = SAFE_FITTINGS       # priced one for one, never move between levels, and reachable on foot
 
 # --------------------------------------------------------------------------- the chain
@@ -101,6 +114,7 @@ PLOT = (13, 11)
 # Each level's footprint in plot cells: (x0, z0, x1, z1). Centred on X, flush with the south edge (z = 10).
 FOOTPRINTS = {1: (2, 4, 10, 10), 2: (1, 2, 11, 10), 3: (0, 0, 12, 10)}
 GATE = (5, 7)                  # plot x range of the gate passage, through the south and the north wall
+DOOR_X = 6                     # plot x of the Security Door in the south wall (the rest of the south gate is wall)
 ROW = 5                        # plot z of the monitor row, just inside level I's north wall
 
 # (level first placed, plot x, layer, plot z, state). The monitors flank the passage, never in it.
@@ -175,11 +189,13 @@ def gatehouse(level):
                 b.set(x, 4, z, ROOF)
                 # Air above the roof, so an upgrade clears the battlements of the smaller level below.
                 b.set(x, 5, z, AIR)
-    # The gate passage, two high, through the south wall and the north wall.
+    # The gate passage, two high, through the south wall and the north wall. Its south end is the Security Door.
     for px in rng(*GATE):
         for y in (1, 2):
-            b.set(px - x0, y, d - 1, AIR)
+            b.set(px - x0, y, d - 1, AIR if px == DOOR_X else WALL)
             b.set(px - x0, y, 0, AIR)
+    b.set(DOOR_X - x0, 1, d - 1, DOOR_LOWER)
+    b.set(DOOR_X - x0, 2, d - 1, DOOR_UPPER)
     for tier, px, y, pz, state in FITTINGS:
         if tier <= level:
             if not (x0 < px < x1 and z0 < pz < z1):
@@ -192,19 +208,24 @@ def gatehouse(level):
 
 # --------------------------------------------------------------------------- materials
 
+def billed(state):
+    """Whether a cell is billed: a door's upper half comes with its controller (one door item places both)."""
+    return not (block_id(state) in DOORS and "part=upper" in state)
+
+
 def materials_for(states, lower_states):
-    """The bill. Monitors are priced for what this level adds over the level below, one for one: the standing
-    ones are kept, never re-laid. Lights and glass one for one; bulk building blocks at 45 % (rounded up), as
-    NeroColonies prices its own. Largest first."""
+    """The bill. Monitors and the door are priced for what this level adds over the level below, one for one: the
+    standing ones are kept, never re-laid. The door is billed once, on its controller half. Lights and glass one
+    for one; bulk building blocks at 45 % (rounded up), as NeroColonies prices its own. Largest first."""
     counts = {}
     for s in states:
         bid = block_id(s)
-        if bid != AIR:
+        if bid != AIR and billed(s):
             counts[bid] = counts.get(bid, 0) + 1
     before = {}
     for s in lower_states:
         bid = block_id(s)
-        if bid in FIXTURES:
+        if bid in FIXTURES and billed(s):
             before[bid] = before.get(bid, 0) + 1
     out = []
     for bid, n in counts.items():
@@ -322,11 +343,18 @@ def passable(s):
     return s is None or block_id(s) in MOD_AIR
 
 
-def stand_fn(g, W, D):
+def walk_passable(s):
+    """A walker's view: air, or a Security Door (its residents pass opens it for a Neran)."""
+    return passable(s) or block_id(s) in DOORS
+
+
+def stand_fn(g, W, D, through_doors=False):
+    clear = walk_passable if through_doors else passable
+
     def stand(x, y, z):
         if not (0 <= x < W and 0 <= z < D) or y < 1:
             return False
-        if not passable(g.get((x, y, z))) or not passable(g.get((x, y + 1, z))):
+        if not clear(g.get((x, y, z))) or not clear(g.get((x, y + 1, z))):
             return False
         below = g.get((x, y - 1, z))
         return below is not None and block_id(below) not in MOD_AIR
@@ -335,10 +363,10 @@ def stand_fn(g, W, D):
 
 def walk(doc):
     """Cells a walker reaches from the south edge: standing cells with ground below and two clear cells, stepping
-    up or down one block."""
+    up or down one block. A Security Door counts as open (residents pass)."""
     g = grid_of(doc)
     W, D, Hh = dims(doc)
-    stand = stand_fn(g, W, D)
+    stand = stand_fn(g, W, D, through_doors=True)
     seen = set()
     q = deque()
     for x in range(W):
@@ -352,7 +380,7 @@ def walk(doc):
                 n = (x + dx, y + dy, z + dz)
                 if n in seen:
                     continue
-                if dy == 1 and not passable(g.get((x, y + 2, z))):
+                if dy == 1 and not walk_passable(g.get((x, y + 2, z))):
                     continue
                 if stand(*n):
                     seen.add(n)
@@ -479,6 +507,7 @@ def check(bid, doc, lang, all_docs):
         problems.append("no south (+Z) entrance")
     if not any(z == 0 for (_, _, z) in seen):
         problems.append("no way through the gate to the north (-Z) side")
+    problems.extend(door_problems(g, D))
     for (x, y, z), s in g.items():
         if block_id(s) not in FIXTURES:
             continue
@@ -488,6 +517,34 @@ def check(bid, doc, lang, all_docs):
             problems.append("%s at %d,%d,%d cannot be reached on foot" % (block_id(s), x, y, z))
     if doc["name"] not in lang:
         problems.append("display name %s missing from en_us" % doc["name"])
+    return problems
+
+
+def door_problems(g, D):
+    """Every door controller (part=lower) has its upper half right above it in the same state, every upper half its
+    controller right below it, and the level has exactly one door, in the south wall (the entrance)."""
+    problems = []
+    controllers = []
+    for (x, y, z), s in sorted(g.items()):
+        if block_id(s) not in DOORS:
+            continue
+        if "part=lower" in s:
+            controllers.append((x, y, z))
+            partner = g.get((x, y + 1, z))
+            if partner != s.replace("part=lower", "part=upper"):
+                problems.append("door controller at %d,%d,%d has no upper half above it (found %s)"
+                                % (x, y, z, partner))
+        elif "part=upper" in s:
+            partner = g.get((x, y - 1, z))
+            if partner != s.replace("part=upper", "part=lower"):
+                problems.append("door upper half at %d,%d,%d has no controller below it (found %s)"
+                                % (x, y, z, partner))
+        else:
+            problems.append("door at %d,%d,%d names no part" % (x, y, z))
+    if len(controllers) != 1:
+        problems.append("%d doors, not one" % len(controllers))
+    elif controllers[0][2] != D - 1 or controllers[0][1] != 1:
+        problems.append("the door at %d,%d,%d is not the south entrance" % controllers[0])
     return problems
 
 
@@ -503,8 +560,8 @@ def count(doc, blocks):
 
 
 def check_chain(docs):
-    """A lower level's monitors stand, in the same state, in every higher level; each level adds monitors; the
-    bill rises."""
+    """A lower level's monitors and door stand, in the same state, in every higher level; each level adds monitors;
+    the bill rises."""
     problems = []
     top = docs[bid_of(3)]
     pw, pd, _ = dims(top)
@@ -517,10 +574,10 @@ def check_chain(docs):
             a = fitted_cells(docs[bid_of(lower)], pw, pd)
             b = fitted_cells(docs[bid_of(upper)], pw, pd)
             if not a <= b:
-                problems.append("%s: monitors move in %s: %s" % (bid_of(lower), bid_of(upper), sorted(a - b)))
+                problems.append("%s: fittings move in %s: %s" % (bid_of(lower), bid_of(upper), sorted(a - b)))
     for level in LEVELS[1:]:
         doc, below = docs[bid_of(level)], docs[bid_of(level - 1)]
-        if count(doc, FIXTURES) <= count(below, FIXTURES):
+        if count(doc, MONITORS) <= count(below, MONITORS):
             problems.append("%s: no more monitors than the level below" % bid_of(level))
         if sum(m["count"] for m in doc["materials"]) <= sum(m["count"] for m in below["materials"]):
             problems.append("%s: the bill does not rise" % bid_of(level))
@@ -537,9 +594,9 @@ def summary(docs):
     for bid in sorted(docs):
         d = docs[bid]
         W, D, Hh = dims(d)
-        print("%-12s %-8s %-8s %-7s %5d %d security monitors" % (
+        print("%-12s %-8s %-8s %-7s %5d %d security monitors, %d security door" % (
             bid, d["category"], d["stage"], "%dx%dx%d" % (W, D, Hh), sum(x["count"] for x in d["materials"]),
-            count(d, {ns("security_monitor")})))
+            count(d, MONITORS), count(d, DOORS) // 2))
 
 
 def build():

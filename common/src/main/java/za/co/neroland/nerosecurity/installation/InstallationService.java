@@ -17,6 +17,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.protection.ClaimChecks;
+
 import za.co.neroland.nerosecurity.access.AccessAction;
 import za.co.neroland.nerosecurity.access.AccessDecision;
 import za.co.neroland.nerosecurity.access.AccessLevel;
@@ -60,6 +62,9 @@ public final class InstallationService {
 
     /** A hub was placed: register a new installation owned by the placer. */
     public static CreateOutcome createForHub(ServerPlayer placer, ServerLevel level, BlockPos pos) {
+        if (claimedAgainst(placer, level, pos)) {
+            return new CreateOutcome(ServiceResult.failure(Component.translatable("tool.nerosecurity.claimed")), null);
+        }
         MinecraftServer server = level.getServer();
         int max = NeroSecurityConfig.maxInstallationsPerPlayer();
         SecurityInstallations.CreateResult created = SecurityInstallations.get(server)
@@ -263,6 +268,9 @@ public final class InstallationService {
         if (!decision.allowed()) {
             return ServiceResult.failure(decision.message());
         }
+        if (claimedAgainst(actor, level, pos)) {
+            return ServiceResult.failure(Component.translatable("tool.nerosecurity.claimed"));
+        }
         BlockState state = level.getBlockState(pos);
         if (!isDevice(state)) {
             return ServiceResult.failure(Component.translatable("tool.nerosecurity.not_a_device"));
@@ -312,6 +320,24 @@ public final class InstallationService {
             case LIMIT_REACHED -> ServiceResult.failure(Component.translatable("tool.nerosecurity.device_limit", maxDevices));
             case NO_INSTALLATION -> ServiceResult.failure(Component.translatable("tool.nerosecurity.hub_gone"));
         };
+    }
+
+    /**
+     * The claim rule for linking a device or placing a hub: refused when the position is protected ground (Core's
+     * {@code ClaimChecks.isProtected}, for example another player's claim or a colony) and the actor may not act
+     * there ({@code ClaimChecks.mayInteract}). So nobody links a door in someone else's claim to their own
+     * installation. Pure; the world queries are in {@link #claimedAgainst}.
+     */
+    public static boolean claimRefuses(boolean protectedGround, boolean mayInteract) {
+        return protectedGround && !mayInteract;
+    }
+
+    /** {@link #claimRefuses} at {@code pos} for {@code actor}; asks {@code mayInteract} only on protected ground. */
+    private static boolean claimedAgainst(ServerPlayer actor, ServerLevel level, BlockPos pos) {
+        if (!ClaimChecks.isProtected(level, pos)) {
+            return false;
+        }
+        return claimRefuses(true, ClaimChecks.mayInteract(actor, level, pos));
     }
 
     public static ServiceResult unlinkDevice(ServerPlayer actor, Installation installation, DevicePos device) {

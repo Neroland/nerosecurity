@@ -31,8 +31,8 @@ import za.co.neroland.nerosecurity.menu.door.SecurityDoorMenu;
 
 /**
  * "Who can open this door?" — the security door and blast door settings screen on the {@link SecurityScreen}
- * hull: the level ladder with its meaning line, the keycard-only toggle, the redstone toggle (only when the
- * server allows door redstone), the power gauge, the link and condition rows, and the UPGRADES box around the
+ * hull: the level ladder with its meaning line, the keycard-only and residents-pass toggles, the redstone toggle
+ * (only when the server allows door redstone), the power gauge, the link and condition rows, and the UPGRADES box around the
  * two module slots. It draws only what the server sent: every control sends a {@link DoorConfigure} the server
  * re-authorises, and the controls are held until the next snapshot. Disabled controls always say why.
  *
@@ -46,6 +46,8 @@ public class SecurityDoorScreen extends SecurityScreen<SecurityDoorMenu> {
     private static final int LADDER_Y = 30;
     private static final int MEANING_Y = 52;
     private static final int KEYCARD_Y = 76;
+    /** The residents-pass toggle shares the keycard row, on the right. */
+    private static final int RESIDENTS_X = 120;
     private static final int REDSTONE_Y = 92;
     private static final int POWER_Y = 108;
     private static final int LINK_Y = 120;
@@ -62,6 +64,7 @@ public class SecurityDoorScreen extends SecurityScreen<SecurityDoorMenu> {
     private final GaugeMath.RateWindow energyWindow = new GaugeMath.RateWindow();
     private LevelLadder ladder;
     private Toggle keycardOnly;
+    private Toggle residents;
     private Toggle redstone;
 
     public SecurityDoorScreen(SecurityDoorMenu menu, Inventory inventory, Component title) {
@@ -82,6 +85,9 @@ public class SecurityDoorScreen extends SecurityScreen<SecurityDoorMenu> {
         keycardOnly = addRenderableWidget(new Toggle(x + PAD, y + KEYCARD_Y,
                 Component.translatable("door.nerosecurity.toggle.keycard_only"), this::setKeycardOnly));
         keycardOnly.setHelp(Component.translatable("door.nerosecurity.toggle.keycard_only.hint"));
+        residents = addRenderableWidget(new Toggle(x + RESIDENTS_X, y + KEYCARD_Y,
+                Component.translatable("door.nerosecurity.toggle.residents"), this::setResidents));
+        residents.setHelp(Component.translatable("door.nerosecurity.toggle.residents.hint"));
         redstone = addRenderableWidget(new Toggle(x + PAD, y + REDSTONE_Y,
                 Component.translatable("door.nerosecurity.redstone.toggle"), this::setRedstone));
         // Redstone is location-blind: say so where the owner turns it on.
@@ -96,12 +102,14 @@ public class SecurityDoorScreen extends SecurityScreen<SecurityDoorMenu> {
             ladder.select(null);
             ladder.disableAll(waiting);
             keycardOnly.disable(waiting);
+            residents.disable(waiting);
             redstone.disable(waiting);
             redstone.visible = false;
             return;
         }
         ladder.select(snap.minLevel());
         keycardOnly.setChecked(snap.keycardOnly());
+        residents.setChecked(snap.residentsPass());
         redstone.setChecked(snap.mode() != RedstoneMode.IGNORE);
         // Hidden, not disabled: on a server that forbids door redstone the setting does not exist.
         redstone.visible = snap.redstoneAllowed();
@@ -113,12 +121,14 @@ public class SecurityDoorScreen extends SecurityScreen<SecurityDoorMenu> {
             Component reason = Component.translatable(why);
             ladder.disableAll(reason);
             keycardOnly.disable(reason);
+            residents.disable(reason);
             redstone.disable(reason);
             return;
         }
         ladder.enableAll();
         ladder.restrictOwner(snap.viewerLevel(), false, Component.translatable(DoorText.OWNER_ONLY_KEY));
         keycardOnly.enable();
+        residents.enable();
         redstone.enable();
     }
 
@@ -142,7 +152,21 @@ public class SecurityDoorScreen extends SecurityScreen<SecurityDoorMenu> {
     private void send(AccessLevel level, boolean keycardOnlyWanted, RedstoneMode mode) {
         DoorSnapshot snap = snapshot();
         if (snap != null) {
-            sendIntent(new DoorConfigure(snap.pos(), level, keycardOnlyWanted, mode));
+            send(level, keycardOnlyWanted, mode, snap.residentsPass());
+        }
+    }
+
+    private void send(AccessLevel level, boolean keycardOnlyWanted, RedstoneMode mode, boolean residentsWanted) {
+        DoorSnapshot snap = snapshot();
+        if (snap != null) {
+            sendIntent(new DoorConfigure(snap.pos(), level, keycardOnlyWanted, mode, residentsWanted));
+        }
+    }
+
+    private void setResidents(boolean on) {
+        DoorSnapshot snap = snapshot();
+        if (snap != null) {
+            send(snap.minLevel(), snap.keycardOnly(), snap.mode(), on);
         }
     }
 

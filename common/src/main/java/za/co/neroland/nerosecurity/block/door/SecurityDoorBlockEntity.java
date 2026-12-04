@@ -2,11 +2,13 @@ package za.co.neroland.nerosecurity.block.door;
 
 import java.util.EnumSet;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -17,6 +19,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -26,10 +29,12 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
 
 import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerolandcore.machine.AbstractMachineBlockEntity;
+import za.co.neroland.nerolandcore.protection.ClaimChecks;
 import za.co.neroland.nerolandcore.sideconfig.SideConfigComponent;
 
 import za.co.neroland.nerosecurity.access.AccessAction;
@@ -52,6 +57,7 @@ import za.co.neroland.nerosecurity.menu.MenuOpener;
 import za.co.neroland.nerosecurity.menu.door.DoorPayloadHandlers;
 import za.co.neroland.nerosecurity.menu.door.SecurityDoorMenu;
 import za.co.neroland.nerosecurity.notice.RecordingNotice;
+import za.co.neroland.nerosecurity.registry.SecurityTags;
 import za.co.neroland.nerosecurity.sound.SecuritySounds;
 import za.co.neroland.nerosecurity.upgrade.SecurityModule;
 import za.co.neroland.nerosecurity.upgrade.SecurityModuleSlots;
@@ -76,6 +82,13 @@ import za.co.neroland.nerosecurity.platform.VersionCompat;
  * configuration stay on the server. The visual block-state properties
  * {@link AbstractSecurityDoorBlock#ANIMATING} and {@link AbstractSecurityDoorBlock#SEALED} follow the same
  * ticks; sounds come from {@link SecuritySounds}.
+ *
+ * <p>Residents pass: every {@value #RESIDENT_SCAN_TICKS} ticks while the door is shut (or held open by a resident),
+ * the controller looks in a small box around its parts for a living non-player entity whose type is in
+ * {@link SecurityTags#DOOR_RESIDENTS}, and opens for it under {@link DoorRules#residentMayOpen}: on by default on an
+ * unlinked door, the per-door setting on a linked one (off by default, reset on linking). A resident opens the door
+ * the way redstone does: no actor, nothing about the entity stored or published. The door stays open while a resident
+ * is in the box, then closes on the normal auto-close.
  */
 public class SecurityDoorBlockEntity extends AbstractMachineBlockEntity implements MenuProvider {
 
@@ -88,6 +101,11 @@ public class SecurityDoorBlockEntity extends AbstractMachineBlockEntity implemen
     public static final String KEY_OPEN_TICKS = "OpenTicks";
     public static final String KEY_OPENING = "Opening";
     private static final String KEY_AUTO_CLOSE = "AutoClose";
+    private static final String KEY_RESIDENTS_PASS = "ResidentsPass";
+    /** How often (game ticks) the door looks for residents while shut or held open by one. */
+    public static final int RESIDENT_SCAN_TICKS = 5;
+    /** How far (blocks) beyond the door's parts a resident is seen, sideways and front to back. */
+    private static final double RESIDENT_REACH = 1.5D;
     /** Update-tag keys (renderer only). */
     public static final String KEY_DURATION = "Duration";
     public static final String KEY_SYNC_TIME = "SyncTime";
@@ -101,6 +119,8 @@ public class SecurityDoorBlockEntity extends AbstractMachineBlockEntity implemen
 
     private DeviceAccessSettings settings = DeviceAccessSettings.DEFAULT;
     private RedstoneMode redstoneMode = RedstoneMode.IGNORE;
+    /** Linked doors only: whether residents pass (unlinked doors always let residents through). */
+    private boolean residentsPass;
     private final SecurityModuleSlots modules = new SecurityModuleSlots(MODULE_SLOTS,
             EnumSet.of(SecurityModule.HARDNESS, SecurityModule.OPEN_SPEED), this::onModulesChanged);
     private int openTicks;
@@ -111,6 +131,7 @@ public class SecurityDoorBlockEntity extends AbstractMachineBlockEntity implemen
     // transient
     private boolean openedPrivileged;
     private boolean openedByRedstone;
+    private boolean openedByResident;
     private boolean brokenByPlayer;
     private long changedAt;
     /** Client copy of the server's duration (the config base and the modules are not synced). */
@@ -157,6 +178,11 @@ public class SecurityDoorBlockEntity extends AbstractMachineBlockEntity implemen
 
     public RedstoneMode redstoneMode() {
         return redstoneMode;
+    }
+
+    /** The saved residents-pass setting (it applies to a linked door; an unlinked door always lets residents in). */
+    public boolean residentsPass() {
+        return residentsPass;
     }
 
     public SecurityModuleSlots modules() {
@@ -250,15 +276,24 @@ public class SecurityDoorBlockEntity extends AbstractMachineBlockEntity implemen
         return installation != null && NeroSecurityConfig.isLockdownEnabled() && installation.lockdown().active();
     }
 
-    /** Back to the defaults (MEMBER, not keycard-only, redstone ignored): called when the door is linked. */
+    /**
+     * Back to the defaults (MEMBER, not keycard-only, redstone ignored, residents pass off): called when the door
+     * is linked.
+     */
     public void resetSettings() {
-        applySettings(DeviceAccessSettings.DEFAULT, RedstoneMode.IGNORE);
+        applySettings(DeviceAccessSettings.DEFAULT, RedstoneMode.IGNORE, false);
+    }
+
+    /** Applies settings, keeping the residents-pass setting as it is. */
+    public void applySettings(DeviceAccessSettings newSettings, RedstoneMode mode) {
+        applySettings(newSettings, mode, residentsPass);
     }
 
     /** Applies settings from the settings screen (already authorised by the payload handler). */
-    public void applySettings(DeviceAccessSettings newSettings, RedstoneMode mode) {
+    public void applySettings(DeviceAccessSettings newSettings, RedstoneMode mode, boolean residentsPassWanted) {
         this.settings = newSettings == null ? DeviceAccessSettings.DEFAULT : newSettings;
         this.redstoneMode = mode == null ? RedstoneMode.IGNORE : mode;
+        this.residentsPass = residentsPassWanted;
         setChanged();
     }
 
@@ -315,6 +350,11 @@ public class SecurityDoorBlockEntity extends AbstractMachineBlockEntity implemen
             openTicks = duration;
         }
 
+        // 2b. Residents pass (before the countdown, so a resident in the doorway holds the door open).
+        if (!opening || openedByResident) {
+            tickResidents(serverLevel, pos, state, door, installation, linked, lockdown);
+        }
+
         // 3. A fully open door: lockdown seals it, else the auto-close countdown.
         if (isFullyOpen()) {
             if (DoorRules.lockdownCloses(lockdown, openedPrivileged)) {
@@ -351,6 +391,57 @@ public class SecurityDoorBlockEntity extends AbstractMachineBlockEntity implemen
 
         // 6. Visual state (renderer only): ANIMATING / SEALED on every part, the LED inputs in the update tag.
         updateVisuals(level, pos, door, linked, lockdown);
+    }
+
+    /**
+     * Residents pass, every {@value #RESIDENT_SCAN_TICKS} ticks (staggered by position): a shut or closing door opens
+     * for a resident in reach when {@link DoorRules#residentMayOpen} allows it; a door a resident opened has its
+     * auto-close countdown restarted while one is still in reach. Cheap checks first: the rule's settings, then
+     * whether the tag has any member, then one small entity box, then the claim query.
+     */
+    private void tickResidents(ServerLevel serverLevel, BlockPos pos, BlockState state, AbstractSecurityDoorBlock door,
+            @Nullable Installation installation, boolean linked, boolean lockdown) {
+        if (Math.floorMod(serverLevel.getGameTime() + pos.asLong(), (long) RESIDENT_SCAN_TICKS) != 0L) {
+            return;
+        }
+        boolean enabled = DoorRules.residentsPassEnabled(linked, residentsPass);
+        boolean power = !linked || hasPowerToOpen();
+        if (!DoorRules.residentMayOpen(enabled, lockdown, power, true)
+                || !BuiltInRegistries.ENTITY_TYPE.getTagOrEmpty(SecurityTags.DOOR_RESIDENTS).iterator().hasNext()
+                || !residentInReach(serverLevel, pos, state, door)
+                || !DoorRules.residentMayOpen(enabled, lockdown, power, ClaimChecks.isProtected(serverLevel, pos))) {
+            return;
+        }
+        if (!opening) {
+            startOpening(null, false, installation);
+            openedByResident = true;
+        } else if (isFullyOpen()) {
+            autoCloseTicks = Math.max(autoCloseTicks, NeroSecurityConfig.doorAutoCloseTicks());
+        }
+    }
+
+    /** Whether a living non-player entity whose type is in {@link SecurityTags#DOOR_RESIDENTS} is near the door. */
+    private static boolean residentInReach(ServerLevel serverLevel, BlockPos controller, BlockState state,
+            AbstractSecurityDoorBlock door) {
+        List<BlockPos> parts = door.partPositions(controller, state.getValue(AbstractSecurityDoorBlock.FACING));
+        int minX = Integer.MAX_VALUE;
+        int minY = Integer.MAX_VALUE;
+        int minZ = Integer.MAX_VALUE;
+        int maxX = Integer.MIN_VALUE;
+        int maxY = Integer.MIN_VALUE;
+        int maxZ = Integer.MIN_VALUE;
+        for (BlockPos p : parts) {
+            minX = Math.min(minX, p.getX());
+            minY = Math.min(minY, p.getY());
+            minZ = Math.min(minZ, p.getZ());
+            maxX = Math.max(maxX, p.getX());
+            maxY = Math.max(maxY, p.getY());
+            maxZ = Math.max(maxZ, p.getZ());
+        }
+        AABB box = new AABB(minX - RESIDENT_REACH, minY, minZ - RESIDENT_REACH,
+                maxX + 1.0D + RESIDENT_REACH, maxY + 1.0D, maxZ + 1.0D + RESIDENT_REACH);
+        return !serverLevel.getEntitiesOfClass(LivingEntity.class, box,
+                e -> !(e instanceof Player) && e.isAlive() && e.getType().is(SecurityTags.DOOR_RESIDENTS)).isEmpty();
     }
 
     /**
@@ -422,6 +513,7 @@ public class SecurityDoorBlockEntity extends AbstractMachineBlockEntity implemen
         opening = true;
         openedPrivileged = privileged;
         openedByRedstone = false;
+        openedByResident = false;
         int cost = NeroSecurityConfig.doorOpenCost();
         if (cost > 0 && energy.getAmount() > 0) {
             energy.consume(cost);
@@ -443,6 +535,7 @@ public class SecurityDoorBlockEntity extends AbstractMachineBlockEntity implemen
         autoCloseTicks = 0;
         openedPrivileged = false;
         openedByRedstone = false;
+        openedByResident = false;
         if (level != null && getBlockState().getBlock() instanceof AbstractSecurityDoorBlock door) {
             door.setOpen(level, worldPosition, false);
         }
@@ -627,6 +720,7 @@ public class SecurityDoorBlockEntity extends AbstractMachineBlockEntity implemen
     *///?}
         settings.save(output.child(KEY_SETTINGS));
         output.putString(KEY_REDSTONE, redstoneMode.serializedName());
+        output.putBoolean(KEY_RESIDENTS_PASS, residentsPass);
         modules.save(output.child(KEY_MODULES));
         output.putInt(KEY_OPEN_TICKS, openTicks);
         output.putBoolean(KEY_OPENING, opening);
@@ -648,6 +742,7 @@ public class SecurityDoorBlockEntity extends AbstractMachineBlockEntity implemen
         }
         this.settings = DeviceAccessSettings.load(input.childOrEmpty(KEY_SETTINGS));
         this.redstoneMode = RedstoneMode.byName(input.getStringOr(KEY_REDSTONE, ""));
+        this.residentsPass = input.getBooleanOr(KEY_RESIDENTS_PASS, false);
         modules.load(input.childOrEmpty(KEY_MODULES));
         this.openTicks = Math.max(0, input.getIntOr(KEY_OPEN_TICKS, 0));
         this.opening = input.getBooleanOr(KEY_OPENING, false);
