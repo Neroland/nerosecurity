@@ -9,8 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.10.0] - 2026-12-04
 
-Built on the 26.3 cells and NeoForge 1.21.1, tests and `ecjCheck` green; not run in a game client.
-
 ### Added
 
 - The **Gatehouse** for NeroColonies: three blueprint levels of a guard post with a gate passage through it
