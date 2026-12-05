@@ -8,6 +8,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.IntSupplier;
 
 import com.google.gson.JsonObject;
 
@@ -15,14 +16,17 @@ import net.minecraft.server.MinecraftServer;
 
 import za.co.neroland.nerolandcore.link.LinkAlert;
 import za.co.neroland.nerolandcore.link.LinkEvent;
+import za.co.neroland.nerolandcore.map.MapAlert;
 
 import za.co.neroland.nerosecurity.NeroSecurityCommon;
 import za.co.neroland.nerosecurity.config.NeroSecurityConfig;
 import za.co.neroland.nerosecurity.data.SecurityData;
 import za.co.neroland.nerosecurity.event.SecurityEvent;
 import za.co.neroland.nerosecurity.event.SecurityEventBus;
+import za.co.neroland.nerosecurity.event.SecurityEventType;
 import za.co.neroland.nerosecurity.installation.Installation;
 import za.co.neroland.nerosecurity.installation.SecurityInstallations;
+import za.co.neroland.nerosecurity.map.SecurityMapAlerts;
 import za.co.neroland.nerosecurity.server.ServerHooks;
 
 /**
@@ -38,6 +42,10 @@ import za.co.neroland.nerosecurity.server.ServerHooks;
  *   <li>the alert {@code nerosecurity.<installationId>.<kind>} is raised (replacing the previous one, so one
  *       kind at one installation is one alert whose text refreshes "+N more").</li>
  * </ol>
+ *
+ * <p>When the alert is a breach an alarm reacts to, or a lockdown starting, the same recipients also get a located
+ * map alert at the installation's hub ({@link SecurityMapAlerts}), cleared when the alarms are silenced or the
+ * lockdown ends.
  *
  * <p>Recipients come from {@link SecurityLinkAccess#recipients} (stored owners, officers when "notify
  * officers" is on, never the actor). Rows carry an {@code actorKind}, never an actor. All notification and
@@ -119,11 +127,19 @@ public final class SecurityLinkEvents {
         private final LinkContext ctx;
         private final LinkEventMapper mapper;
         private final PushCoalescer coalescer;
+        private final SecurityMapAlerts.Sink mapAlerts;
+        private final IntSupplier alarmActiveTicks;
         /** Players alerted this session (for the retention sweep); memory only, bounded, erased per player. */
         private final Set<UUID> raisedFor = new LinkedHashSet<>();
 
         Pipeline(LinkContext ctx) {
+            this(ctx, SecurityMapAlerts.LIVE, Pipeline::configuredAlarmTicks);
+        }
+
+        Pipeline(LinkContext ctx, SecurityMapAlerts.Sink mapAlerts, IntSupplier alarmActiveTicks) {
             this.ctx = ctx;
+            this.mapAlerts = mapAlerts;
+            this.alarmActiveTicks = alarmActiveTicks;
             this.mapper = new LinkEventMapper(() -> ctx.settings().deniedThreshold(),
                     () -> ctx.settings().deniedWindowMs());
             this.coalescer = new PushCoalescer(() -> ctx.settings().cooldownMs(), PushCoalescer.DEFAULT_MAX_WINDOWS);
@@ -134,7 +150,7 @@ public final class SecurityLinkEvents {
                 return;
             }
             LinkSettings settings = ctx.settings();
-            if (!settings.moduleEnabled() || !settings.pushEnabled()) {
+            if (!settings.moduleEnabled()) {
                 return;
             }
             SecurityInstallations store = ctx.installations();
@@ -143,6 +159,11 @@ public final class SecurityLinkEvents {
             }
             Installation installation = store.byId(event.installationId()).orElse(null);
             if (installation == null) {
+                return;
+            }
+            // Before the push gate, so an alert raised before notifications were switched off still clears.
+            clearMapAlerts(installation, event.type());
+            if (!settings.pushEnabled()) {
                 return;
             }
             long now = ctx.now();
@@ -235,6 +256,52 @@ public final class SecurityLinkEvents {
             }
             ctx.raiseAlert(recipient, LinkAlert.raise(PushCopy.alertId(installation.id(), kind),
                     SecurityLinkModule.MODULE_ID, severity, PushCopy.alertText(installation.name(), kind, extra)));
+            raiseMapAlert(recipient, installation, kind);
+        }
+
+        /** The located twin of a stored alert, for the same recipient; only breaches and a lockdown starting. */
+        private void raiseMapAlert(UUID recipient, Installation installation, PushKind kind) {
+            if (!SecurityMapAlerts.located(kind)) {
+                return;
+            }
+            try {
+                MapAlert alert = SecurityMapAlerts.alert(installation, kind,
+                        SecurityMapAlerts.ttlSeconds(kind, alarmActiveTicks.getAsInt()));
+                if (alert != null) {
+                    mapAlerts.raise(recipient, alert);
+                }
+            } catch (RuntimeException | LinkageError e) {
+                // A map consumer is optional; the stored alert above already went out.
+            }
+        }
+
+        /**
+         * Clears the located alerts {@code type} ends, for every current recipient (clearing one nobody shows is a
+         * no-op on the consumer's side).
+         */
+        private void clearMapAlerts(Installation installation, SecurityEventType type) {
+            Set<PushKind> ended = SecurityMapAlerts.clearedBy(type);
+            if (ended.isEmpty()) {
+                return;
+            }
+            try {
+                for (UUID recipient : SecurityLinkAccess.recipients(installation, null)) {
+                    for (PushKind kind : ended) {
+                        mapAlerts.clear(recipient, SecurityMapAlerts.MODULE_ID,
+                                SecurityMapAlerts.alertId(installation.id(), kind));
+                    }
+                }
+            } catch (RuntimeException | LinkageError e) {
+                // A map consumer is optional; the alert's time to live still ends it.
+            }
+        }
+
+        private static int configuredAlarmTicks() {
+            try {
+                return NeroSecurityConfig.alarmActiveTicks();
+            } catch (RuntimeException | LinkageError e) {
+                return 0;
+            }
         }
 
         private Set<String> alertIds(UUID recipient) {

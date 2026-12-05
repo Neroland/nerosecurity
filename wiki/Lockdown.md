@@ -59,6 +59,7 @@ one. See [NeroLink App and Notifications](Companion-App.md) for the trade-off.
 
 ## See also
 
+- [Maps](Maps.md) — a lockdown is pinned on owners' maps until it ends
 - [Access Levels](Access-Levels.md)
 - [Sensors and Alarms](Sensors-and-Alarms.md)
 - [Home](Home.md)

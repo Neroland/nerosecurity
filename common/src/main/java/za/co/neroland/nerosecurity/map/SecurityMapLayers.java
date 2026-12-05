@@ -5,6 +5,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
+import java.util.function.BooleanSupplier;
 import java.util.function.Function;
 
 import net.minecraft.core.BlockPos;
@@ -19,9 +21,11 @@ import org.slf4j.LoggerFactory;
 import za.co.neroland.nerosecurity.NeroSecurityCommon;
 import za.co.neroland.nerosecurity.installation.DevicePos;
 import za.co.neroland.nerosecurity.installation.Installation;
+import za.co.neroland.nerosecurity.link.SecurityLinkModule;
 import za.co.neroland.nerolandcore.map.MapArea;
 import za.co.neroland.nerolandcore.map.MapAreaStyle;
 import za.co.neroland.nerolandcore.map.MapBounds;
+import za.co.neroland.nerolandcore.map.MapCard;
 import za.co.neroland.nerolandcore.map.MapLabel;
 import za.co.neroland.nerolandcore.map.MapLayerInfo;
 import za.co.neroland.nerolandcore.map.MapLayerProvider;
@@ -42,6 +46,12 @@ import za.co.neroland.nerolandcore.map.MapViewer;
  *   <li>{@code fields}: the footprint of each force field whose emitter is loaded, enabled and validly set.</li>
  * </ul>
  * No id, label or detail carries a player's name or id; ids come from installation ids and block positions.
+ *
+ * <p>Since 0.12.0 each hub marker carries a {@link MapCard}: the link module's {@code installations} section narrowed
+ * to that one installation (its status, device counts and lockdown state, asked as the viewer, so a member sees the
+ * member row and an officer or owner the full one). It offers no action: every NeroSecurity link action needs
+ * parameters (an installation, a duration, an on/off choice or an alert id), which a card cannot supply. The card is
+ * attached only while the link module is registered.
  */
 public final class SecurityMapLayers implements MapLayerProvider {
 
@@ -65,21 +75,32 @@ public final class SecurityMapLayers implements MapLayerProvider {
                     MapScope.MEMBERS).withDefaults(true, false),
             MapLayerInfo.of(FIELDS, "map.layer.nerosecurity.fields", ICON_FIELD, MapScope.MEMBERS));
 
-    private final Function<MinecraftServer, SecurityMapSource> sources;
+    /** The link section a hub marker's card shows, and its one parameter (0.12.0). */
+    public static final String CARD_SECTION = SecurityLinkModule.SECTION_INSTALLATIONS;
+    public static final String CARD_PARAM_INSTALLATION = "installation";
 
-    private SecurityMapLayers(Function<MinecraftServer, SecurityMapSource> sources) {
+    private final Function<MinecraftServer, SecurityMapSource> sources;
+    private final BooleanSupplier cards;
+
+    private SecurityMapLayers(Function<MinecraftServer, SecurityMapSource> sources, BooleanSupplier cards) {
         this.sources = sources;
+        this.cards = cards;
     }
 
-    /** A provider over {@code sources}; the live one is {@link SecurityMapSource#of}. */
+    /** A provider over {@code sources}, with hub cards; the live one is {@link SecurityMapSource#of}. */
     public static SecurityMapLayers create(Function<MinecraftServer, SecurityMapSource> sources) {
-        return new SecurityMapLayers(sources);
+        return create(sources, () -> true);
+    }
+
+    /** A provider over {@code sources} that attaches hub cards while {@code cards} answers true. */
+    public static SecurityMapLayers create(Function<MinecraftServer, SecurityMapSource> sources, BooleanSupplier cards) {
+        return new SecurityMapLayers(sources, cards == null ? () -> false : cards);
     }
 
     /** Registers the provider with Core's map registry. Never throws. */
     public static void register() {
         try {
-            MapLayerRegistry.register(create(SecurityMapSource::of));
+            MapLayerRegistry.register(create(SecurityMapSource::of, SecurityLinkModule::isRegistered));
         } catch (RuntimeException | LinkageError e) {
             LOG.warn("NeroSecurity map layers not registered ({})", e.getClass().getSimpleName());
         }
@@ -115,12 +136,14 @@ public final class SecurityMapLayers implements MapLayerProvider {
         }
         Identifier dim = dimension.identifier();
         BlockPos from = viewer.position().orElse(new BlockPos(bounds.centreX(), 64, bounds.centreZ()));
+        boolean withCards = cards.getAsBoolean();
         List<Device> devices = new ArrayList<>();
         for (Installation installation : visible) {
             DevicePos hub = installation.hubPos();
             if (hub != null && dim.equals(hub.dimension()) && !sink.isFull(INSTALLATIONS)) {
                 sink.marker(MapMarker.builder("hub/" + installation.id(), INSTALLATIONS, dimension, hub.pos())
-                        .label(MapLabel.literal(installation.name())).build());
+                        .label(MapLabel.literal(installation.name()))
+                        .card(withCards ? installationCard(installation.id()) : null).build());
             }
             for (Map.Entry<DevicePos, Identifier> device : installation.devices().entrySet()) {
                 DevicePos at = device.getKey();
@@ -149,6 +172,15 @@ public final class SecurityMapLayers implements MapLayerProvider {
     }
 
     private record Device(DevicePos at, Identifier kind) {
+    }
+
+    /**
+     * The card on one of the viewer's hub markers: the link module's {@code installations} section narrowed to this
+     * installation by its id (the same id the viewer already receives in that section). No action. Pure.
+     */
+    public static MapCard installationCard(UUID installationId) {
+        return MapCard.of(SecurityLinkModule.MODULE_ID, CARD_SECTION)
+                .withParam(CARD_PARAM_INSTALLATION, installationId.toString());
     }
 
     /** The device block's own lang key, or a generic one. */

@@ -5,20 +5,38 @@ All notable changes to **NeroSecurity** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.12.0] - 2026-12-05
 
 ### Added
 
+- **Located alarm alerts** (Neroland Core 1.27.0 map alerts): when a breach an alarm reacts to (laser grid tripped,
+  motion detected, door or chest forced, device broken, force field overloaded) or a lockdown starting raises its
+  stored Core alert, the same players (the installation's owners, and officers when "notify officers" is on; never
+  the player who caused it) also get a located alert at the installation's hub for a map mod to pin. It carries the
+  stored alert's severity and fixed phrase and nothing about who caused it or where. Silencing the alarms (in game
+  or with the app's `silence_alarm`) clears the breach alerts; a lockdown ending (cleared, auto-released or an
+  operator unlock) clears the lockdown alert. Otherwise a breach alert lasts as long as an alarm stays lit (at
+  least a minute) and a lockdown alert at most ten minutes. Nothing is stored or logged (`map/SecurityMapAlerts`).
+- **Installation cards** (Neroland Core 1.27.0 marker cards): each hub marker on the `installations` map layer
+  points at the link module's `installations` section for that one installation, asked as the viewer, so a card
+  shows exactly the app's row for them (full for owners and officers, the member row for members). No action is
+  offered: every link action needs parameters a card cannot supply. Attached only while the link module is
+  registered.
+- The link section `installations` takes an optional `installation` parameter (an id the requester already
+  receives there) and then answers with that one row, under the same visibility rule; an id the requester cannot
+  see answers `unknown installation`, as `events` and `devices` do. Schema version unchanged.
 - Create compatibility (data only): every NeroSecurity block is in Create's `create:non_movable` block tag
   (`data/create/tags/block/non_movable.json`), so a Create contraption cannot carry a hub, door, secure chest,
   sensor, alarm, monitor, programmer, emitter or field block away from the installation it is linked to by
   position. No dependency on Create; the tag is only read when Create is installed (Create for Minecraft 1.20.1 on
   Forge and Fabric, 1.21.1 on NeoForge). Wiki page `Create-Compatibility.md`.
+- Wiki page `Maps.md`.
 
 ### Changed
 
-- Dependencies: Neroland Core 1.26.4; optional siblings NeroEconomy 0.9.2, NeroFactions 0.10.3, NeroColonies 0.11.0
-  and Nerospace 2.8.0; NeoForge, Forge 26.3 and Fabric API patch updates on their Minecraft lines.
+- Dependencies: Neroland Core 1.27.0 (now the minimum); optional siblings NeroEconomy 0.10.0, NeroFactions 0.10.3,
+  NeroColonies 1.0.0 and Nerospace 2.11.0; NeoForge, Forge 26.3 and Fabric API patch updates on their Minecraft
+  lines.
 
 ## [0.11.0] - 2026-12-04
 

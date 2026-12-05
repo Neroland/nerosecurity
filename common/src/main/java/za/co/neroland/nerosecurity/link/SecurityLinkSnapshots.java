@@ -94,7 +94,7 @@ final class SecurityLinkSnapshots implements LinkSnapshotProvider {
                 return empty(section);
             }
             return switch (section == null ? "" : section) {
-                case SecurityLinkModule.SECTION_INSTALLATIONS -> installations(store, playerId);
+                case SecurityLinkModule.SECTION_INSTALLATIONS -> installations(store, playerId, params);
                 case SecurityLinkModule.SECTION_EVENTS -> events(store, playerId, params);
                 case SecurityLinkModule.SECTION_DEVICES -> devices(store, playerId, params);
                 case SecurityLinkModule.SECTION_LOG -> log(store, playerId);
@@ -110,8 +110,26 @@ final class SecurityLinkSnapshots implements LinkSnapshotProvider {
     // --- installations ----------------------------------------------------------------------------
 
     JsonObject installations(SecurityInstallations store, UUID player) {
+        return installations(store, player, null);
+    }
+
+    /**
+     * The requester's installations. With an {@code installation} parameter (an id the requester already receives
+     * in this section) only that one row, by the same visibility rule; an id they cannot see answers
+     * {@code "unknown installation"}, exactly as {@code events} and {@code devices} do. A map marker card asks for
+     * the one installation under the marker this way.
+     */
+    JsonObject installations(SecurityInstallations store, UUID player, @Nullable Map<String, String> params) {
         LinkSettings settings = ctx.settings();
         long now = ctx.now();
+        String requested = params == null ? null : params.get("installation");
+        Installation only = null;
+        if (requested != null && !requested.isBlank()) {
+            only = SecurityLinkAccess.param(ctx, store, player, requested);
+            if (only == null) {
+                return error("unknown installation");
+            }
+        }
         JsonObject out = header(now);
         out.addProperty("lockdownEnabled", settings.lockdownEnabled());
         out.addProperty("auditEnabled", settings.auditEnabled());
@@ -125,6 +143,9 @@ final class SecurityLinkSnapshots implements LinkSnapshotProvider {
         List<LinkAlert> alerts = ownAlerts(player);
         JsonArray rows = new JsonArray();
         for (Installation installation : SecurityLinkAccess.visible(ctx, store, player)) {
+            if (only != null && !only.id().equals(installation.id())) {
+                continue;
+            }
             Role role = SecurityLinkAccess.visibleRole(ctx, installation, player);
             rows.add(role.atLeastOfficer() ? fullRow(installation, role, settings, alerts, now)
                     : memberRow(installation, role));

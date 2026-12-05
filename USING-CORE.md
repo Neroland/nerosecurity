@@ -2,8 +2,8 @@
 
 Every Neroland Core surface this mod actually consumes, checked against the `za.co.neroland.nerolandcore`
 imports in `common/src` and the three loader source trees. NeroSecurity compiles against
-**Neroland Core 1.17.0** and floors every loader manifest at that compiled version
-(`[1.17.0,2.0)` on NeoForge/Forge, `>=1.17.0 <2.0.0` on Fabric), so an older Core is refused by
+**Neroland Core 1.27.0** and floors every loader manifest at that compiled version
+(`[1.27.0,2.0)` on NeoForge/Forge, `>=1.27.0 <2.0.0` on Fabric), so an older Core is refused by
 the loader with a clear message instead of failing later with a missing-method error.
 
 ## Getting Core at build time
@@ -35,6 +35,7 @@ once in `gradle.properties` (`nerolandcore_version`). `stonecutter.gradle.kts` r
 | `event` | `ThresholdEvents` (+ `ThresholdCrossing`) | Publishing `nerosecurity:lockdown`; listening for faction tier crossings |
 | `reputation` | `ReputationApi` | Reading a player's faction reputation in the NeroFactions bridge |
 | `link` | `NeroLinkRegistry`, `LinkModuleInfo`, `LinkSnapshotProvider`, `LinkActionHandler`, `LinkActionResult`, `LinkEvent`, `LinkAlert`, `LinkAlerts` | The NeroLink companion-app module |
+| `map` | `MapLayerRegistry`, `MapLayerProvider`, `MapLayerInfo`, `MapLayerSink`, `MapMarker`, `MapArea`, `MapCard`, `MapAlert`, `MapAlerts` | Map layers for a map mod, hub marker cards and located alarm alerts |
 
 ## Config — `za.co.neroland.nerolandcore.config`
 
@@ -138,6 +139,19 @@ per-player `LinkAlert`s through `LinkAlerts`. `privacy/SecurityPrivacyActions` r
 count a player's unread alerts for their data export. The whole contract is in
 [USING-NEROLINK.md](USING-NEROLINK.md). A missing or older Core link API logs one warning and leaves
 every installation working.
+
+## Map layers — `za.co.neroland.nerolandcore.map`
+
+**Used:** `MapLayerRegistry`, `MapLayerProvider`, `MapLayerInfo`, `MapScope`, `MapLayerSink`, `MapMarker`,
+`MapLabel`, `MapArea`, `MapAreaStyle`, `MapBounds`, `MapViewer`, `MapCard` (1.27.0), `MapAlert` and `MapAlerts`
+(1.27.0).
+
+`map/SecurityMapLayers` registers three members-only layers (installations, devices, field footprints), scoped by the
+link module's own rule. Since 0.12.0 each hub marker carries a `MapCard` pointing at the link module's
+`installations` section with an `installation` parameter (that one installation, asked as the viewer), with no
+action. `map/SecurityMapAlerts` raises a `MapAlert` at the hub for each stored alarm-breach or lockdown-start
+`LinkAlert`, to the same recipients, and clears it when the alarms are silenced or the lockdown ends. NeroSecurity
+depends on no map mod.
 
 ## What is *not* used
 

@@ -107,5 +107,6 @@ owner's bases, and with `full` also seal them. A careful choice is `release` wit
 
 ## See also
 
+- [Maps](Maps.md) — the same installation details as a map marker card, and alerts pinned on the map
 - [Lockdown](Lockdown.md)
 - [Home](Home.md)
