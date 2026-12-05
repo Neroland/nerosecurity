@@ -55,6 +55,7 @@ public final class SecurityLinkModule {
     private static final LinkRequestDedup DEDUP = new LinkRequestDedup();
     private static final LinkRateLimiter LIMITER = LinkRateLimiter.standard();
     private static volatile SecurityLinkEvents.Pipeline pipeline;
+    private static volatile boolean registered;
 
     private SecurityLinkModule() {
     }
@@ -76,6 +77,7 @@ public final class SecurityLinkModule {
             NeroLinkRegistry.registerActionHandler(new SecurityLinkActions(ctx, DEDUP, LIMITER), info);
             SecurityLinkEvents.init(events);
             LoginAlertSummary.init(ctx);
+            registered = true;
             NeroSecurityCommon.LOGGER.info("[NeroSecurity] link module registered ({} sections, {} actions).",
                     SECTIONS.size(), ACTIONS.size());
         } catch (RuntimeException | LinkageError e) {
@@ -83,6 +85,11 @@ public final class SecurityLinkModule {
             NeroSecurityCommon.LOGGER.warn("[NeroSecurity] link module not registered ({}); installations are "
                     + "unaffected.", e.getClass().getName());
         }
+    }
+
+    /** Whether the module's sections and actions are registered with Core (map cards point at them). */
+    public static boolean isRegistered() {
+        return registered;
     }
 
     /** Whether the link module holds any transient state for {@code player} (erasure-conformance probe). */

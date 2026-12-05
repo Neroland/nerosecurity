@@ -56,8 +56,8 @@ public enum PushKind {
         return bypassesCooldown;
     }
 
-    /** The lang key of this kind's fixed phrase. */
-    String phraseKey() {
+    /** The lang key of this kind's fixed phrase (the one its stored alert and its map alert use). */
+    public String phraseKey() {
         return eventType != null ? EventPhrases.key(eventType) : "link.nerosecurity." + jsonName();
     }
 

@@ -330,6 +330,20 @@ Switching it off: a server operator sets `pushNotificationsEnabled=false` (no no
 summaries for anyone on that server) or `linkModuleEnabled=false` (the app sees nothing from NeroSecurity);
 you switch the Security category off in the app, or unpair the app.
 
+## On a map (map mods)
+
+If the server runs a map mod that reads Neroland Core's map registry, NeroSecurity answers it with your own
+installations only (those you own or have a member row on, by the companion app's rule): hub and device markers,
+active force-field footprints, and since 0.12.0 a **card** on each hub marker that shows the companion app's
+installation details for that one installation, asked as you. When a breach an alarm reacts to, or a lockdown
+starting, sends you a stored alert, the same alert is also handed to the map mod as a **located alert** at the
+installation's hub, for the same recipients (owners, and officers when "notify officers" is on; never the player
+who caused it), and withdrawn when the alarms are silenced or the lockdown ends. It carries the installation id,
+the hub's position and dimension, a severity and the same fixed phrase as the stored alert; never a player's name,
+id or position, an intruder's or device's position, camera data or audit-log rows. NeroSecurity stores and logs
+none of it; what the map mod does with it is described by that mod's own privacy notes.
+`pushNotificationsEnabled=false` turns the located alerts off with the stored ones.
+
 ## Legal basis and your rights (GDPR / POPIA)
 
 The audit log and the sensors' presence events are processed on the basis of the base owner's **legitimate

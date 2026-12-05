@@ -98,6 +98,12 @@ example "Laser grid tripped" / "Orbital Lab (+3 more)". It never contains a play
 position. It passes through the NeroLink relay and your phone's push service, which see those two lines
 while delivering it. See [NeroLink App and Notifications](Companion-App.md).
 
+## On a map
+
+With a map mod that reads Neroland Core's map registry, you see only your own installations, their cards and
+alerts pinned at their hubs. Nothing about who caused an alert, or where they were, is ever shown, and
+NeroSecurity stores none of it. See [Maps](Maps.md).
+
 ## What server owners can switch off
 
 | Setting | Effect when `false` |

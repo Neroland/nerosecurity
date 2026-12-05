@@ -1,7 +1,7 @@
 # NeroSecurity Wiki
 
 Fabric supports Minecraft 1.20 through 1.20.6. Forge supports 1.20 through 1.20.4 and 1.20.6. NeoForge supports 1.20.2 through 1.20.6, with the Forge jar for legacy NeoForge 1.20.1.
-Use Neroland Core 1.24.0 or newer (below 2.0) for the same Minecraft version and loader.
+Use Neroland Core 1.27.0 or newer (below 2.0) for the same Minecraft version and loader.
 
 
 Player- and contributor-facing documentation for **NeroSecurity**, part of the Neroland ecosystem.
@@ -29,6 +29,7 @@ nothing makes a door unbreakable. Owners are never locked out of their own base.
 - [Lockdown](Lockdown.md) — sealing a whole installation, and alarm lockdowns
 - [Force Fields](Force-Fields.md) — emitters, power, overload and the raid-server preset
 - [NeroLink App and Notifications](Companion-App.md) — the companion app and phone notifications
+- [Maps](Maps.md) — your installations on a map, their cards and located alarm alerts
 - [Blocks and Screens](Blocks-and-Screens.md) — every block, item, recipe, tooltip and screen
 
 ### Reference

@@ -96,6 +96,36 @@ class SecurityLinkSnapshotsTest {
     }
 
     @Test
+    void installationsNarrowToOneVisibleInstallationForAMapCard() {
+        SecurityLinkSnapshots s = setup();
+        Installation other = ctx.install(owner, "Annex", 40);
+        Map<String, String> one = Map.of("installation", lab.id().toString());
+
+        JsonObject owned = s.snapshot(owner, "installations", one);
+        assertEquals(1, owned.getAsJsonArray("installations").size());
+        JsonObject row = owned.getAsJsonArray("installations").get(0).getAsJsonObject();
+        assertEquals(lab.id().toString(), row.get("id").getAsString());
+        assertTrue(row.has("deviceCounts"), "the owner still gets the full row");
+        assertEquals(2, s.snapshot(owner, "installations", Map.of()).getAsJsonArray("installations").size());
+        assertEquals(other.id().toString(), s.snapshot(owner, "installations",
+                Map.of("installation", other.id().toString())).getAsJsonArray("installations").get(0)
+                .getAsJsonObject().get("id").getAsString());
+
+        JsonObject memberRow = s.snapshot(member, "installations", one).getAsJsonArray("installations").get(0)
+                .getAsJsonObject();
+        assertEquals(Set.of("id", "name", "dimension", "role", "lockdown"), memberRow.keySet(),
+                "a member still gets the member row");
+
+        assertEquals("unknown installation", s.snapshot(intruder, "installations", one).get("error").getAsString(),
+                "a stranger cannot address someone else's installation");
+        assertEquals("unknown installation", s.snapshot(member, "installations",
+                Map.of("installation", other.id().toString())).get("error").getAsString(),
+                "nor can a member of another one");
+        assertEquals("unknown installation", s.snapshot(owner, "installations",
+                Map.of("installation", "not-an-id")).get("error").getAsString());
+    }
+
+    @Test
     void eventsCarryActorKindsNotActors() {
         SecurityLinkSnapshots s = setup();
         JsonObject out = s.snapshot(officer, "events", Map.of("installation", lab.id().toString()));

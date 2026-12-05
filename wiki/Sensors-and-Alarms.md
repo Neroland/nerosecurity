@@ -104,6 +104,9 @@ Events that arrive within 10 seconds of a firing are counted into it and reporte
 `alarmSilenceMaxMinutes`). A lockdown overrides the silence: every alarm counts as armed while its
 installation is locked down.
 
+**On a map**: with a map mod that reads Neroland Core's map registry, a breach that sends you a stored alert
+also pins a warning on your map at the installation's hub, until the alarms are silenced. See [Maps](Maps.md).
+
 ## Security Monitor
 
 ```text

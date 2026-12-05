@@ -47,7 +47,10 @@ Every response has `schema_version` and `asOf` (epoch ms).
 
 ### `installations`
 
-No parameters. Top level: `lockdownEnabled`, `auditEnabled`, `actions` and `installations[]`.
+Optional parameter `installation` (an installation id from this section): only that one row, under the same
+visibility rule; an id the requester cannot see answers `{"error": "unknown installation"}`, as `events` and
+`devices` do. Map marker cards use it (since 0.12.0). Top level: `lockdownEnabled`, `auditEnabled`, `actions` and
+`installations[]`.
 
 `actions` advertises what the server allows: `lockdown` (`off`, `release` or `full`; `off` whenever
 lockdown itself is disabled), `lockdownOffline` (boolean), `ack_event` (boolean), `silence_alarm`

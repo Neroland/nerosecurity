@@ -206,6 +206,50 @@ class SecurityMapLayersTest {
     }
 
     @Test
+    void hubMarkersCarryTheInstallationCardAndNoAction() {
+        MapQueryResult r = query(provider(), owner);
+        List<za.co.neroland.nerolandcore.map.MapMarker> hubs = r.markers().stream()
+                .filter(m -> m.id().startsWith("hub/")).toList();
+        assertEquals(1, hubs.size());
+        za.co.neroland.nerolandcore.map.MapCard card = hubs.get(0).card();
+        assertTrue(card != null, "the viewer's own hub has a card");
+        assertEquals(SecurityLinkModule.MODULE_ID, card.moduleId());
+        assertEquals(SecurityLinkModule.SECTION_INSTALLATIONS, card.section());
+        assertTrue(SecurityLinkModule.SECTIONS.contains(card.section()), "a section the module declares");
+        assertEquals(java.util.Map.of(SecurityMapLayers.CARD_PARAM_INSTALLATION, lab.id().toString()), card.params());
+        assertTrue(card.actions().isEmpty(), "every link action needs parameters a card cannot give");
+        assertEquals(card, SecurityMapLayers.installationCard(lab.id()));
+        assertTrue(r.markers().stream().filter(m -> !m.id().startsWith("hub/")).allMatch(m -> m.card() == null),
+                "devices carry no card");
+    }
+
+    @Test
+    void noCardWhileTheLinkModuleIsNotRegistered() {
+        SecurityMapSource source = source();
+        MapQueryResult r = query(SecurityMapLayers.create(server -> source, () -> false), owner);
+        assertFalse(r.markers().isEmpty());
+        assertTrue(r.markers().stream().allMatch(m -> m.card() == null));
+    }
+
+    @Test
+    void theCardAnswersThroughTheLinkSectionAsTheViewer() {
+        SecurityLinkSnapshots snapshots = new SecurityLinkSnapshots(ctx);
+        za.co.neroland.nerolandcore.map.MapCard card = SecurityMapLayers.installationCard(lab.id());
+        com.google.gson.JsonObject asOwner = snapshots.snapshot(owner, card.section(), card.params());
+        assertEquals(1, asOwner.getAsJsonArray("installations").size());
+        com.google.gson.JsonObject asStranger = snapshots.snapshot(stranger, card.section(), card.params());
+        assertEquals("unknown installation", asStranger.get("error").getAsString());
+    }
+
+    private static MapQueryResult query(SecurityMapLayers provider, UUID viewer) {
+        MapLayerRegistry.register(provider);
+        MapQueryResult r = MapLayerRegistry.query(NeroSecurityCommon.MOD_ID, at(viewer, 0, 0), HOME,
+                MapBounds.around(0, 0, 1024));
+        assertFalse(r.failed());
+        return r;
+    }
+
+    @Test
     void fieldFootprintFollowsTheFacing() {
         // Default plane: offset 2, 5 wide, 5 high. Facing north from (4, 0): centre (4, -2), five blocks across x.
         SecurityMapSource.Footprint north = SecurityMapSource.footprint(4, 0, 0, 0, -1, FieldSettings.DEFAULT);
