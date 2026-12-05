@@ -98,6 +98,9 @@ tasks.named<Test>("test") {
     // Minecraft 1.20.2's registries refuse to initialise without a game bootstrap, which these plain-JVM tests
     // do not run. The suites that build dimension keys at class load run on every other cell.
     if (mc == "1.20.2") {
+        // One JVM per test class: a suite that reaches a registry key through guarded code leaves the registries
+        // unusable for the rest of its JVM, which would break the suites that bootstrap the game themselves.
+        forkEvery = 1
         filter {
             excludeTestsMatching("za.co.neroland.nerosecurity.link.SecurityMapAlertsTest")
             excludeTestsMatching("za.co.neroland.nerosecurity.link.SecurityMapLayersTest")
