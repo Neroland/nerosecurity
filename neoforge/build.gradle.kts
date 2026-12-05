@@ -93,3 +93,14 @@ siblingIds.forEach { id ->
     node.tokens["${id}_dep"] = if (siblingOn.getValue(id)) tomlDep(id, siblingVersion(id)) else ""
 }
 node.tokens["opac_dep"] = if (opacOn) tomlDep("openpartiesandclaims", opacVersion.toString()) else ""
+
+tasks.named<Test>("test") {
+    // Minecraft 1.20.2's registries refuse to initialise without a game bootstrap, which these plain-JVM tests
+    // do not run. The suites that build dimension keys at class load run on every other cell.
+    if (mc == "1.20.2") {
+        filter {
+            excludeTestsMatching("za.co.neroland.nerosecurity.link.SecurityMapAlertsTest")
+            excludeTestsMatching("za.co.neroland.nerosecurity.link.SecurityMapLayersTest")
+        }
+    }
+}
