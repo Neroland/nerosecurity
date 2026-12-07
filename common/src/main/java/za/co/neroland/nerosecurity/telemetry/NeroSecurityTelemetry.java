@@ -1,5 +1,8 @@
 package za.co.neroland.nerosecurity.telemetry;
 
+import java.util.ArrayDeque;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -332,21 +335,40 @@ public final class NeroSecurityTelemetry {
         return active;
     }
 
-    /** True if any frame of the throwable (or its causes/suppressed) is NeroSecurity code. */
-    static boolean touchesNeroSecurity(Throwable t) {
-        int depth = 0;
-        while (t != null && depth++ < 16) {
+    /** Most throwables {@link #touchesNeroSecurity} inspects; a cause/suppressed graph can be cyclic or very wide. */
+    static final int MAX_THROWABLES = 64;
+
+    /**
+     * True if any frame of the throwable (or its causes/suppressed) is NeroSecurity code. Walks the graph
+     * iteratively with an identity set, so a cycle (an exception suppressed by its own cause, as log4j and
+     * some render mods produce) can never recurse without end.
+     */
+    static boolean touchesNeroSecurity(Throwable root) {
+        if (root == null) {
+            return false;
+        }
+        Set<Throwable> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+        ArrayDeque<Throwable> queue = new ArrayDeque<>();
+        queue.add(root);
+        while (!queue.isEmpty() && seen.size() < MAX_THROWABLES) {
+            Throwable t = queue.poll();
+            if (!seen.add(t)) {
+                continue;
+            }
             for (StackTraceElement el : t.getStackTrace()) {
                 if (el.getClassName().startsWith(PACKAGE_MARKER)) {
                     return true;
                 }
             }
+            Throwable cause = t.getCause();
+            if (cause != null) {
+                queue.add(cause);
+            }
             for (Throwable s : t.getSuppressed()) {
-                if (touchesNeroSecurity(s)) {
-                    return true;
+                if (s != null) {
+                    queue.add(s);
                 }
             }
-            t = t.getCause();
         }
         return false;
     }
