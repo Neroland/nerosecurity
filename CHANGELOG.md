@@ -5,6 +5,17 @@ All notable changes to **NeroSecurity** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.0] - 2026-12-08
+
+### Added
+
+- Minecraft 26.4 on NeoForge and Fabric. Forge has not released 26.4 yet, so there is no Forge 26.4 jar for now.
+
+### Changed
+
+- Dependencies: Neroland Core 1.30.0, Forge 26.2-65.1.7, Forge 26.3-66.1.11, JEI 29.54.0.123 (26.1.2), JEI 31.25.0.136
+  (26.3), NeroColonies 1.2.0, NeroEconomy 0.11.0, Nerospace 2.13.0, the Neroland convention plugins 0.3.0.
+
 ## [0.12.0] - 2026-12-05
 
 ### Added
