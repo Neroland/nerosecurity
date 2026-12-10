@@ -5,6 +5,8 @@ All notable changes to **NeroSecurity** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
 ## [0.13.2] - 2026-12-10
 
 ### Fixed
@@ -19,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Dependencies: Neroland Core 1.32.0, NeroEconomy 0.12.0, NeroFactions 0.12.0, NeroColonies 1.3.0, NeroSpace 2.14.0.
+- Store page: the NeroLink app is out of beta, so the description now links to the app instead of the beta sign-up.
 
 ## [0.13.1] - 2026-12-10
 
