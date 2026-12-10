@@ -597,7 +597,11 @@ public class SecurityCameraBlockEntity extends AbstractMachineBlockEntity implem
      * level, entity mode, field of view, module, energy, side config), an entity id, a name or a position.
      */
     @Override
+    //? if >=26.4 {
+    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    *///?} else {
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    //?}
         CompoundTag tag = new CompoundTag();
         tag.putBoolean(KEY_ARMED, armedState());
         tag.putBoolean(KEY_HAS_LOOK, hasLook);

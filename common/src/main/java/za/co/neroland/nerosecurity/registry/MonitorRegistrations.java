@@ -5,7 +5,11 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+//? if >=26.4 {
+/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?} else {
 import net.minecraft.world.level.block.SoundType;
+//?}
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -33,7 +37,11 @@ public final class MonitorRegistrations {
                     .mapColor(MapColor.METAL)
                     .strength(3.0F, 300.0F)
                     .requiresCorrectToolForDrops()
+                    //? if >=26.4 {
+                    /*.sound(BlockSoundSets.METAL)));
+                    *///?} else {
                     .sound(SoundType.METAL)));
+                    //?}
 
     public static final RegistryEntry<BlockEntityType<SecurityMonitorBlockEntity>> BLOCK_ENTITY =
             NeroSecurityBlockEntities.BLOCK_ENTITIES.register(PATH,

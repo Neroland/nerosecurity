@@ -5,7 +5,7 @@ All notable changes to **NeroSecurity** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.12.1] - 2026-12-07
+## [0.13.1] - 2026-12-10
 
 ### Fixed
 
@@ -16,8 +16,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Dependencies: Neroland Core 1.30.1, NeroColonies 1.2.0, NeroEconomy 0.11.0 and Nerospace 2.13.0 (optional), JEI
-  29.54.0.123 (26.1.2) and 31.25.0.136 (26.3), neroland-gradle 0.3.0.
+- Dependencies: Neroland Core 1.31.1.
+
+## [0.13.0] - 2026-12-08
+
+### Added
+
+- Minecraft 26.4 on NeoForge, Fabric and Forge.
+- The code is updated for the Minecraft 26.4 API (block sound sets, menu slot sections, the new screen, command permission and client registry calls).
+
+### Changed
+
+- Dependencies: Forge 26.4-67.0.0, NeoForge 26.4.0.4-beta, Fabric API 0.169.3+26.4, Neroland Core 1.31.0, Forge 26.2-65.1.7, Forge 26.3-66.1.11, JEI 29.54.0.123 (26.1.2), JEI 31.25.0.136
+  (26.3), NeroColonies 1.2.0, NeroEconomy 0.11.0, Nerospace 2.13.0, the Neroland convention plugins 0.3.0.
 
 ## [0.12.0] - 2026-12-05
 

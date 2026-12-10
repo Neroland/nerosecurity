@@ -125,8 +125,16 @@ public final class ConfirmPanel {
             g.text(font, line, x + PAD, ty, WidgetColours.TEXT, false);
             ty += LINE;
         }
+        //? if >=26.4 {
+        /*yes.extractRenderState(g);
+        *///?} else {
         yes.extractRenderState(g, mouseX, mouseY, partialTick);
+        //?}
+        //? if >=26.4 {
+        /*cancel.extractRenderState(g);
+        *///?} else {
         cancel.extractRenderState(g, mouseX, mouseY, partialTick);
+        //?}
     }
 
     /** Routes a click; the screen beneath never sees it. */
