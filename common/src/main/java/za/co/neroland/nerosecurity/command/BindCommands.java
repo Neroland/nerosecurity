@@ -35,6 +35,7 @@ import za.co.neroland.nerosecurity.installation.Installation;
 import za.co.neroland.nerosecurity.installation.ServiceResult;
 import za.co.neroland.nerosecurity.platform.VersionCompat;
 import za.co.neroland.nerosecurity.telemetry.NeroSecurityTelemetry;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * The integration binding commands, merged into the {@code /nerosecurity} tree.
@@ -73,7 +74,7 @@ public final class BindCommands {
                                         .then(withMax(Commands.argument("colony", UuidArgument.uuid()), "bind colony",
                                                 BindCommands::bindColonyId)))
                                 .then(Commands.literal("station")
-                                        .then(Commands.argument("station", IntegerArgumentType.integer())
+                                        .then(Commands.argument("station", CommandArguments.integer())
                                                 .suggests(OWN_STATIONS)
                                                 .executes(ctx -> runSafely(ctx.getSource(), "bind station",
                                                         () -> bindStation(ctx)))))))

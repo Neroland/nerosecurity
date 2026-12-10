@@ -5,6 +5,19 @@ All notable changes to **NeroSecurity** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.2] - 2026-12-10
+
+### Fixed
+
+- Minecraft 26.4: creating or loading a world no longer stops on "Preparing for world creation". Minecraft 26.4
+  accepts only its own command argument types, and this mod's commands used Brigadier's text and number arguments,
+  which crashed the command setup. They now use Neroland Core's `CommandArguments`, which picks the right type for
+  each Minecraft version; the commands work as before.
+
+### Changed
+
+- Dependencies: Neroland Core 1.32.0, NeroEconomy 0.12.0, NeroFactions 0.12.0, NeroColonies 1.3.0, NeroSpace 2.14.0.
+
 ## [0.13.1] - 2026-12-10
 
 ### Fixed
