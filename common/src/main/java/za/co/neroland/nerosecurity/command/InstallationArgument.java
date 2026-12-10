@@ -40,7 +40,7 @@ public final class InstallationArgument {
     public static RequiredArgumentBuilder<CommandSourceStack, String> argument(Scope scope) {
         // string(): an unquoted id prefix or single-word name as before, or a "quoted name with spaces".
         return Commands.argument(NAME, CommandArguments.string())
-                .suggests((ctx, builder) -> {
+                .suggests(CommandArguments.suggest((ctx, builder) -> {
                     MinecraftServer server = ctx.getSource().getServer();
                     Predicate<Installation> filter = filter(ctx.getSource(), scope);
                     if (server != null && filter != null) {
@@ -53,7 +53,7 @@ public final class InstallationArgument {
                         }
                     }
                     return builder.buildFuture();
-                });
+                }));
     }
 
     /**
