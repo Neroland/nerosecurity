@@ -4,8 +4,10 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+//? if <26.4 {
 import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.minecraft.client.gui.screens.MenuScreens;
+//?}
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -45,6 +47,17 @@ public final class NeroSecurityFabricClient implements ClientModInitializer {
         // Clientbound receivers (client-only API) — registered here, off the dedicated server.
         FabricSecurityNetwork.registerClient();
 
+        //? if >=26.4 {
+        /*// 26.4 keeps menu screens and block entity renderers in client registries, open until mod init ends.
+        menuScreen(NeroSecurityMenus.SECURITY_HUB.get(), SecurityHubScreen::new);
+        menuScreen(ProgrammerRegistrations.MENU.get(), KeycardProgrammerScreen::new);
+        menuScreen(DoorRegistrations.SECURITY_DOOR_MENU.get(), SecurityDoorScreen::new);
+        menuScreen(ChestRegistrations.SECURE_CHEST_SETTINGS_MENU.get(), SecureChestSettingsScreen::new);
+        menuScreen(LaserRegistrations.SENSOR_MENU.get(), SensorSettingsScreen::new);
+        menuScreen(AlarmRegistrations.ALARM_MENU.get(), AlarmScreen::new);
+        menuScreen(MonitorRegistrations.MENU.get(), MonitorScreen::new);
+        menuScreen(FieldRegistrations.FIELD_MENU.get(), FieldSettingsScreen::new);
+        *///?} else {
         MenuScreens.register(NeroSecurityMenus.SECURITY_HUB.get(), SecurityHubScreen::new);
         MenuScreens.register(ProgrammerRegistrations.MENU.get(), KeycardProgrammerScreen::new);
         MenuScreens.register(DoorRegistrations.SECURITY_DOOR_MENU.get(), SecurityDoorScreen::new);
@@ -53,12 +66,19 @@ public final class NeroSecurityFabricClient implements ClientModInitializer {
         MenuScreens.register(AlarmRegistrations.ALARM_MENU.get(), AlarmScreen::new);
         MenuScreens.register(MonitorRegistrations.MENU.get(), MonitorScreen::new);
         MenuScreens.register(FieldRegistrations.FIELD_MENU.get(), FieldSettingsScreen::new);
+        //?}
 
         ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
                     @Override
                     public <T extends BlockEntity, S extends BlockEntityRenderState> void register(
                             BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, S> provider) {
+                        //? if >=26.4 {
+                        /*net.minecraft.core.Registry.register(
+                                net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                                net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
+                        *///?} else {
                         BlockEntityRendererRegistry.register(type, provider);
+                        //?}
                     }
                 },
                 DoorChestHubRenderers::register,
@@ -78,4 +98,14 @@ public final class NeroSecurityFabricClient implements ClientModInitializer {
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) ->
                 SecurityNetwork.clearClientCaches());
     }
+    //? if >=26.4 {
+
+    /*private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+            U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
+            void menuScreen(net.minecraft.world.inventory.MenuType<M> type,
+                    net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> constructor) {
+        net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
+                net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), constructor);
+    }
+    *///?}
 }

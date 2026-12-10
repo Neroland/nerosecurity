@@ -317,7 +317,11 @@ public class FieldMenu extends AbstractContainerMenu {
         private final FieldMenu menu;
 
         ModuleSlot(FieldMenu menu, Container container, int index, int x, int y) {
+            //? if >=26.4 {
+            /*super(container, index, x, y, Slot.Section.CONTAINER);
+            *///?} else {
             super(container, index, x, y);
+            //?}
             this.menu = menu;
         }
 

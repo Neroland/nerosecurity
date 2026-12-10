@@ -93,7 +93,11 @@ public final class Segmented implements WidgetGroup {
 
     /** Hides or shows the whole control (e.g. camera-only rows). */
     public void setVisible(boolean visible) {
+        //? if >=26.4 {
+        /*segments.forEach(b -> b.setVisible(visible));
+        *///?} else {
         segments.forEach(b -> b.visible = visible);
+        //?}
     }
 
     public @Nullable SecurityButton segment(int index) {

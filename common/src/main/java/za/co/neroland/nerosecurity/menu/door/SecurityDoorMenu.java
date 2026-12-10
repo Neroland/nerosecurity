@@ -250,7 +250,11 @@ public class SecurityDoorMenu extends AbstractContainerMenu {
         private final SecurityDoorMenu menu;
 
         ModuleSlot(SecurityDoorMenu menu, Container container, int index, int x, int y) {
+            //? if >=26.4 {
+            /*super(container, index, x, y, Slot.Section.CONTAINER);
+            *///?} else {
             super(container, index, x, y);
+            //?}
             this.menu = menu;
         }
 

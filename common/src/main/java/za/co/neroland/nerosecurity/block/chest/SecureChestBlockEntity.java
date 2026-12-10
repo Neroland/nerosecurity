@@ -613,7 +613,11 @@ public class SecureChestBlockEntity extends BlockEntity implements WorldlyContai
 
     /** Only what the renderer needs: never the items, the settings or anything about a player. */
     @Override
+    //? if >=26.4 {
+    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    *///?} else {
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    //?}
         CompoundTag tag = new CompoundTag();
         tag.putString(KEY_MIN_LEVEL, visualMinLevel.jsonName());
         tag.putBoolean(KEY_RECORDING, visualRecording);

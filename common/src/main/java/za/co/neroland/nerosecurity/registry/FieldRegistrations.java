@@ -7,7 +7,11 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+//? if >=26.4 {
+/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?} else {
 import net.minecraft.world.level.block.SoundType;
+//?}
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -79,7 +83,11 @@ public final class FieldRegistrations {
                 *///?} else {
                 .pushReaction(PushReaction.BLOCK)
                 //?}
+                //? if >=26.4 {
+                /*.sound(BlockSoundSets.METAL);
+                *///?} else {
                 .sound(SoundType.METAL);
+                //?}
     }
 
     /**
@@ -110,7 +118,11 @@ public final class FieldRegistrations {
                 *///?} else {
                 .pushReaction(PushReaction.BLOCK)
                 //?}
+                //? if >=26.4 {
+                /*.sound(BlockSoundSets.GLASS);
+                *///?} else {
                 .sound(SoundType.GLASS);
+                //?}
     }
 
     /** Classload-forcing no-op; call after the base registry classes have initialised. */

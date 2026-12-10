@@ -381,7 +381,26 @@ public abstract class SecurityScreen<T extends AbstractContainerMenu> extends Ab
 
     // --- drawing --------------------------------------------------------------------------------
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public final void extractContents(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        float partialTick = g.partialTicks();
+        ConfirmPanel modalPanel = confirm;
+        boolean modal = modalPanel != null;
+        this.frameMouseX = modal ? OFFSCREEN : mouseX;
+        this.frameMouseY = modal ? OFFSCREEN : mouseY;
+        drawHull(g);
+        extractPanel(g, frameMouseX, frameMouseY, partialTick);
+        super.extractContents(g);
+        extractOverlay(g, frameMouseX, frameMouseY, partialTick);
+        if (modalPanel != null) {
+            g.nextStratum();
+            modalPanel.extract(g, this.font, mouseX, mouseY, partialTick);
+        }
+    }
+    *///?} else if >=26.1 {
     @Override
     public final void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         ConfirmPanel modalPanel = confirm;
@@ -519,8 +538,15 @@ public abstract class SecurityScreen<T extends AbstractContainerMenu> extends Ab
     }
 
     /** Hull labels: only the inventory caption (in {@code SUBTLE}); the title row is drawn by the hull. */
+    //? if >=26.4 {
+    /*@Override
+    protected void extractLabels(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+    *///?} else {
     @Override
     protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    //?}
         if (showInventory) {
             g.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY,
                     SecurityColours.SUBTLE, false);
