@@ -62,8 +62,8 @@ force fields overload, and an owner is never locked out.
 
 - **Minecraft 1.20.x.** Fabric supports Minecraft 1.20 through 1.20.6. Forge supports 1.20 through 1.20.4 and 1.20.6. NeoForge supports 1.20.2 through 1.20.6, with the Forge jar for legacy NeoForge 1.20.1.
   Use Neroland Core 1.30.0 or newer (below 2.0) for the same Minecraft version and loader.
-- **Minecraft** 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.7–1.21.8, 1.21.9–1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2 or 26.3 on
-  **NeoForge**, **MinecraftForge** or **Fabric**, and 26.4 on **NeoForge** or **Fabric** (Forge has no 26.4 release yet).
+- **Minecraft** 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.7–1.21.8, 1.21.9–1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3 or 26.4 on
+  **NeoForge**, **MinecraftForge** or **Fabric**.
 - **Java 17** through Minecraft 1.20.4, **Java 21** from Minecraft 1.20.5 through 1.21.x, and **Java 25** for 26.x.
 
 Optional. NeroSecurity is complete without any of them. Each one is detected at start-up, and each

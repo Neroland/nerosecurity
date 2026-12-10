@@ -15,8 +15,8 @@
 - Mod id: **`nerosecurity`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerosecurity`. Author: **Neroland**.
 - Version: **0.13.0** (`mod_version` in `gradle.properties`; untagged). Core pin 1.30.0.
-- Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5 and
-  26.4, which have no Forge release), and Fabric** → **56 cells**. **Java 17** for 1.20-1.20.4, **Java 21** for
+- Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5, which
+  has no Forge release), and Fabric** → **57 cells**. **Java 17** for 1.20-1.20.4, **Java 21** for
   1.20.5-1.21.x, **Java 25** for 26.x.
   Mappings = official Mojang names (26.x ships de-obfuscated; 1.21.x Fabric uses Mojang mappings + remapJar).
   The source stays in the 26.x state; older lines use `//?` blocks and the `legacyRenames` list in
