@@ -490,7 +490,11 @@ public class LaserGridNodeBlockEntity extends AbstractMachineBlockEntity impleme
      * range: the settings screen gets it from its own snapshot, to players allowed to configure the node.
      */
     @Override
+    //? if >=26.4 {
+    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    *///?} else {
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    //?}
         CompoundTag tag = new CompoundTag();
         BlockState state = getBlockState();
         tag.putBoolean(KEY_ARMED, state.hasProperty(LaserGridNodeBlock.ARMED) && state.getValue(LaserGridNodeBlock.ARMED));

@@ -54,6 +54,17 @@ public final class ForgeClientSetup {
     //? if >=1.21.6 {
     public static void init(BusGroup modBusGroup) {
         FMLClientSetupEvent.getBus(modBusGroup).addListener(event -> event.enqueueWork(() -> {
+            //? if >=26.4 {
+            /*screen(NeroSecurityMenus.SECURITY_HUB.get(), SecurityHubScreen::new);
+            screen(ProgrammerRegistrations.MENU.get(), KeycardProgrammerScreen::new);
+            screen(DoorRegistrations.SECURITY_DOOR_MENU.get(), SecurityDoorScreen::new);
+            screen(ChestRegistrations.SECURE_CHEST_SETTINGS_MENU.get(), SecureChestSettingsScreen::new);
+            screen(LaserRegistrations.SENSOR_MENU.get(), SensorSettingsScreen::new);
+            screen(AlarmRegistrations.ALARM_MENU.get(), AlarmScreen::new);
+            screen(MonitorRegistrations.MENU.get(), MonitorScreen::new);
+            screen(FieldRegistrations.FIELD_MENU.get(), FieldSettingsScreen::new);
+            registerRenderers();
+            *///?} else {
             MenuScreens.register(NeroSecurityMenus.SECURITY_HUB.get(), SecurityHubScreen::new);
             MenuScreens.register(ProgrammerRegistrations.MENU.get(), KeycardProgrammerScreen::new);
             MenuScreens.register(DoorRegistrations.SECURITY_DOOR_MENU.get(), SecurityDoorScreen::new);
@@ -62,6 +73,7 @@ public final class ForgeClientSetup {
             MenuScreens.register(AlarmRegistrations.ALARM_MENU.get(), AlarmScreen::new);
             MenuScreens.register(MonitorRegistrations.MENU.get(), MonitorScreen::new);
             MenuScreens.register(FieldRegistrations.FIELD_MENU.get(), FieldSettingsScreen::new);
+            //?}
         }));
         listenRenderers(modBusGroup);
         // Deny/accept sound and flash for the acting player (DeviceFeedback payload).
@@ -108,7 +120,11 @@ public final class ForgeClientSetup {
     }
     *///?}
 
-    //? if >=1.21.9 {
+    //? if >=26.4 {
+    /*// Forge 26.4 has no renderer event: block entity renderers are registered in client setup.
+    private static void listenRenderers(BusGroup modBusGroup) {
+    }
+    *///?} else if >=1.21.9 {
     private static void listenRenderers(BusGroup modBusGroup) {
         EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeClientSetup::onRegisterRenderers);
     }
@@ -119,6 +135,45 @@ public final class ForgeClientSetup {
     }
     *///?}
 
+    //? if >=26.4 {
+    /*private static void registerRenderers() {
+        ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
+                    @Override
+                    public <T extends BlockEntity, S extends BlockEntityRenderState> void register(
+                            BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, S> provider) {
+                        registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries
+                                .BLOCK_ENTITY_RENDERER,
+                                net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type),
+                                provider);
+                    }
+                },
+                DoorChestHubRenderers::register,
+                SensorFieldRenderers::register);
+    }
+
+    private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+            U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
+            void screen(net.minecraft.world.inventory.MenuType<? extends M> type, MenuScreens.ScreenConstructor<M, U> ctor) {
+        registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
+                net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), ctor);
+    }
+
+    // 26.4 keeps screens/renderers in client registries. Forge 26.4 freezes them before mods load and fires no
+    // register event for them, so each registry is opened just long enough to add this mod's entries.
+    @SuppressWarnings("unchecked")
+    private static <T> void registerClient(net.minecraft.core.Registry<T> registry,
+            net.minecraft.resources.Identifier id, T value) {
+        net.minecraft.core.MappedRegistry<T> mapped = (net.minecraft.core.MappedRegistry<T>) registry;
+        synchronized (mapped) {
+            mapped.unfreeze();
+            try {
+                net.minecraft.core.Registry.register(mapped, id, value);
+            } finally {
+                mapped.freeze();
+            }
+        }
+    }
+    *///?} else {
     private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
                     @Override
@@ -130,6 +185,7 @@ public final class ForgeClientSetup {
                 DoorChestHubRenderers::register,
                 SensorFieldRenderers::register);
     }
+    //?}
 
     //? if <1.21.6 {
     /*private static void registerClientTick() {

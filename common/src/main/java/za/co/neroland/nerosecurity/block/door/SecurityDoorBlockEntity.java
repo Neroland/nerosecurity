@@ -768,7 +768,11 @@ public class SecurityDoorBlockEntity extends AbstractMachineBlockEntity implemen
      * settings, modules, energy, side configuration or anything about a player.
      */
     @Override
+    //? if >=26.4 {
+    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    *///?} else {
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    //?}
         CompoundTag tag = new CompoundTag();
         tag.putInt(KEY_OPEN_TICKS, openTicks);
         tag.putBoolean(KEY_OPENING, opening);

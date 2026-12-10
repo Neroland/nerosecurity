@@ -124,7 +124,11 @@ public class SecurityHubBlockEntity extends BlockEntity implements MenuProvider 
 
     /** Only what the renderer needs: never the installation id. */
     @Override
+    //? if >=26.4 {
+    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    *///?} else {
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    //?}
         CompoundTag tag = new CompoundTag();
         tag.putBoolean(KEY_RECORDING, recording);
         return tag;

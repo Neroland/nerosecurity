@@ -173,8 +173,16 @@ public final class LevelLadder implements WidgetGroup {
             return false;
         }
 
+        //? if >=26.4 {
+        /*@Override
+        protected void extractWidgetRenderState(GuiGraphicsExtractor g) {
+            int mouseX = g.mouseX();
+            int mouseY = g.mouseY();
+            float partialTick = g.partialTicks();
+        *///?} else {
         @Override
         protected void extractWidgetRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+        //?}
             int x = getX();
             int y = getY();
             int w = getWidth();
