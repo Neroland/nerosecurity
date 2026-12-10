@@ -14,7 +14,7 @@
   Add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerosecurity`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerosecurity`. Author: **Neroland**.
-- Version: **0.13.1** (`mod_version` in `gradle.properties`; untagged). Core pin 1.30.0.
+- Version: **0.13.2** (`mod_version` in `gradle.properties`; untagged). Core pin 1.30.0.
 - Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5, which
   has no Forge release), and Fabric** → **57 cells**. **Java 17** for 1.20-1.20.4, **Java 21** for
   1.20.5-1.21.x, **Java 25** for 26.x.

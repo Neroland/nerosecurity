@@ -35,6 +35,7 @@ import za.co.neroland.nerosecurity.installation.Installation;
 import za.co.neroland.nerosecurity.installation.ServiceResult;
 import za.co.neroland.nerosecurity.platform.VersionCompat;
 import za.co.neroland.nerosecurity.telemetry.NeroSecurityTelemetry;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * The integration binding commands, merged into the {@code /nerosecurity} tree.
@@ -67,14 +68,14 @@ public final class BindCommands {
                                 .executes(ctx -> runSafely(ctx.getSource(), "bind", () -> show(ctx)))
                                 .then(Commands.literal("faction")
                                         .then(withMax(Commands.argument("faction", IdentifierArgument.id())
-                                                .suggests(OWN_FACTIONS), "bind faction", BindCommands::bindFaction)))
+                                                .suggests(CommandArguments.suggest(OWN_FACTIONS)), "bind faction", BindCommands::bindFaction)))
                                 .then(Commands.literal("colony")
                                         .then(withMax(Commands.literal("here"), "bind colony", BindCommands::bindColonyHere))
                                         .then(withMax(Commands.argument("colony", UuidArgument.uuid()), "bind colony",
                                                 BindCommands::bindColonyId)))
                                 .then(Commands.literal("station")
-                                        .then(Commands.argument("station", IntegerArgumentType.integer())
-                                                .suggests(OWN_STATIONS)
+                                        .then(Commands.argument("station", CommandArguments.integer())
+                                                .suggests(CommandArguments.suggest(OWN_STATIONS))
                                                 .executes(ctx -> runSafely(ctx.getSource(), "bind station",
                                                         () -> bindStation(ctx)))))))
                 .then(Commands.literal("unbind")

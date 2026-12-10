@@ -18,6 +18,7 @@ import za.co.neroland.nerolandcore.link.LinkAlerts;
 
 import za.co.neroland.nerosecurity.NeroSecurityCommon;
 import za.co.neroland.nerosecurity.config.NeroSecurityConfig;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * {@code /nerosecurity alerts} — the invoker's own unread NeroSecurity alerts, privately:
@@ -56,7 +57,7 @@ public final class AlertCommands {
                                 .then(Commands.literal("all")
                                         .executes(ctx -> run(ctx.getSource(), "alerts ack",
                                                 () -> ack(ctx.getSource(), ""))))
-                                .then(Commands.argument("handle", StringArgumentType.word())
+                                .then(Commands.argument("handle", CommandArguments.word())
                                         .executes(ctx -> run(ctx.getSource(), "alerts ack",
                                                 () -> ack(ctx.getSource(), StringArgumentType.getString(ctx, "handle"))))))));
     }

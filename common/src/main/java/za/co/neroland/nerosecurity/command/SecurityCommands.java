@@ -35,6 +35,7 @@ import za.co.neroland.nerosecurity.installation.ServiceResult;
 import za.co.neroland.nerosecurity.keycard.KeycardService;
 import za.co.neroland.nerosecurity.platform.VersionCompat;
 import za.co.neroland.nerosecurity.telemetry.NeroSecurityTelemetry;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * The {@code /nerosecurity} command tree, registered identically from all three loaders.
@@ -76,7 +77,7 @@ public final class SecurityCommands {
                 .then(Commands.literal("log")
                         .then(InstallationArgument.argument(InstallationArgument.Scope.VISIBLE)
                                 .executes(ctx -> runSafely(ctx.getSource(), "log", () -> log(ctx, DEFAULT_LOG_COUNT)))
-                                .then(Commands.argument("count", IntegerArgumentType.integer(1, AuditService.MAX_READ))
+                                .then(Commands.argument("count", CommandArguments.integer(1, AuditService.MAX_READ))
                                         .executes(ctx -> runSafely(ctx.getSource(), "log",
                                                 () -> log(ctx, IntegerArgumentType.getInteger(ctx, "count")))))))
                 .then(Commands.literal("keycards")
@@ -84,7 +85,7 @@ public final class SecurityCommands {
                                 .then(Commands.literal("list")
                                         .executes(ctx -> runSafely(ctx.getSource(), "keycards list", () -> listCards(ctx))))
                                 .then(Commands.literal("revoke")
-                                        .then(Commands.argument("serial", LongArgumentType.longArg(1))
+                                        .then(Commands.argument("serial", CommandArguments.longArg(1))
                                                 .executes(ctx -> runSafely(ctx.getSource(), "keycards revoke",
                                                         () -> revokeCard(ctx)))))
                                 .then(Commands.literal("revokeall")

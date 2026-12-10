@@ -23,6 +23,7 @@ import net.minecraft.world.phys.Vec3;
 
 import za.co.neroland.nerosecurity.command.GalleryLayout;
 import za.co.neroland.nerosecurity.platform.VersionCompat;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * CLIENT, creative-debug: a reproducible screenshot pass over the {@code /nerosecurity gallery} scene.
@@ -100,9 +101,9 @@ public final class GalleryCaptureHarness {
                         .then(LiteralArgumentBuilder.<S>literal("capture")
                                 .executes(ctx -> startCapture("night"))
                                 .then(LiteralArgumentBuilder.<S>literal("shot")
-                                        .then(RequiredArgumentBuilder.<S, String>argument("name", StringArgumentType.word())
+                                        .then(RequiredArgumentBuilder.<S, String>argument("name", CommandArguments.word())
                                                 .executes(ctx -> shotHere(StringArgumentType.getString(ctx, "name")))))
-                                .then(RequiredArgumentBuilder.<S, String>argument("time", StringArgumentType.word())
+                                .then(RequiredArgumentBuilder.<S, String>argument("time", CommandArguments.word())
                                         .executes(ctx -> startCapture(StringArgumentType.getString(ctx, "time"))))));
     }
 

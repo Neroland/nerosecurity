@@ -19,6 +19,7 @@ import org.jetbrains.annotations.Nullable;
 import za.co.neroland.nerosecurity.installation.Installation;
 import za.co.neroland.nerosecurity.installation.InstallationNames;
 import za.co.neroland.nerosecurity.installation.SecurityInstallations;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * The {@code <installation>} command argument: a full id, an id prefix of at least eight hex characters,
@@ -38,8 +39,8 @@ public final class InstallationArgument {
 
     public static RequiredArgumentBuilder<CommandSourceStack, String> argument(Scope scope) {
         // string(): an unquoted id prefix or single-word name as before, or a "quoted name with spaces".
-        return Commands.argument(NAME, StringArgumentType.string())
-                .suggests((ctx, builder) -> {
+        return Commands.argument(NAME, CommandArguments.string())
+                .suggests(CommandArguments.suggest((ctx, builder) -> {
                     MinecraftServer server = ctx.getSource().getServer();
                     Predicate<Installation> filter = filter(ctx.getSource(), scope);
                     if (server != null && filter != null) {
@@ -52,7 +53,7 @@ public final class InstallationArgument {
                         }
                     }
                     return builder.buildFuture();
-                });
+                }));
     }
 
     /**
