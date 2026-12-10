@@ -5,6 +5,19 @@ All notable changes to **NeroSecurity** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.1] - 2026-12-10
+
+### Fixed
+
+- Crash reporting could crash the game: when another mod logged an error whose exception chain loops back on
+  itself, the log listener followed the loop until the stack overflowed and the log call threw. It now walks each
+  chain once, stops after 64 exceptions, and never lets its own failure reach the code that was logging.
+- The check that skips other mods' mixin failures stops after 32 causes, so a looping cause chain cannot hang it.
+
+### Changed
+
+- Dependencies: Neroland Core 1.31.1.
+
 ## [0.13.0] - 2026-12-08
 
 ### Added
