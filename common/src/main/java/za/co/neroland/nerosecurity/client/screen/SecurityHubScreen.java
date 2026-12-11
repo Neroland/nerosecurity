@@ -358,45 +358,45 @@ public class SecurityHubScreen extends SecurityScreen<SecurityHubMenu> {
 
         boolean owner = snap != null && HubRules.isOwnerOrAdmin(snap.viewerLevel(), snap.admin());
         //? if >=26.4 {
-        /*pencil.setVisible(overview && owner); // while renaming, pressing it again cancels
-        *///?} else {
-        pencil.visible = overview && owner; // while renaming, pressing it again cancels
-        //?}
+        pencil.setVisible(overview && owner); // while renaming, pressing it again cancels
+        //?} else {
+        /*pencil.visible = overview && owner; // while renaming, pressing it again cancels
+        *///?}
         for (AbstractWidget w : renameWidgets) {
             //? if >=26.4 {
-            /*w.setVisible(overview && renaming);
-            *///?} else {
-            w.visible = overview && renaming;
-            //?}
+            w.setVisible(overview && renaming);
+            //?} else {
+            /*w.visible = overview && renaming;
+            *///?}
         }
         renameSave.setEnabled(!renameText.isBlank(), RENAME_EMPTY);
 
         for (AbstractWidget w : overviewWidgets) {
             //? if >=26.4 {
-            /*w.setVisible(overview);
-            *///?} else {
-            w.visible = overview;
-            //?}
+            w.setVisible(overview);
+            //?} else {
+            /*w.visible = overview;
+            *///?}
         }
         for (AbstractWidget w : addRowWidgets) {
             //? if >=26.4 {
-            /*w.setVisible(overview && adding);
-            *///?} else {
-            w.visible = overview && adding;
-            //?}
+            w.setVisible(overview && adding);
+            //?} else {
+            /*w.visible = overview && adding;
+            *///?}
         }
         if (overview && adding) {
             //? if >=26.4 {
-            /*addOpen.setVisible(false);
+            addOpen.setVisible(false);
             promote.setVisible(false);
             demote.setVisible(false);
             remove.setVisible(false);
-            *///?} else {
-            addOpen.visible = false;
+            //?} else {
+            /*addOpen.visible = false;
             promote.visible = false;
             demote.visible = false;
             remove.visible = false;
-            //?}
+            *///?}
         }
         privacy.setVisible(!overview);
         privacy.refresh(privacySnapshot());
@@ -405,10 +405,10 @@ public class SecurityHubScreen extends SecurityScreen<SecurityHubMenu> {
             bigButton.setMessage(Component.translatable(LockdownButton.TURN_ON.labelKey()));
             bigButton.disable(WAITING);
             //? if >=26.4 {
-            /*clearButton.setVisible(false);
-            *///?} else {
-            clearButton.visible = false;
-            //?}
+            clearButton.setVisible(false);
+            //?} else {
+            /*clearButton.visible = false;
+            *///?}
             addOpen.disable(WAITING);
             promote.disable(WAITING);
             demote.disable(WAITING);
@@ -433,10 +433,10 @@ public class SecurityHubScreen extends SecurityScreen<SecurityHubMenu> {
         bigButton.setEnabled(lockdownWhy == null, lockdownWhy == null ? WAITING : lockdownWhy);
         boolean showClear = overview && state == LockdownButton.CONFIRM_ALARM;
         //? if >=26.4 {
-        /*clearButton.setVisible(showClear);
-        *///?} else {
-        clearButton.visible = showClear;
-        //?}
+        clearButton.setVisible(showClear);
+        //?} else {
+        /*clearButton.visible = showClear;
+        *///?}
         if (showClear) {
             Component clearWhy = lockdownWhy(snap, LockdownButton.TURN_OFF);
             clearButton.setEnabled(clearWhy == null, clearWhy == null ? WAITING : clearWhy);
@@ -756,10 +756,10 @@ public class SecurityHubScreen extends SecurityScreen<SecurityHubMenu> {
         }
         drawStatus(g, font, snap);
         //? if >=26.4 {
-        /*if (!clearButton.isVisible()) {
-        *///?} else {
-        if (!clearButton.visible) {
-        //?}
+        if (!clearButton.isVisible()) {
+        //?} else {
+        /*if (!clearButton.visible) {
+        *///?}
             Box ld = HubLayout.LOCKDOWN;
             int x = leftPos + HubLayout.BIG_BUTTON.x0();
             int w = HubLayout.BIG_BUTTON.width();

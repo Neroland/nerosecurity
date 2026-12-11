@@ -8,10 +8,10 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 //? if >=26.4 {
-/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
-*///?} else {
-import net.minecraft.world.level.block.SoundType;
-//?}
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?} else {
+/*import net.minecraft.world.level.block.SoundType;
+*///?}
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -79,15 +79,15 @@ public final class FieldRegistrations {
                 .strength(5.0F, 600.0F)
                 .requiresCorrectToolForDrops()
                 //? if >=26.3 {
-                /*.pushReaction(PushReaction.IMMOVEABLE)
-                *///?} else {
-                .pushReaction(PushReaction.BLOCK)
-                //?}
+                .pushReaction(PushReaction.IMMOVEABLE)
+                //?} else {
+                /*.pushReaction(PushReaction.BLOCK)
+                *///?}
                 //? if >=26.4 {
-                /*.sound(BlockSoundSets.METAL);
-                *///?} else {
-                .sound(SoundType.METAL);
-                //?}
+                .sound(BlockSoundSets.METAL);
+                //?} else {
+                /*.sound(SoundType.METAL);
+                *///?}
     }
 
     /**
@@ -105,24 +105,24 @@ public final class FieldRegistrations {
                 .lightLevel(state -> 5)
                 .isSuffocating((state, getter, pos) -> false)
                 //? if >=26.3 {
-                /*.isViewBlocking((state, getter, pos, context) -> false)
-                *///?} else {
-                .isViewBlocking((state, getter, pos) -> false)
-                //?}
+                .isViewBlocking((state, getter, pos, context) -> false)
+                //?} else {
+                /*.isViewBlocking((state, getter, pos) -> false)
+                *///?}
                 .isRedstoneConductor((state, getter, pos) -> false)
                 .isValidSpawn((state, getter, pos, type) -> false)
                 .dynamicShape()
                 .randomTicks()
                 //? if >=26.3 {
-                /*.pushReaction(PushReaction.IMMOVEABLE)
-                *///?} else {
-                .pushReaction(PushReaction.BLOCK)
-                //?}
+                .pushReaction(PushReaction.IMMOVEABLE)
+                //?} else {
+                /*.pushReaction(PushReaction.BLOCK)
+                *///?}
                 //? if >=26.4 {
-                /*.sound(BlockSoundSets.GLASS);
-                *///?} else {
-                .sound(SoundType.GLASS);
-                //?}
+                .sound(BlockSoundSets.GLASS);
+                //?} else {
+                /*.sound(SoundType.GLASS);
+                *///?}
     }
 
     /** Classload-forcing no-op; call after the base registry classes have initialised. */

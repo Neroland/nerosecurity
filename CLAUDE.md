@@ -84,13 +84,13 @@
 
 ## Build & verify
 
-- Build the cells with the Gradle wrapper, e.g. `./gradlew :fabric:26.2:build` or all nine:
+- Build the cells with the Gradle wrapper, e.g. `./gradlew :fabric:26.4:build` or all nine:
   `:neoforge:26.1.2:build :neoforge:26.2:build :neoforge:26.3:build :forge:26.1.2:build :forge:26.2:build :forge:26.3:build
   :fabric:26.1.2:build :fabric:26.2:build :fabric:26.3:build`.
 - Unit tests (JUnit 5, plain JVM) live in `common/src/test/java` and are wired into the three `neoforge`
   nodes only; each `:neoforge:<mc>:build` runs them (`:neoforge:<mc>:test` alone). Every player-keyed store
   needs a probe in `data/SecurityErasureConformanceTest`.
-- Static analysis: `./gradlew :fabric:26.2:ecjCheck` (the VS Code Problems panel, via `tools/ecj.prefs`).
+- Static analysis: `./gradlew :fabric:26.4:ecjCheck` (the VS Code Problems panel, via `tools/ecj.prefs`).
   The task only FAILS on errors.
 - A Cowork agent sandbox cannot decompile Minecraft — run builds natively (or via the local gradle MCP)
   on the developer's machine.

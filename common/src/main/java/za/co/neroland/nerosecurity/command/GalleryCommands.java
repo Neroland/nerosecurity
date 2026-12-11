@@ -971,10 +971,10 @@ public final class GalleryCommands {
         visitor.setSilent(true);
         visitor.setPersistenceRequired();
         //? if >=26.3 {
-        /*visitor.setPermanentlyInvulnerable(true);
-        *///?} else {
-        visitor.setInvulnerable(true);
-        //?}
+        visitor.setPermanentlyInvulnerable(true);
+        //?} else {
+        /*visitor.setInvulnerable(true);
+        *///?}
         visitor.setCustomName(Component.literal(GalleryLayout.VISITOR_NAME));
         visitor.setCustomNameVisible(true);
         visitor.addTag(GalleryLayout.ENTITY_TAG);
@@ -1077,10 +1077,10 @@ public final class GalleryCommands {
         stand.setInvisible(true);
         stand.setNoGravity(true);
         //? if >=26.3 {
-        /*stand.setPermanentlyInvulnerable(true);
-        *///?} else {
-        stand.setInvulnerable(true);
-        //?}
+        stand.setPermanentlyInvulnerable(true);
+        //?} else {
+        /*stand.setInvulnerable(true);
+        *///?}
         stand.addTag(GalleryLayout.ENTITY_TAG);
         level.addFreshEntity(stand);
     }

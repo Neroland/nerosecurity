@@ -105,10 +105,10 @@ public class SecurityDoorScreen extends SecurityScreen<SecurityDoorMenu> {
             residents.disable(waiting);
             redstone.disable(waiting);
             //? if >=26.4 {
-            /*redstone.setVisible(false);
-            *///?} else {
-            redstone.visible = false;
-            //?}
+            redstone.setVisible(false);
+            //?} else {
+            /*redstone.visible = false;
+            *///?}
             return;
         }
         ladder.select(snap.minLevel());
@@ -117,10 +117,10 @@ public class SecurityDoorScreen extends SecurityScreen<SecurityDoorMenu> {
         redstone.setChecked(snap.mode() != RedstoneMode.IGNORE);
         // Hidden, not disabled: on a server that forbids door redstone the setting does not exist.
         //? if >=26.4 {
-        /*redstone.setVisible(snap.redstoneAllowed());
-        *///?} else {
-        redstone.visible = snap.redstoneAllowed();
-        //?}
+        redstone.setVisible(snap.redstoneAllowed());
+        //?} else {
+        /*redstone.visible = snap.redstoneAllowed();
+        *///?}
 
         // The server reports an operator as OWNER in viewerLevel (DoorPayloadHandlers), so no admin flag here.
         boolean ownerOrAdmin = snap.viewerLevel() == AccessLevel.OWNER;

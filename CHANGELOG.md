@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `/nerosecurity gallery` shows Core's Range Module on the item rack.
 - Dependencies: Neroland Core 1.33.0 (required for the shared Range Module), NeoForge 26.4.0.16-beta, Forge
   26.4-67.0.2; optional NeroEconomy 0.12.1, NeroFactions 0.12.2, NeroColonies 1.3.4, NeroSpace 2.15.2.
+- Build: the main development target is now Minecraft 26.4 (settings plugin 0.4.0); older lines are backports.
 
 ## [0.13.2] - 2026-12-10
 

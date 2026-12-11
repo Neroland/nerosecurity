@@ -382,7 +382,7 @@ public abstract class SecurityScreen<T extends AbstractContainerMenu> extends Ab
     // --- drawing --------------------------------------------------------------------------------
 
     //? if >=26.4 {
-    /*@Override
+    @Override
     public final void extractContents(GuiGraphicsExtractor g) {
         int mouseX = g.mouseX();
         int mouseY = g.mouseY();
@@ -400,8 +400,8 @@ public abstract class SecurityScreen<T extends AbstractContainerMenu> extends Ab
             modalPanel.extract(g, this.font, mouseX, mouseY, partialTick);
         }
     }
-    *///?} else if >=26.1 {
-    @Override
+    //?} else if >=26.1 {
+    /*@Override
     public final void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         ConfirmPanel modalPanel = confirm;
         boolean modal = modalPanel != null;
@@ -416,7 +416,7 @@ public abstract class SecurityScreen<T extends AbstractContainerMenu> extends Ab
             modalPanel.extract(g, this.font, mouseX, mouseY, partialTick);
         }
     }
-    //?} else if >=1.21.6 {
+    *///?} else if >=1.21.6 {
     /*// Before 26.1 the container screen draws background (renderBg), widgets, slots and labels in render(..);
     // the hull and panel go in renderBg so they stay behind the widgets, exactly as on 26.x.
     @Override
@@ -539,14 +539,14 @@ public abstract class SecurityScreen<T extends AbstractContainerMenu> extends Ab
 
     /** Hull labels: only the inventory caption (in {@code SUBTLE}); the title row is drawn by the hull. */
     //? if >=26.4 {
-    /*@Override
+    @Override
     protected void extractLabels(GuiGraphicsExtractor g) {
         int mouseX = g.mouseX();
         int mouseY = g.mouseY();
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
-    //?}
+    *///?}
         if (showInventory) {
             g.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY,
                     SecurityColours.SUBTLE, false);

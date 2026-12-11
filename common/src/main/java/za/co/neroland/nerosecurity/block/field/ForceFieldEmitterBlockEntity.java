@@ -774,10 +774,10 @@ public class ForceFieldEmitterBlockEntity extends AbstractMachineBlockEntity
      */
     @Override
     //? if >=26.4 {
-    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
-    *///?} else {
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-    //?}
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    //?} else {
+    /*public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    *///?}
         CompoundTag tag = new CompoundTag();
         tag.putString(KEY_STATE, fieldState.jsonName());
         tag.putInt(KEY_DRAW_BUCKET, currentDrawBucket());

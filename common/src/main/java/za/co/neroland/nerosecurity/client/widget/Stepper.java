@@ -120,11 +120,11 @@ public class Stepper extends SecurityWidget {
     public void tick() {
         if (holding != 0) {
             //? if >=26.4 {
-            /*// 26.4's MouseHandler has no button poll; onRelease ends the hold.
+            // 26.4's MouseHandler has no button poll; onRelease ends the hold.
             if (!this.active) {
-            *///?} else {
-            if (!this.active || !Minecraft.getInstance().mouseHandler.isLeftPressed()) {
-            //?}
+            //?} else {
+            /*if (!this.active || !Minecraft.getInstance().mouseHandler.isLeftPressed()) {
+            *///?}
                 holding = 0;
             } else if (System.currentTimeMillis() - holdStart >= REPEAT_DELAY_MS) {
                 step(holding);
@@ -138,15 +138,15 @@ public class Stepper extends SecurityWidget {
     }
 
     //? if >=26.4 {
-    /*@Override
+    @Override
     protected void extractWidgetRenderState(GuiGraphicsExtractor g) {
         int mouseX = g.mouseX();
         int mouseY = g.mouseY();
         float partialTick = g.partialTicks();
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     protected void extractWidgetRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-    //?}
+    *///?}
         int x = getX();
         int y = getY();
         int w = getWidth();
