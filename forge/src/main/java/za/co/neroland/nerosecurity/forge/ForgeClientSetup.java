@@ -55,7 +55,7 @@ public final class ForgeClientSetup {
     public static void init(BusGroup modBusGroup) {
         FMLClientSetupEvent.getBus(modBusGroup).addListener(event -> event.enqueueWork(() -> {
             //? if >=26.4 {
-            /*screen(NeroSecurityMenus.SECURITY_HUB.get(), SecurityHubScreen::new);
+            screen(NeroSecurityMenus.SECURITY_HUB.get(), SecurityHubScreen::new);
             screen(ProgrammerRegistrations.MENU.get(), KeycardProgrammerScreen::new);
             screen(DoorRegistrations.SECURITY_DOOR_MENU.get(), SecurityDoorScreen::new);
             screen(ChestRegistrations.SECURE_CHEST_SETTINGS_MENU.get(), SecureChestSettingsScreen::new);
@@ -64,8 +64,8 @@ public final class ForgeClientSetup {
             screen(MonitorRegistrations.MENU.get(), MonitorScreen::new);
             screen(FieldRegistrations.FIELD_MENU.get(), FieldSettingsScreen::new);
             registerRenderers();
-            *///?} else {
-            MenuScreens.register(NeroSecurityMenus.SECURITY_HUB.get(), SecurityHubScreen::new);
+            //?} else {
+            /*MenuScreens.register(NeroSecurityMenus.SECURITY_HUB.get(), SecurityHubScreen::new);
             MenuScreens.register(ProgrammerRegistrations.MENU.get(), KeycardProgrammerScreen::new);
             MenuScreens.register(DoorRegistrations.SECURITY_DOOR_MENU.get(), SecurityDoorScreen::new);
             MenuScreens.register(ChestRegistrations.SECURE_CHEST_SETTINGS_MENU.get(), SecureChestSettingsScreen::new);
@@ -73,7 +73,7 @@ public final class ForgeClientSetup {
             MenuScreens.register(AlarmRegistrations.ALARM_MENU.get(), AlarmScreen::new);
             MenuScreens.register(MonitorRegistrations.MENU.get(), MonitorScreen::new);
             MenuScreens.register(FieldRegistrations.FIELD_MENU.get(), FieldSettingsScreen::new);
-            //?}
+            *///?}
         }));
         listenRenderers(modBusGroup);
         // Deny/accept sound and flash for the acting player (DeviceFeedback payload).
@@ -121,14 +121,14 @@ public final class ForgeClientSetup {
     *///?}
 
     //? if >=26.4 {
-    /*// Forge 26.4 has no renderer event: block entity renderers are registered in client setup.
+    // Forge 26.4 has no renderer event: block entity renderers are registered in client setup.
     private static void listenRenderers(BusGroup modBusGroup) {
     }
-    *///?} else if >=1.21.9 {
-    private static void listenRenderers(BusGroup modBusGroup) {
+    //?} else if >=1.21.9 {
+    /*private static void listenRenderers(BusGroup modBusGroup) {
         EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeClientSetup::onRegisterRenderers);
     }
-    //?} else if >=1.21.6 {
+    *///?} else if >=1.21.6 {
     /*// Forge 1.21.6 - 1.21.8: mod-bus events are reached through the mod's bus group.
     private static void listenRenderers(BusGroup modBusGroup) {
         EntityRenderersEvent.RegisterRenderers.getBus(modBusGroup).addListener(ForgeClientSetup::onRegisterRenderers);
@@ -136,7 +136,7 @@ public final class ForgeClientSetup {
     *///?}
 
     //? if >=26.4 {
-    /*private static void registerRenderers() {
+    private static void registerRenderers() {
         ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
                     @Override
                     public <T extends BlockEntity, S extends BlockEntityRenderState> void register(
@@ -173,8 +173,8 @@ public final class ForgeClientSetup {
             }
         }
     }
-    *///?} else {
-    private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    //?} else {
+    /*private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
                     @Override
                     public <T extends BlockEntity, S extends BlockEntityRenderState> void register(
@@ -185,19 +185,19 @@ public final class ForgeClientSetup {
                 DoorChestHubRenderers::register,
                 SensorFieldRenderers::register);
     }
-    //?}
+    *///?}
 
     //? if <1.21.6 {
     /*private static void registerClientTick() {
         //? if >=1.20.6 {
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent.Post event) -> GalleryCaptureHarness.tick());
         //?} else {
-        MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event) -> {
+        /^MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event) -> {
             if (event.phase == TickEvent.Phase.END) {
                 GalleryCaptureHarness.tick();
             }
         });
-        //?}
+        ^///?}
     }
     *///?}
 }

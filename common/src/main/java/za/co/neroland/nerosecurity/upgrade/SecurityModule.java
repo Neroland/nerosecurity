@@ -6,7 +6,9 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * NeroSecurity's own upgrade modules. They are local to this mod because their effects (encrypted
- * cards, door hardness, door speed, sensor range, field strength) have no counterpart in Neroland Core's shared upgrade types.
+ * cards, door hardness, door speed, field strength) have no counterpart in Neroland Core's shared upgrade types.
+ * Range is Core's: laser nodes, cameras and force field emitters take Core's Range Module
+ * ({@code UpgradeType.RANGE}, see {@link SecurityModuleSlots#count(za.co.neroland.nerolandcore.upgrade.UpgradeType)}).
  */
 public enum SecurityModule {
     /** Fitted to a keycard programmer: lets the owner write and copy encrypted cards. */
@@ -15,8 +17,6 @@ public enum SecurityModule {
     HARDNESS("hardness_module", "module.nerosecurity.hardness"),
     /** Fitted to a door: opens and closes faster. */
     OPEN_SPEED("open_speed_module", "module.nerosecurity.open_speed"),
-    /** Fitted to a laser grid node or camera: +4 blocks of range each (capped by config). */
-    RANGE("range_module", "module.nerosecurity.range"),
     /** Fitted to a force field emitter: +1 field strength each (more load before overload, more power). */
     STRENGTH("strength_module", "module.nerosecurity.strength");
 

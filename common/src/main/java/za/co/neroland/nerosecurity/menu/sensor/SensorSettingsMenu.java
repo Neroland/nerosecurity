@@ -18,6 +18,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.upgrade.UpgradeType;
+
 import za.co.neroland.nerosecurity.installation.DevicePos;
 import za.co.neroland.nerosecurity.installation.Installation;
 import za.co.neroland.nerosecurity.installation.SecurityInstallations;
@@ -72,7 +74,8 @@ public class SensorSettingsMenu extends AbstractContainerMenu {
     /** Client-side factory (the {@code MenuType} constructor): the client learns everything from data and the snapshot. */
     public SensorSettingsMenu(int containerId, Inventory inventory) {
         this(containerId, inventory, null,
-                new ModuleContainer(new SecurityModuleSlots(MAX_MODULE_SLOTS, EnumSet.of(SecurityModule.RANGE), null)),
+                new ModuleContainer(new SecurityModuleSlots(MAX_MODULE_SLOTS, EnumSet.noneOf(SecurityModule.class),
+                        EnumSet.of(UpgradeType.RANGE), null)),
                 new SimpleContainerData(DATA_COUNT));
     }
 
@@ -294,10 +297,10 @@ public class SensorSettingsMenu extends AbstractContainerMenu {
 
         ModuleSlot(SensorSettingsMenu menu, Container container, int index, int x, int y) {
             //? if >=26.4 {
-            /*super(container, index, x, y, Slot.Section.CONTAINER);
-            *///?} else {
-            super(container, index, x, y);
-            //?}
+            super(container, index, x, y, Slot.Section.CONTAINER);
+            //?} else {
+            /*super(container, index, x, y);
+            *///?}
             this.menu = menu;
             this.position = index;
             this.placeholder = false;
@@ -305,10 +308,10 @@ public class SensorSettingsMenu extends AbstractContainerMenu {
 
         ModuleSlot(SensorSettingsMenu menu, Container container, int index, int x, int y, int position) {
             //? if >=26.4 {
-            /*super(container, index, x, y, Slot.Section.CONTAINER);
-            *///?} else {
-            super(container, index, x, y);
-            //?}
+            super(container, index, x, y, Slot.Section.CONTAINER);
+            //?} else {
+            /*super(container, index, x, y);
+            *///?}
             this.menu = menu;
             this.position = position;
             this.placeholder = true;

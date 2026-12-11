@@ -3,10 +3,10 @@ package za.co.neroland.nerosecurity.registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 //? if >=26.4 {
-/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
-*///?} else {
-import net.minecraft.world.level.block.SoundType;
-//?}
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?} else {
+/*import net.minecraft.world.level.block.SoundType;
+*///?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -38,15 +38,15 @@ public final class NeroSecurityBlocks {
                     .strength(5.0F, 1200.0F)
                     .requiresCorrectToolForDrops()
                     //? if >=26.3 {
-                    /*.pushReaction(PushReaction.IMMOVEABLE)
-                    *///?} else {
-                    .pushReaction(PushReaction.BLOCK)
-                    //?}
+                    .pushReaction(PushReaction.IMMOVEABLE)
+                    //?} else {
+                    /*.pushReaction(PushReaction.BLOCK)
+                    *///?}
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.METAL)));
-                    *///?} else {
-                    .sound(SoundType.METAL)));
-                    //?}
+                    .sound(BlockSoundSets.METAL)));
+                    //?} else {
+                    /*.sound(SoundType.METAL)));
+                    *///?}
 
     private NeroSecurityBlocks() {
     }

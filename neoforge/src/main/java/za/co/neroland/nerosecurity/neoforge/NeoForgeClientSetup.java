@@ -10,12 +10,12 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 //?}
 //? if <26.4 {
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-//?}
+/*import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+*///?}
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 //? if >=1.20.4 <26.4 {
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-//?}
+/*import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+*///?}
 import net.neoforged.neoforge.common.NeoForge;
 
 import za.co.neroland.nerosecurity.client.BerCommand;
@@ -54,18 +54,18 @@ public final class NeoForgeClientSetup {
 
     public static void init(IEventBus modEventBus) {
         //? if >=26.4 {
-        /*// 26.4 keeps menu screens and block entity renderers in client registries, filled through RegisterEvent.
+        // 26.4 keeps menu screens and block entity renderers in client registries, filled through RegisterEvent.
         modEventBus.addListener(NeoForgeClientSetup::onRegisterClient);
-        *///?} else if >=1.20.4 {
-        modEventBus.addListener(NeoForgeClientSetup::onRegisterScreens);
-        //?} else {
+        //?} else if >=1.20.4 {
+        /*modEventBus.addListener(NeoForgeClientSetup::onRegisterScreens);
+        *///?} else {
         /*// NeoForge 20.2 / 20.3 have no RegisterMenuScreensEvent: screens go through vanilla MenuScreens in client setup.
         modEventBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent setup) ->
                 setup.enqueueWork(NeoForgeClientSetup::registerLegacyScreens));
         *///?}
         //? if <26.4 {
-        modEventBus.addListener(NeoForgeClientSetup::onRegisterRenderers);
-        //?}
+        /*modEventBus.addListener(NeoForgeClientSetup::onRegisterRenderers);
+        *///?}
         // Deny/accept sound and flash for the acting player (DeviceFeedback payload).
         ClientDeviceFeedback.init();
         // Client-only /nsber (BER budget readout).
@@ -89,7 +89,7 @@ public final class NeoForgeClientSetup {
     }
 
     //? if >=26.4 {
-    /*private static void onRegisterClient(net.neoforged.neoforge.registries.RegisterEvent event) {
+    private static void onRegisterClient(net.neoforged.neoforge.registries.RegisterEvent event) {
         event.register(net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN, helper -> {
             menuScreen(helper, NeroSecurityMenus.SECURITY_HUB.get(), SecurityHubScreen::new);
             menuScreen(helper, ProgrammerRegistrations.MENU.get(), KeycardProgrammerScreen::new);
@@ -121,8 +121,8 @@ public final class NeoForgeClientSetup {
                     net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> constructor) {
         helper.register(net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), constructor);
     }
-    *///?} else {
-    private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    //?} else {
+    /*private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
                     @Override
                     public <T extends BlockEntity, S extends BlockEntityRenderState> void register(
@@ -133,10 +133,10 @@ public final class NeoForgeClientSetup {
                 DoorChestHubRenderers::register,
                 SensorFieldRenderers::register);
     }
-    //?}
+    *///?}
 
     //? if >=1.20.4 <26.4 {
-    private static void onRegisterScreens(RegisterMenuScreensEvent event) {
+    /*private static void onRegisterScreens(RegisterMenuScreensEvent event) {
         event.register(NeroSecurityMenus.SECURITY_HUB.get(), SecurityHubScreen::new);
         event.register(ProgrammerRegistrations.MENU.get(), KeycardProgrammerScreen::new);
         event.register(DoorRegistrations.SECURITY_DOOR_MENU.get(), SecurityDoorScreen::new);
@@ -146,7 +146,7 @@ public final class NeoForgeClientSetup {
         event.register(MonitorRegistrations.MENU.get(), MonitorScreen::new);
         event.register(FieldRegistrations.FIELD_MENU.get(), FieldSettingsScreen::new);
     }
-    //?} else if <1.20.4 {
+    *///?} else if <1.20.4 {
     /*private static void registerLegacyScreens() {
         net.minecraft.client.gui.screens.MenuScreens.register(NeroSecurityMenus.SECURITY_HUB.get(), SecurityHubScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(ProgrammerRegistrations.MENU.get(), KeycardProgrammerScreen::new);

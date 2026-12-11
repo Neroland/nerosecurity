@@ -144,10 +144,10 @@ public class FieldSettingsScreen extends SecurityScreen<FieldMenu> {
         for (Dim dim : Dim.values()) {
             Stepper stepper = steppers.get(dim);
             //? if >=26.4 {
-            /*stepper.setVisible(dim != Dim.DEPTH || settings.shape() == FieldShape.BOX);
-            *///?} else {
-            stepper.visible = dim != Dim.DEPTH || settings.shape() == FieldShape.BOX;
-            //?}
+            stepper.setVisible(dim != Dim.DEPTH || settings.shape() == FieldShape.BOX);
+            //?} else {
+            /*stepper.visible = dim != Dim.DEPTH || settings.shape() == FieldShape.BOX;
+            *///?}
             stepper.setRange(FieldText.min(dim, settings.shape()),
                     FieldText.max(settings, dim, snap.range(), snap.maxArea()));
             stepper.setValue(FieldText.value(settings, dim));
@@ -216,10 +216,10 @@ public class FieldSettingsScreen extends SecurityScreen<FieldMenu> {
         for (Dim dim : Dim.values()) {
             Stepper stepper = steppers.get(dim);
             //? if >=26.4 {
-            /*if (stepper != null && stepper.isVisible()) {
-            *///?} else {
-            if (stepper != null && stepper.visible) {
-            //?}
+            if (stepper != null && stepper.isVisible()) {
+            //?} else {
+            /*if (stepper != null && stepper.visible) {
+            *///?}
                 s = FieldText.with(s, dim, FieldText.snap(dim, stepper.value(), FieldText.value(snap.settings(), dim)));
             }
         }

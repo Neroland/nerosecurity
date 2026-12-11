@@ -16,6 +16,8 @@ import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.upgrade.UpgradeType;
+
 import za.co.neroland.nerosecurity.block.field.ForceFieldEmitterBlockEntity;
 import za.co.neroland.nerosecurity.field.FieldState;
 import za.co.neroland.nerosecurity.installation.DevicePos;
@@ -77,7 +79,7 @@ public class FieldMenu extends AbstractContainerMenu {
     public FieldMenu(int containerId, Inventory inventory) {
         this(containerId, inventory, null,
                 new ModuleContainer(new SecurityModuleSlots(MODULE_SLOTS,
-                        EnumSet.of(SecurityModule.STRENGTH, SecurityModule.RANGE), null)),
+                        EnumSet.of(SecurityModule.STRENGTH), EnumSet.of(UpgradeType.RANGE), null)),
                 new SimpleContainerData(DATA_COUNT));
     }
 
@@ -318,10 +320,10 @@ public class FieldMenu extends AbstractContainerMenu {
 
         ModuleSlot(FieldMenu menu, Container container, int index, int x, int y) {
             //? if >=26.4 {
-            /*super(container, index, x, y, Slot.Section.CONTAINER);
-            *///?} else {
-            super(container, index, x, y);
-            //?}
+            super(container, index, x, y, Slot.Section.CONTAINER);
+            //?} else {
+            /*super(container, index, x, y);
+            *///?}
             this.menu = menu;
         }
 

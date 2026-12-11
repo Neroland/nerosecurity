@@ -80,10 +80,10 @@ public final class HubPrivacyTab implements WidgetGroup {
     void setVisible(boolean visible) {
         for (SecurityButton w : widgets) {
             //? if >=26.4 {
-            /*w.setVisible(visible);
-            *///?} else {
-            w.visible = visible;
-            //?}
+            w.setVisible(visible);
+            //?} else {
+            /*w.visible = visible;
+            *///?}
         }
     }
 

@@ -136,12 +136,12 @@ public final class ForgeSecurityEvents {
         //? if >=1.20.6 {
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent.Post event) -> ServerHooks.fireTick(event.getServer()));
         //?} else {
-        MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event) -> {
+        /^MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event) -> {
             if (event.phase == TickEvent.Phase.END) {
                 ServerHooks.fireTick(event.getServer());
             }
         });
-        //?}
+        ^///?}
     }
     *///?}
 }

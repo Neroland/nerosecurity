@@ -48,10 +48,10 @@ public enum SecuritySounds {
     /** Client only: the emitter renderer's hum while projecting and the camera is near. */
     FIELD_HUM(() -> SoundEvents.BEACON_AMBIENT, 0.25F, 1.4F),
     //? if >=26.4 {
-    /*FIELD_COLLAPSE(() -> SoundEvents.GLASS.breakSound().orElseThrow().value(), 1.0F, 0.6F),
-    *///?} else {
-    FIELD_COLLAPSE(() -> SoundEvents.GLASS_BREAK, 1.0F, 0.6F),
-    //?}
+    FIELD_COLLAPSE(() -> SoundEvents.GLASS.breakSound().orElseThrow().value(), 1.0F, 0.6F),
+    //?} else {
+    /*FIELD_COLLAPSE(() -> SoundEvents.GLASS_BREAK, 1.0F, 0.6F),
+    *///?}
     FIELD_RESTORE(() -> SoundEvents.BEACON_ACTIVATE, 0.8F, 1.3F),
     LINK(() -> SoundEvents.NOTE_BLOCK_BIT.value(), 0.6F, 1.6F);
 

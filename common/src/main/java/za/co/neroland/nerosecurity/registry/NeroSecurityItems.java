@@ -37,8 +37,8 @@ public final class NeroSecurityItems {
     public static final RegistryEntry<Item> ENCRYPTION_MODULE = module(SecurityModule.ENCRYPTION);
     public static final RegistryEntry<Item> HARDNESS_MODULE = module(SecurityModule.HARDNESS);
     public static final RegistryEntry<Item> OPEN_SPEED_MODULE = module(SecurityModule.OPEN_SPEED);
-    /** Fitted to a laser grid node or a camera: +4 blocks of range. */
-    public static final RegistryEntry<Item> RANGE_MODULE = module(SecurityModule.RANGE);
+    // Range is Neroland Core's Range Module (nerolandcore:range_module) since 0.14.0; Core converts old
+    // nerosecurity:range_module stacks on load.
     /** Fitted to a force field emitter: +1 field strength. */
     public static final RegistryEntry<Item> STRENGTH_MODULE = module(SecurityModule.STRENGTH);
 
@@ -62,7 +62,6 @@ public final class NeroSecurityItems {
         ModCreativeTab.add(ENCRYPTION_MODULE::get);
         ModCreativeTab.add(HARDNESS_MODULE::get);
         ModCreativeTab.add(OPEN_SPEED_MODULE::get);
-        ModCreativeTab.add(RANGE_MODULE::get);
         ModCreativeTab.add(STRENGTH_MODULE::get);
     }
 }

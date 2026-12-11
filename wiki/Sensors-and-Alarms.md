@@ -55,7 +55,7 @@ Lasers and cameras share one screen, **"Who may cross this beam?"** or **"Who ma
   are always checked. Tamed animals get their owner's access but are never logged by name. Items, experience orbs, projectiles, empty
   vehicles and spectators never trip anything.
 - **Field of view** (cameras only): 60°, 90° or 120°.
-- **Upgrades**: Range Modules.
+- **Upgrades**: Range Modules (Neroland Core's shared module).
 - The status line says whether the sensor is armed and, if not, why.
 
 Server operators are never logged by sensors. During a lockdown everyone below OWNER counts as an
