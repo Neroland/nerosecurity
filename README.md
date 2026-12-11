@@ -31,7 +31,7 @@ force fields overload, and an owner is never locked out.
   See [Doors and Chests](wiki/Doors-and-Chests.md).
 - **Laser Grid Node and Security Camera.** Powered presence sensors. Paired lasers trip on non-permitted
   entities; cameras watch a panning cone and never record images. Permitted players are not logged.
-  Range Modules extend both.
+  Neroland Core's Range Modules extend both.
 - **Alarm.** Unpowered. Subscribes to breach, denial and power events and responds with a redstone
   pulse, sound, light, an identity-free chat line to online owners (and officers on request), and, as an
   owner-only opt-in, a time-boxed alarm lockdown. Coalesces storms into "+N more".
@@ -61,7 +61,7 @@ force fields overload, and an owner is never locked out.
 ## Requirements
 
 - **Minecraft 1.20.x.** Fabric supports Minecraft 1.20 through 1.20.6. Forge supports 1.20 through 1.20.4 and 1.20.6. NeoForge supports 1.20.2 through 1.20.6, with the Forge jar for legacy NeoForge 1.20.1.
-  Use Neroland Core 1.31.1 or newer (below 2.0) for the same Minecraft version and loader.
+  Use Neroland Core 1.33.0 or newer (below 2.0) for the same Minecraft version and loader.
 - **Minecraft** 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.7–1.21.8, 1.21.9–1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3 or 26.4 on
   **NeoForge**, **MinecraftForge** or **Fabric**.
 - **Java 17** through Minecraft 1.20.4, **Java 21** from Minecraft 1.20.5 through 1.21.x, and **Java 25** for 26.x.

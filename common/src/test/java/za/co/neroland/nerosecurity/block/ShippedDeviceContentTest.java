@@ -1,6 +1,7 @@
 package za.co.neroland.nerosecurity.block;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -74,7 +75,8 @@ class ShippedDeviceContentTest {
         }
         Set<String> upgrades = tagValues(data.resolve("neroland/tags/item/highlight/upgrades.json"));
         assertTrue(upgrades.contains("nerosecurity:strength_module"), "the strength module is highlighted as an upgrade");
-        assertTrue(upgrades.contains("nerosecurity:range_module"), "the range module is highlighted as an upgrade");
+        // Range is Neroland Core's Range Module since 0.14.0 (Core converts old nerosecurity:range_module stacks).
+        assertFalse(upgrades.contains("nerosecurity:range_module"), "NeroSecurity no longer ships a range module");
     }
 
     @Test

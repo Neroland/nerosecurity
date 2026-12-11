@@ -35,8 +35,12 @@ not use is logged as forced.
 | Encryption Module | Fit to a keycard programmer to write and copy encrypted keycards (owner only). |
 | Hardness Module | Fit to a door: harder to break and more blast resistant. |
 | Open-Speed Module | Fit to a door: opens and closes faster. |
-| Range Module | Fit to a laser node or camera: +4 blocks of range. It also adds 4 blocks of range to a force field emitter. |
 | Strength Module | Fit to an emitter: +1 strength (more load before overload, more power). |
+
+Range comes from Neroland Core's **Range Module** (`nerolandcore:range_module`), the shared module every Nero
+mod's machines take; it is crafted and documented in Neroland Core. Each one fitted to a laser grid node, a
+camera or a force field emitter adds 4 blocks of range, up to the server's cap. A Range Module from an older
+NeroSecurity version turns into Core's when the world loads, including any already fitted to a device.
 
 ## Recipes
 
@@ -59,7 +63,6 @@ All are shaped crafting recipes except the keycard. `.` is an empty slot.
 | Encryption Module | `NXN` `XCX` `NXN` | N iron nugget, X redstone, C ender pearl |
 | Hardness Module | `NXN` `XCX` `NXN` | N iron nugget, X iron ingot, C obsidian |
 | Open-Speed Module | `NXN` `XCX` `NXN` | N iron nugget, X redstone, C piston |
-| Range Module | `NRN` `RCR` `NRN` | N iron nugget, R redstone, C spyglass |
 | Strength Module | `NON` `ODO` `NON` | N iron nugget, O obsidian, D diamond |
 
 ## Screens

@@ -41,6 +41,7 @@ import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerolandcore.machine.AbstractMachineBlockEntity;
 import za.co.neroland.nerolandcore.sideconfig.SideConfigComponent;
+import za.co.neroland.nerolandcore.upgrade.UpgradeType;
 
 import za.co.neroland.nerosecurity.access.AccessAction;
 import za.co.neroland.nerosecurity.access.AccessDecision;
@@ -116,7 +117,7 @@ public class SecurityCameraBlockEntity extends AbstractMachineBlockEntity implem
 
     private SensorSettings settings = SensorSettings.DEFAULT;
     private final SecurityModuleSlots modules = new SecurityModuleSlots(MODULE_SLOTS,
-            EnumSet.of(SecurityModule.RANGE), this::setChanged);
+            EnumSet.noneOf(SecurityModule.class), EnumSet.of(UpgradeType.RANGE), this::setChanged);
 
     // transient (never persisted: a sensor saves its settings, module and energy only)
     private boolean powerLostReported;
@@ -201,7 +202,7 @@ public class SecurityCameraBlockEntity extends AbstractMachineBlockEntity implem
     /** {@code min(cameraMaxRange, cameraBaseRange + 4 x range modules)}. */
     public int range() {
         return CameraRules.range(NeroSecurityConfig.cameraBaseRange(), NeroSecurityConfig.cameraMaxRange(),
-                modules.count(SecurityModule.RANGE));
+                modules.count(UpgradeType.RANGE));
     }
 
     /** Whether the renderer has a last-seen direction to tilt toward. */

@@ -35,6 +35,7 @@ import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerolandcore.machine.AbstractMachineBlockEntity;
 import za.co.neroland.nerolandcore.sideconfig.SideConfigComponent;
+import za.co.neroland.nerolandcore.upgrade.UpgradeType;
 
 import za.co.neroland.nerosecurity.access.AccessAction;
 import za.co.neroland.nerosecurity.access.AccessDecision;
@@ -114,7 +115,7 @@ public class ForceFieldEmitterBlockEntity extends AbstractMachineBlockEntity
 
     private FieldSettings settings = FieldSettings.DEFAULT;
     private final SecurityModuleSlots modules = new SecurityModuleSlots(MODULE_SLOTS,
-            EnumSet.of(SecurityModule.STRENGTH, SecurityModule.RANGE), this::onModulesChanged);
+            EnumSet.of(SecurityModule.STRENGTH), EnumSet.of(UpgradeType.RANGE), this::onModulesChanged);
     private FieldState fieldState = FieldState.IDLE;
     private double load;
     private long cooldownUntil;
@@ -243,7 +244,7 @@ public class ForceFieldEmitterBlockEntity extends AbstractMachineBlockEntity
 
     /** Chebyshev reach: {@code fieldBaseRange + 4 x range modules}, capped by {@code fieldMaxRange}. */
     public int range() {
-        return FieldPower.range(modules.count(SecurityModule.RANGE), NeroSecurityConfig.fieldBaseRange(),
+        return FieldPower.range(modules.count(UpgradeType.RANGE), NeroSecurityConfig.fieldBaseRange(),
                 NeroSecurityConfig.fieldMaxRange());
     }
 

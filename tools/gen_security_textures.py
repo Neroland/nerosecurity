@@ -983,7 +983,6 @@ MANIFEST = [
     ("item", "encryption_module", _static(chip, "encryption_module", ENC), 1),
     ("item", "hardness_module", _static(chip, "hardness_module", TRIM), 1),
     ("item", "open_speed_module", _static(chip, "open_speed_module", P["L_MEMBER"]), 1),
-    ("item", "range_module", _static(chip, "range_module", FIELD), 1),
     ("item", "strength_module", _static(chip, "strength_module", P["L_OFFICER"]), 1),
 ]
 

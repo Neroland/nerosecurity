@@ -159,8 +159,10 @@ depends on no map mod.
   during its own bootstrap, so a downstream registration would be silently dropped. NeroSecurity runs
   its own `nerosecurity:main` channel (`network/SecurityNetwork` plus one registrar per loader) behind
   its own `platform/NetworkPlatform` seam.
-- **Upgrades:** NeroSecurity's five modules are its own (`upgrade/SecurityModule`,
-  `upgrade/SecurityModuleSlots`), shaped like Core's upgrade container, because their effects have no
-  counterpart in Core's shared upgrade types.
+- **Upgrades:** NeroSecurity's four modules (Encryption, Hardness, Open Speed, Strength) are its own
+  (`upgrade/SecurityModule`, `upgrade/SecurityModuleSlots`), shaped like Core's upgrade container, because their
+  effects have no counterpart in Core's shared upgrade types. Range is Core's: `SecurityModuleSlots` also accepts
+  Core module types by `UpgradeType` (laser nodes, cameras and emitters take `UpgradeType.RANGE`, read through
+  `upgrade.UpgradeModules.typeOf`, so Core's Range Module and anything in `neroland:upgrades/range` count).
 - No Core currency, material or highlight APIs. The optional NeroEconomy bridge talks to NeroEconomy's
   own API, not to Core's currency seam.

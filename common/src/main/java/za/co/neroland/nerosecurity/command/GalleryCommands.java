@@ -1024,7 +1024,7 @@ public final class GalleryCommands {
         return card;
     }
 
-    /** The linking tool and the five modules, one per frame, on the item rack. */
+    /** The linking tool, the four NeroSecurity modules and Core's Range Module, one per frame, on the item rack. */
     private static void placeItemRack(ServerLevel level, BlockPos origin) {
         List<Offset> slots = GalleryLayout.rackSlots(GalleryLayout.ITEM_RACK_DX, Direction.EAST);
         List<ItemStack> items = List.of(
@@ -1032,14 +1032,14 @@ public final class GalleryCommands {
                 new ItemStack(NeroSecurityItems.ENCRYPTION_MODULE.get()),
                 new ItemStack(NeroSecurityItems.HARDNESS_MODULE.get()),
                 new ItemStack(NeroSecurityItems.OPEN_SPEED_MODULE.get()),
-                new ItemStack(NeroSecurityItems.RANGE_MODULE.get()),
+                new ItemStack(za.co.neroland.nerolandcore.registry.ModItems.RANGE_MODULE.get()),
                 new ItemStack(NeroSecurityItems.STRENGTH_MODULE.get()));
         List<String> texts = List.of(
                 "Linking Tool — sneak-use a hub, then use a device",
                 "Encryption Module — programmer: encrypted cards",
                 "Hardness Module — doors: slower to break, blast-resistant",
                 "Open Speed Module — doors: faster opening",
-                "Range Module — lasers, cameras, emitters: +4 blocks",
+                "Range Module (Core) — lasers, cameras, emitters: +4 blocks",
                 "Strength Module — emitters: +1 field strength");
         for (int i = 0; i < slots.size() && i < items.size(); i++) {
             BlockPos at = slots.get(i).at(origin);

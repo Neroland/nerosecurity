@@ -28,7 +28,7 @@ The emitter projects once its energy buffer holds about 5 seconds of draw. A new
 - **Distance**: how far in front of the emitter the field starts.
 - **Width**, **Height** and, for a shell, **Depth**: odd numbers, at least 1; a shell's depth is at
   least 3.
-- **Upgrades**: four slots for Strength and Range Modules.
+- **Upgrades**: four slots for Strength Modules and Neroland Core's Range Modules.
 
 The screen refuses a shape that is too far away for the emitter's range (8 blocks, +4 per Range
 Module, up to 24) or that has too many blocks (400 at most).

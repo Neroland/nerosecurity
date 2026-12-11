@@ -18,6 +18,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.upgrade.UpgradeType;
+
 import za.co.neroland.nerosecurity.installation.DevicePos;
 import za.co.neroland.nerosecurity.installation.Installation;
 import za.co.neroland.nerosecurity.installation.SecurityInstallations;
@@ -72,7 +74,8 @@ public class SensorSettingsMenu extends AbstractContainerMenu {
     /** Client-side factory (the {@code MenuType} constructor): the client learns everything from data and the snapshot. */
     public SensorSettingsMenu(int containerId, Inventory inventory) {
         this(containerId, inventory, null,
-                new ModuleContainer(new SecurityModuleSlots(MAX_MODULE_SLOTS, EnumSet.of(SecurityModule.RANGE), null)),
+                new ModuleContainer(new SecurityModuleSlots(MAX_MODULE_SLOTS, EnumSet.noneOf(SecurityModule.class),
+                        EnumSet.of(UpgradeType.RANGE), null)),
                 new SimpleContainerData(DATA_COUNT));
     }
 

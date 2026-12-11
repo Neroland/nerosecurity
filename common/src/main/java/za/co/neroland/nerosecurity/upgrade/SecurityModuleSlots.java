@@ -8,10 +8,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
+import za.co.neroland.nerolandcore.upgrade.UpgradeModules;
+import za.co.neroland.nerolandcore.upgrade.UpgradeType;
+
 /**
  * A small bank of module slots a NeroSecurity device embeds, shaped like Neroland Core's upgrade
  * container (same slot list, change callback and per-slot save keys) but counting
- * {@link SecurityModule}s and accepting only the types the host lists.
+ * {@link SecurityModule}s and accepting only the types the host lists. A host may also accept Neroland
+ * Core's shared modules by {@link UpgradeType} (read through {@link UpgradeModules#typeOf}), such as Core's
+ * Range Module on laser nodes, cameras and force field emitters.
  *
  * <p>Counts include stack sizes, so two hardness modules in one slot count as two.
  */
@@ -21,12 +26,24 @@ public final class SecurityModuleSlots {
 
     private final NonNullList<ItemStack> items;
     private final EnumSet<SecurityModule> accepted;
+    private final EnumSet<UpgradeType> acceptedCore;
     private final Runnable onChange;
 
     public SecurityModuleSlots(int slots, Set<SecurityModule> accepted, Runnable onChange) {
+        this(slots, accepted, Set.of(), onChange);
+    }
+
+    /**
+     * @param accepted     NeroSecurity's own module types these slots take
+     * @param acceptedCore Neroland Core's shared module types these slots take
+     */
+    public SecurityModuleSlots(int slots, Set<SecurityModule> accepted, Set<UpgradeType> acceptedCore,
+            Runnable onChange) {
         this.items = NonNullList.withSize(Math.max(0, slots), ItemStack.EMPTY);
         this.accepted = accepted == null || accepted.isEmpty()
                 ? EnumSet.noneOf(SecurityModule.class) : EnumSet.copyOf(accepted);
+        this.acceptedCore = acceptedCore == null || acceptedCore.isEmpty()
+                ? EnumSet.noneOf(UpgradeType.class) : EnumSet.copyOf(acceptedCore);
         this.onChange = onChange == null ? () -> { } : onChange;
     }
 
@@ -47,14 +64,43 @@ public final class SecurityModuleSlots {
         onChange.run();
     }
 
-    /** Whether {@code stack} is a module of a type these slots take. */
+    /** Whether {@code stack} is a module of a type these slots take (NeroSecurity's own or Core's shared). */
     public boolean isAccepted(ItemStack stack) {
         SecurityModule type = SecurityModule.of(stack);
-        return type != null && accepted.contains(type);
+        if (type != null) {
+            return accepted.contains(type);
+        }
+        if (acceptedCore.isEmpty() || stack == null || stack.isEmpty()) {
+            return false;
+        }
+        UpgradeType core = UpgradeModules.typeOf(stack);
+        return core != null && acceptedCore.contains(core);
     }
 
     public Set<SecurityModule> accepted() {
         return EnumSet.copyOf(accepted);
+    }
+
+    /** The Neroland Core module types these slots take. */
+    public Set<UpgradeType> acceptedCore() {
+        return EnumSet.copyOf(acceptedCore);
+    }
+
+    /**
+     * Total Neroland Core modules of {@code type} across all slots (stack sizes counted). Unaccepted types count
+     * 0, and so does a NeroSecurity module even if a data pack tags it as a Core type.
+     */
+    public int count(UpgradeType type) {
+        if (!acceptedCore.contains(type)) {
+            return 0;
+        }
+        int total = 0;
+        for (ItemStack stack : items) {
+            if (!stack.isEmpty() && SecurityModule.of(stack) == null && UpgradeModules.typeOf(stack) == type) {
+                total += stack.getCount();
+            }
+        }
+        return total;
     }
 
     /** Total modules of {@code type} across all slots (stack sizes counted). Unaccepted types count 0. */

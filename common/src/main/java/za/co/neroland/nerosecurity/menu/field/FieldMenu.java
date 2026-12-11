@@ -16,6 +16,8 @@ import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.upgrade.UpgradeType;
+
 import za.co.neroland.nerosecurity.block.field.ForceFieldEmitterBlockEntity;
 import za.co.neroland.nerosecurity.field.FieldState;
 import za.co.neroland.nerosecurity.installation.DevicePos;
@@ -77,7 +79,7 @@ public class FieldMenu extends AbstractContainerMenu {
     public FieldMenu(int containerId, Inventory inventory) {
         this(containerId, inventory, null,
                 new ModuleContainer(new SecurityModuleSlots(MODULE_SLOTS,
-                        EnumSet.of(SecurityModule.STRENGTH, SecurityModule.RANGE), null)),
+                        EnumSet.of(SecurityModule.STRENGTH), EnumSet.of(UpgradeType.RANGE), null)),
                 new SimpleContainerData(DATA_COUNT));
     }
 

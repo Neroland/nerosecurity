@@ -36,6 +36,7 @@ import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerolandcore.machine.AbstractMachineBlockEntity;
 import za.co.neroland.nerolandcore.sideconfig.SideConfigComponent;
+import za.co.neroland.nerolandcore.upgrade.UpgradeType;
 
 import za.co.neroland.nerosecurity.access.AccessAction;
 import za.co.neroland.nerosecurity.access.AccessDecision;
@@ -99,7 +100,7 @@ public class LaserGridNodeBlockEntity extends AbstractMachineBlockEntity impleme
 
     private SensorSettings settings = SensorSettings.DEFAULT;
     private final SecurityModuleSlots modules = new SecurityModuleSlots(MODULE_SLOTS,
-            EnumSet.of(SecurityModule.RANGE), this::onModulesChanged);
+            EnumSet.noneOf(SecurityModule.class), EnumSet.of(UpgradeType.RANGE), this::onModulesChanged);
 
     // transient (server)
     private @Nullable BlockPos partner;
@@ -210,7 +211,7 @@ public class LaserGridNodeBlockEntity extends AbstractMachineBlockEntity impleme
     /** Pairing range: {@code min(laserMaxRange, laserBaseRange + 4 x range modules)}. */
     public int range() {
         return LaserPairing.range(NeroSecurityConfig.laserBaseRange(), NeroSecurityConfig.laserMaxRange(),
-                modules.count(SecurityModule.RANGE));
+                modules.count(UpgradeType.RANGE));
     }
 
     /** A neighbour changed: re-check the pair on the next tick. */
