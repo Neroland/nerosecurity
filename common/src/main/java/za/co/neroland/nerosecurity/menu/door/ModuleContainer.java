@@ -1,10 +1,19 @@
 package za.co.neroland.nerosecurity.menu.door;
 
+import java.util.List;
+
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
+import org.jetbrains.annotations.Nullable;
+
+import za.co.neroland.nerolandcore.upgrade.UpgradeHints;
+import za.co.neroland.nerolandcore.upgrade.UpgradeType;
+
+import za.co.neroland.nerosecurity.upgrade.SecurityModule;
 import za.co.neroland.nerosecurity.upgrade.SecurityModuleSlots;
 
 /**
@@ -15,9 +24,36 @@ import za.co.neroland.nerosecurity.upgrade.SecurityModuleSlots;
 public final class ModuleContainer implements Container {
 
     private final SecurityModuleSlots slots;
+    /** The empty-slot hover hint, built once from what the slots accept. */
+    private @Nullable List<Component> hint;
 
     public ModuleContainer(SecurityModuleSlots slots) {
         this.slots = slots;
+    }
+
+    /**
+     * The hover hint for an empty module slot of this device: NeroSecurity's own modules it takes (by item name),
+     * then Neroland Core's shared module types, then the one-per-slot note. Fixed text only.
+     */
+    public List<Component> hint() {
+        List<Component> lines = this.hint;
+        if (lines == null) {
+            lines = hintFor(slots);
+            this.hint = lines;
+        }
+        return lines;
+    }
+
+    /** The hint lines for module slots that accept what {@code slots} accepts. */
+    public static List<Component> hintFor(SecurityModuleSlots slots) {
+        UpgradeHints.Builder builder = UpgradeHints.builder();
+        for (SecurityModule module : slots.accepted()) {
+            builder.accepts(Component.translatable("item.nerosecurity." + module.itemPath));
+        }
+        for (UpgradeType type : slots.acceptedCore()) {
+            builder.accepts(type);
+        }
+        return builder.note(Component.translatable("module.nerosecurity.slot_note")).build();
     }
 
     @Override

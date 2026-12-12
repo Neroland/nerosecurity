@@ -1,8 +1,10 @@
 package za.co.neroland.nerosecurity.menu.field;
 
 import java.util.EnumSet;
+import java.util.List;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -16,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.upgrade.HintedSlot;
 import za.co.neroland.nerolandcore.upgrade.UpgradeType;
 
 import za.co.neroland.nerosecurity.block.field.ForceFieldEmitterBlockEntity;
@@ -314,7 +317,7 @@ public class FieldMenu extends AbstractContainerMenu {
     }
 
     /** A module slot: one module per slot, only strength and range modules, only while the player may configure. */
-    private static final class ModuleSlot extends Slot {
+    private static final class ModuleSlot extends Slot implements HintedSlot {
 
         private final FieldMenu menu;
 
@@ -340,6 +343,11 @@ public class FieldMenu extends AbstractContainerMenu {
         @Override
         public int getMaxStackSize() {
             return 1;
+        }
+
+        @Override
+        public List<Component> slotHint() {
+            return this.container instanceof ModuleContainer modules ? modules.hint() : List.of();
         }
     }
 

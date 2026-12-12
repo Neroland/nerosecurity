@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-12
+
+### Added
+
+- Hovering an empty module slot shows which modules the device accepts: the security door (Hardness and Open-Speed
+  Modules), the laser grid node and the security camera (Range Module), the force field emitter (Strength and Range
+  Modules) and the keycard programmer's Module slot (Encryption Module), with a note that each slot holds one module.
+
+### Changed
+
+- Requires Neroland Core 1.35.0 (for the shared upgrade slot hints).
+- Dependencies: NeoForge 26.4.0.24-beta, Forge 26.4-67.0.4; optional NeroEconomy 0.13.1, NeroColonies 1.4.0,
+  NeroSpace 2.17.1.
+
 ## [0.14.0] - 2026-12-11
 
 ### Changed

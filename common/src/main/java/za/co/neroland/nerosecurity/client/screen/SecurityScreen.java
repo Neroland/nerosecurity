@@ -22,6 +22,8 @@ import net.minecraft.world.inventory.Slot;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.client.UpgradeSlotTooltip;
+
 import za.co.neroland.nerosecurity.client.SecurityColours;
 import za.co.neroland.nerosecurity.client.widget.ConfirmPanel;
 import za.co.neroland.nerosecurity.client.widget.Feedback;
@@ -398,6 +400,8 @@ public abstract class SecurityScreen<T extends AbstractContainerMenu> extends Ab
         if (modalPanel != null) {
             g.nextStratum();
             modalPanel.extract(g, this.font, mouseX, mouseY, partialTick);
+        } else {
+            UpgradeSlotTooltip.show(g, this.font, upgradeHintSlot(), frameMouseX, frameMouseY);
         }
     }
     //?} else if >=26.1 {
@@ -414,6 +418,8 @@ public abstract class SecurityScreen<T extends AbstractContainerMenu> extends Ab
         if (modalPanel != null) {
             g.nextStratum();
             modalPanel.extract(g, this.font, mouseX, mouseY, partialTick);
+        } else {
+            UpgradeSlotTooltip.show(g, this.font, upgradeHintSlot(), frameMouseX, frameMouseY);
         }
     }
     *///?} else if >=1.21.6 {
@@ -432,6 +438,7 @@ public abstract class SecurityScreen<T extends AbstractContainerMenu> extends Ab
             modalPanel.extract(g, this.font, mouseX, mouseY, partialTick);
         } else {
             this.renderTooltip(g, frameMouseX, frameMouseY);
+            UpgradeSlotTooltip.show(g, this.font, upgradeHintSlot(), frameMouseX, frameMouseY);
         }
     }
 
@@ -459,6 +466,7 @@ public abstract class SecurityScreen<T extends AbstractContainerMenu> extends Ab
             g.pose().popPose();
         } else {
             this.renderTooltip(g, frameMouseX, frameMouseY);
+            UpgradeSlotTooltip.show(g, this.font, upgradeHintSlot(), frameMouseX, frameMouseY);
         }
     }
 
@@ -750,5 +758,15 @@ public abstract class SecurityScreen<T extends AbstractContainerMenu> extends Ab
                 g.fill(ox + s - 1 - i, oy + i, ox + s - i, oy + i + 1, colour);
             }
         }
+    }
+
+    /** The slot under the mouse, for the upgrade slot hint (26.4 keeps it behind a slot widget). */
+    private Slot upgradeHintSlot() {
+        //? if >=26.4 {
+        net.minecraft.client.gui.components.inventory.SlotWidget widget = getHoveredSlot();
+        return widget == null ? null : widget.slot();
+        //?} else {
+        /*return this.hoveredSlot;
+        *///?}
     }
 }

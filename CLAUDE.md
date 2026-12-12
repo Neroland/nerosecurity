@@ -14,7 +14,7 @@
   Add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerosecurity`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerosecurity`. Author: **Neroland**.
-- Version: **0.14.0** (`mod_version` in `gradle.properties`; untagged). Core pin 1.33.0.
+- Version: **0.15.0** (`mod_version` in `gradle.properties`; untagged). Core pin 1.35.0.
 - **Range is Core's (0.14.0).** NeroSecurity's own modules are Encryption, Hardness, Open Speed and Strength
   (`upgrade/SecurityModule`). Laser nodes, cameras and force field emitters take Core's Range Module through
   `SecurityModuleSlots`' Core types (`UpgradeModules.typeOf(stack) == UpgradeType.RANGE`, counted by

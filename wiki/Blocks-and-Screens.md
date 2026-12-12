@@ -42,6 +42,10 @@ mod's machines take; it is crafted and documented in Neroland Core. Each one fit
 camera or a force field emitter adds 4 blocks of range, up to the server's cap. A Range Module from an older
 NeroSecurity version turns into Core's when the world loads, including any already fitted to a device.
 
+Hovering an empty module slot in a device's screen lists the modules that device takes: Hardness and Open-Speed
+Modules on a security door, Range Modules on a laser grid node or camera, Strength and Range Modules on a force
+field emitter, and the Encryption Module in the keycard programmer's Module slot. Each slot holds one module.
+
 ## Recipes
 
 All are shaped crafting recipes except the keycard. `.` is an empty slot.
