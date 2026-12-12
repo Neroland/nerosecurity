@@ -1,8 +1,10 @@
 package za.co.neroland.nerosecurity.menu.door;
 
 import java.util.EnumSet;
+import java.util.List;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -15,6 +17,8 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
+
+import za.co.neroland.nerolandcore.upgrade.HintedSlot;
 
 import za.co.neroland.nerosecurity.block.door.SecurityDoorBlockEntity;
 import za.co.neroland.nerosecurity.config.NeroSecurityConfig;
@@ -245,7 +249,7 @@ public class SecurityDoorMenu extends AbstractContainerMenu {
     }
 
     /** A module slot: accepts only what the door's module slots accept, one per slot. */
-    private static final class ModuleSlot extends Slot {
+    private static final class ModuleSlot extends Slot implements HintedSlot {
 
         private final SecurityDoorMenu menu;
 
@@ -271,6 +275,11 @@ public class SecurityDoorMenu extends AbstractContainerMenu {
         @Override
         public int getMaxStackSize() {
             return 1;
+        }
+
+        @Override
+        public List<Component> slotHint() {
+            return this.container instanceof ModuleContainer modules ? modules.hint() : List.of();
         }
     }
 

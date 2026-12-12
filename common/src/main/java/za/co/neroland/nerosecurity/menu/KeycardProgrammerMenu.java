@@ -1,6 +1,9 @@
 package za.co.neroland.nerosecurity.menu;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -15,10 +18,14 @@ import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.upgrade.HintedSlot;
+import za.co.neroland.nerolandcore.upgrade.UpgradeHints;
+
 import za.co.neroland.nerosecurity.block.entity.KeycardProgrammerBlockEntity;
 import za.co.neroland.nerosecurity.installation.DevicePos;
 import za.co.neroland.nerosecurity.installation.SecurityInstallations;
 import za.co.neroland.nerosecurity.registry.ProgrammerRegistrations;
+import za.co.neroland.nerosecurity.upgrade.SecurityModule;
 
 /**
  * The programmer screen's menu: the three programmer slots plus the player inventory, and one synced
@@ -147,7 +154,7 @@ public class KeycardProgrammerMenu extends AbstractContainerMenu {
     }
 
     /** A programmer slot: one item, and only what {@link KeycardProgrammerBlockEntity#accepts} allows. */
-    private static final class ProgrammerSlot extends Slot {
+    private static final class ProgrammerSlot extends Slot implements HintedSlot {
 
         ProgrammerSlot(Container container, int index, int x, int y) {
             //? if >=26.4 {
@@ -171,7 +178,19 @@ public class KeycardProgrammerMenu extends AbstractContainerMenu {
         public int getMaxStackSize(ItemStack stack) {
             return 1;
         }
+
+        /** Only the module slot has a hint: it takes the Encryption Module. */
+        @Override
+        public List<Component> slotHint() {
+            return getContainerSlot() == KeycardProgrammerBlockEntity.SLOT_MODULE ? MODULE_HINT : List.of();
+        }
     }
+
+    /** The module slot's hover hint (fixed text). */
+    private static final List<Component> MODULE_HINT = UpgradeHints.builder()
+            .accepts(Component.translatable("item.nerosecurity." + SecurityModule.ENCRYPTION.itemPath))
+            .note(Component.translatable("module.nerosecurity.slot_note"))
+            .build();
 
     /** Server-side data view: 1 when an encryption module is fitted. */
     private record ModuleData(KeycardProgrammerBlockEntity programmer) implements ContainerData {

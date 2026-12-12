@@ -407,6 +407,7 @@
   "module.nerosecurity.encryption": "Encryption",
   "module.nerosecurity.hardness": "Hardness",
   "module.nerosecurity.open_speed": "Open speed",
+  "module.nerosecurity.slot_note": "One module per slot",
   "module.nerosecurity.strength": "Strength",
   "monitor.nerosecurity.actor.none": "no player",
   "monitor.nerosecurity.actor.player": "a player",

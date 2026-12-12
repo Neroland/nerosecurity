@@ -1,8 +1,10 @@
 package za.co.neroland.nerosecurity.menu.sensor;
 
 import java.util.EnumSet;
+import java.util.List;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -18,6 +20,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.upgrade.HintedSlot;
 import za.co.neroland.nerolandcore.upgrade.UpgradeType;
 
 import za.co.neroland.nerosecurity.installation.DevicePos;
@@ -289,7 +292,7 @@ public class SensorSettingsMenu extends AbstractContainerMenu {
     }
 
     /** A module slot: one module per slot, only what the sensor accepts; a placeholder accepts nothing. */
-    private static final class ModuleSlot extends Slot {
+    private static final class ModuleSlot extends Slot implements HintedSlot {
 
         private final SensorSettingsMenu menu;
         private final int position;
@@ -336,6 +339,12 @@ public class SensorSettingsMenu extends AbstractContainerMenu {
         @Override
         public boolean isActive() {
             return !placeholder && position < menu.moduleSlotsForSlots();
+        }
+
+        /** Laser nodes and cameras both take Core's Range Module; a placeholder shows nothing. */
+        @Override
+        public List<Component> slotHint() {
+            return !placeholder && this.container instanceof ModuleContainer modules ? modules.hint() : List.of();
         }
     }
 
