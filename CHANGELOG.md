@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-12-13
+
+### Fixed
+
+- NeoForge 26.4: on an older NeoForge beta the game crashed when a player left the server, because NeoForge changed
+  the player events during the 26.4 betas. On a NeoForge beta line NeroSecurity now requires at least the beta it is
+  built against, so the loader asks to update NeoForge instead of crashing.
+
+### Changed
+
+- Dependencies: NeoForge 26.4 updated to 26.4.0.25-beta, Forge 26.2 to 65.1.8, NeroColonies to 1.5.0 and Nerospace
+  to 2.19.0.
+
 ## [0.15.0] - 2026-12-12
 
 ### Added
