@@ -107,3 +107,9 @@ tasks.named<Test>("test") {
         }
     }
 }
+
+// A NeoForge beta changes its API between builds (26.4 gave the player events a ServerPlayer getEntity() in
+// 26.4.0.16-beta), so on a beta line require at least the beta this jar compiles against: an older one gets the
+// loader's "update NeoForge" screen instead of a crash. Stable lines accept any NeoForge.
+val neoPin = node.prop("neo_version_$mc")
+node.tokens["neoforge_version_range"] = if (neoPin != null && neoPin.endsWith("-beta")) "[$neoPin,)" else "[0,)"
