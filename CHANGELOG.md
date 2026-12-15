@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.3] - 2026-12-15
+
+### Fixed
+
+- Secure Chest: the faces of blocks next to a Secure Chest no longer disappear, so the ground and walls around it
+  no longer show through. The chest now has its real, chest-sized outline and collision box (like a vanilla chest)
+  instead of a full block.
+
 ## [0.15.2] - 2026-12-14
 
 ### Changed
