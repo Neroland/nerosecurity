@@ -40,6 +40,8 @@ public final class ChestRegistrations {
                     .mapColor(MapColor.METAL)
                     .strength(8.0F, 1200.0F)
                     .requiresCorrectToolForDrops()
+                    // Drawn by its renderer only: neighbouring faces must not be culled behind it.
+                    .noOcclusion()
                     //? if >=26.3 {
                     .pushReaction(PushReaction.IMMOVEABLE)
                     //?} else {
