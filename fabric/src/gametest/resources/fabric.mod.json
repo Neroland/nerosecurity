@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "nerosecurity_gallery",
+  "version": "0.0.0",
+  "name": "NeroSecurity Gallery Capture (dev only)",
+  "description": "Dev-only client game test that captures the NeroSecurity gallery images. Lives in the Fabric 26.4 gametest source set and is never part of the release jar.",
+  "license": "All Rights Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "za.co.neroland.nerosecurity.gallery.GalleryCaptureClientGameTest"
+    ]
+  },
+  "depends": {
+    "nerosecurity": "*",
+    "fabric-client-gametest-api-v1": "*"
+  }
+}
