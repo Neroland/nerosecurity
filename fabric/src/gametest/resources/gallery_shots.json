@@ -1,0 +1,147 @@
+{
+  "prefix": "nerosecurity",
+  "origin": {
+    "pos": [
+      0.5,
+      200.0,
+      0.5
+    ],
+    "yaw": 180.0,
+    "pitch": 0.0
+  },
+  "setup": [
+    "gamerule advance_time false",
+    "gamerule advance_weather false",
+    "time set noon",
+    "effect give @a minecraft:night_vision infinite 0 true",
+    "wait 10",
+    "/nerosecurity gallery",
+    "wait 40",
+    "kill @e[type=minecraft:armor_stand,tag=nerosecurity_gallery,distance=..90]",
+    "kill @e[type=minecraft:item,distance=..90]",
+    "kill @e[type=minecraft:experience_orb,distance=..90]"
+  ],
+  "shots": [
+    {
+      "slug": "secured_compound",
+      "commands": [],
+      "camera": [
+        14.5,
+        214.0,
+        -3.5
+      ],
+      "yaw": 150.0,
+      "pitch": 34.0
+    },
+    {
+      "slug": "security_hub_plaza",
+      "commands": [],
+      "camera": [
+        4.0,
+        203.6,
+        -6.5
+      ],
+      "yaw": 149.7,
+      "pitch": 20.7
+    },
+    {
+      "slug": "security_and_blast_doors",
+      "commands": [],
+      "camera": [
+        -6.5,
+        202.6,
+        -12.5
+      ],
+      "yaw": -144.2,
+      "pitch": 10.3
+    },
+    {
+      "slug": "laser_grid",
+      "commands": [],
+      "camera": [
+        7.5,
+        202.0,
+        -24.0
+      ],
+      "yaw": -160.0,
+      "pitch": 10.8
+    },
+    {
+      "slug": "force_fields",
+      "commands": [],
+      "camera": [
+        -6.0,
+        203.0,
+        -24.0
+      ],
+      "yaw": 157.4,
+      "pitch": 14.0
+    },
+    {
+      "slug": "access_denied_bay",
+      "commands": [],
+      "camera": [
+        0.5,
+        203.6,
+        -33.5
+      ],
+      "yaw": 180.0,
+      "pitch": 14.1,
+      "settleTicks": 80
+    },
+    {
+      "slug": "visitor_caught",
+      "commands": [],
+      "camera": [
+        -3.0,
+        202.8,
+        -40.5
+      ],
+      "yaw": 140.7,
+      "pitch": 18.8
+    },
+    {
+      "slug": "keycard_rack",
+      "commands": [],
+      "camera": [
+        5.5,
+        201.0,
+        -10.0
+      ],
+      "yaw": -90.0,
+      "pitch": 5.0
+    },
+    {
+      "slug": "keycard_programmer_screen",
+      "commands": [],
+      "camera": [
+        -2.5,
+        201.0,
+        -10.0
+      ],
+      "yaw": 180.0,
+      "pitch": 24.1,
+      "open": [
+        -3,
+        201,
+        -13
+      ]
+    },
+    {
+      "slug": "event_monitor_screen",
+      "commands": [],
+      "camera": [
+        3.5,
+        201.0,
+        -45.5
+      ],
+      "yaw": 180.0,
+      "pitch": 29.2,
+      "open": [
+        3,
+        201,
+        -48
+      ]
+    }
+  ]
+}
