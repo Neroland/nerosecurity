@@ -20,8 +20,8 @@
   `SecurityModuleSlots`' Core types (`UpgradeModules.typeOf(stack) == UpgradeType.RANGE`, counted by
   `count(UpgradeType)`); Core's `LegacyIds` converts old `nerosecurity:range_module` stacks. Never re-add a
   NeroSecurity range module.
-- Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5, which
-  has no Forge release), and Fabric** → **57 cells**. **Java 17** for 1.20-1.20.4, **Java 21** for
+- Targets **MC 1.20 through 26.4.1** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5, which
+  has no Forge release), and Fabric** → **60 cells**. **Java 17** for 1.20-1.20.4, **Java 21** for
   1.20.5-1.21.x, **Java 25** for 26.x.
   Mappings = official Mojang names (26.x ships de-obfuscated; 1.21.x Fabric uses Mojang mappings + remapJar).
   The source stays in the 26.x state; older lines use `//?` blocks and the `legacyRenames` list in
