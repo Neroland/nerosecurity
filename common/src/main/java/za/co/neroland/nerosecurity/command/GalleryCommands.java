@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
@@ -663,7 +664,7 @@ public final class GalleryCommands {
     // --- devices --------------------------------------------------------------------------------------
 
     /** Links devices to the demo installation, one service call each, and counts what took. */
-    private static final class Linker {
+    private static final class Linker implements Consumer<BlockPos> {
         private final CommandSourceStack source;
         private final ServerPlayer player;
         private final ServerLevel level;
@@ -675,6 +676,11 @@ public final class GalleryCommands {
             this.player = player;
             this.level = level;
             this.installationId = installationId;
+        }
+
+        @Override
+        public void accept(BlockPos pos) {
+            link(pos);
         }
 
         void link(BlockPos pos) {
@@ -696,7 +702,7 @@ public final class GalleryCommands {
     }
 
     /** A 1x2 Security Door, every part placed the way {@code setPlacedBy} would. */
-    private static void placeSecurityDoor(ServerLevel level, BlockPos controller, Direction facing) {
+    static void placeSecurityDoor(ServerLevel level, BlockPos controller, Direction facing) {
         SecurityDoorBlock door = (SecurityDoorBlock) DoorRegistrations.SECURITY_DOOR.get();
         BlockState base = door.defaultBlockState()
                 .setValue(AbstractSecurityDoorBlock.FACING, facing)
@@ -710,7 +716,7 @@ public final class GalleryCommands {
     }
 
     /** A 2x2 Blast Door; the controller is the bottom-left part seen from the front. */
-    private static void placeBlastDoor(ServerLevel level, BlockPos controller, Direction facing) {
+    static void placeBlastDoor(ServerLevel level, BlockPos controller, Direction facing) {
         BlastDoorBlock door = (BlastDoorBlock) DoorRegistrations.BLAST_DOOR.get();
         BlockState base = door.defaultBlockState()
                 .setValue(AbstractSecurityDoorBlock.FACING, facing)
@@ -724,18 +730,18 @@ public final class GalleryCommands {
     }
 
     /** A camera on a wall, its battery hidden in the wall block behind it; PUBLIC, so it records nobody. */
-    private static void placeCamera(ServerLevel level, Linker linker, BlockPos pos, Direction facing, String text) {
+    private static void placeCamera(ServerLevel level, Consumer<BlockPos> linker, BlockPos pos, Direction facing, String text) {
         placeCamera(level, linker, pos, facing, GALLERY_SENSOR, pos.above(2), text);
     }
 
     /** A camera with explicit sensor settings and label position (null text: no label). */
-    private static void placeCamera(ServerLevel level, Linker linker, BlockPos pos, Direction facing,
+    static void placeCamera(ServerLevel level, Consumer<BlockPos> linker, BlockPos pos, Direction facing,
             SensorSettings sensor, BlockPos labelPos, @Nullable String text) {
         level.setBlockAndUpdate(pos, CameraRegistrations.SECURITY_CAMERA.get().defaultBlockState()
                 .setValue(SecurityCameraBlock.FACING, facing)
                 .setValue(SecurityCameraBlock.ARMED, false));
         placeCreativeBattery(level, pos.relative(facing.getOpposite()));
-        linker.link(pos);
+        linker.accept(pos);
         chargeMachine(level, pos);
         if (level.getBlockEntity(pos) instanceof SecurityCameraBlockEntity camera) {
             camera.setSensorSettings(sensor);
@@ -746,18 +752,18 @@ public final class GalleryCommands {
     }
 
     /** A laser grid node on a wall, battery behind it; PUBLIC, so the beam draws but trips nobody. */
-    private static void placeLaserNode(ServerLevel level, Linker linker, BlockPos pos, Direction facing) {
+    private static void placeLaserNode(ServerLevel level, Consumer<BlockPos> linker, BlockPos pos, Direction facing) {
         placeLaserNode(level, linker, pos, facing, GALLERY_SENSOR);
     }
 
     /** A laser grid node with explicit sensor settings. */
-    private static void placeLaserNode(ServerLevel level, Linker linker, BlockPos pos, Direction facing,
+    static void placeLaserNode(ServerLevel level, Consumer<BlockPos> linker, BlockPos pos, Direction facing,
             SensorSettings sensor) {
         level.setBlockAndUpdate(pos, LaserRegistrations.LASER_GRID_NODE.get().defaultBlockState()
                 .setValue(LaserGridNodeBlock.FACING, facing)
                 .setValue(LaserGridNodeBlock.ARMED, false));
         placeCreativeBattery(level, pos.relative(facing.getOpposite()));
-        linker.link(pos);
+        linker.accept(pos);
         chargeMachine(level, pos);
         if (level.getBlockEntity(pos) instanceof LaserGridNodeBlockEntity node) {
             node.setSensorSettings(sensor);
@@ -776,24 +782,26 @@ public final class GalleryCommands {
             new SensorSettings(AccessLevel.PUBLIC, SensorEntityMode.ALL_LIVING, GalleryLayout.CELL_CAMERA_FOV);
 
     /** A force field emitter, battery behind it (or under it, for a floor emitter), with the given field. */
-    private static void placeEmitter(ServerLevel level, Linker linker, BlockPos pos, Direction facing,
+    private static void placeEmitter(ServerLevel level, Consumer<BlockPos> linker, BlockPos pos, Direction facing,
             za.co.neroland.nerosecurity.field.FieldSettings settings, String text) {
         placeEmitter(level, linker, pos, facing, settings, facing == Direction.UP ? pos.above(5) : pos.above(2), text);
     }
 
-    /** A force field emitter with an explicit label position. */
-    private static void placeEmitter(ServerLevel level, Linker linker, BlockPos pos, Direction facing,
-            za.co.neroland.nerosecurity.field.FieldSettings settings, BlockPos labelPos, String text) {
+    /** A force field emitter with an explicit label position (null text: no label). */
+    static void placeEmitter(ServerLevel level, Consumer<BlockPos> linker, BlockPos pos, Direction facing,
+            za.co.neroland.nerosecurity.field.FieldSettings settings, BlockPos labelPos, @Nullable String text) {
         level.setBlockAndUpdate(pos, FieldRegistrations.EMITTER_BLOCK.get().defaultBlockState()
                 .setValue(ForceFieldEmitterBlock.FACING, facing)
                 .setValue(ForceFieldEmitterBlock.ACTIVE, false));
         placeCreativeBattery(level, pos.relative(facing.getOpposite()));
-        linker.link(pos);
+        linker.accept(pos);
         chargeMachine(level, pos);
         if (level.getBlockEntity(pos) instanceof ForceFieldEmitterBlockEntity emitter) {
             emitter.setSettings(settings);
         }
-        label(level, labelPos, text);
+        if (text != null) {
+            label(level, labelPos, text);
+        }
     }
 
     /** The hidden endless source: Neroland Core's Creative Battery. */
@@ -803,12 +811,12 @@ public final class GalleryCommands {
     }
 
     /** A battery in the floor directly under a floor-standing device. */
-    private static void powerBelow(ServerLevel level, BlockPos devicePos) {
+    static void powerBelow(ServerLevel level, BlockPos devicePos) {
         placeCreativeBattery(level, devicePos.below());
     }
 
     /** Fills a device's buffer so its gauge reads full on arrival ({@code setRaw} clamps to capacity). */
-    private static void chargeMachine(ServerLevel level, BlockPos pos) {
+    static void chargeMachine(ServerLevel level, BlockPos pos) {
         if (level.getBlockEntity(pos) instanceof AbstractMachineBlockEntity machine
                 && machine.getEnergy() instanceof EnergyBuffer buffer) {
             buffer.setRaw(Integer.MAX_VALUE);
@@ -958,6 +966,15 @@ public final class GalleryCommands {
      * it away. Its name tag says what it is.
      */
     private static void spawnVisitor(ServerLevel level, BlockPos pos) {
+        Villager visitor = standingVillager(level, pos);
+        visitor.setCustomName(Component.literal(GalleryLayout.VISITOR_NAME));
+        visitor.setCustomNameVisible(true);
+        visitor.addTag(GalleryLayout.ENTITY_TAG);
+        level.addFreshEntity(visitor);
+    }
+
+    /** A villager that stands still, silent, persistent and invulnerable, facing south; not yet in the level. */
+    static Villager standingVillager(ServerLevel level, BlockPos pos) {
         // 26.2 moved the vanilla entity type constants from EntityType to EntityTypes.
         //? if <26.2 {
         /*Villager visitor = new Villager(net.minecraft.world.entity.EntityType.VILLAGER, level);
@@ -975,10 +992,7 @@ public final class GalleryCommands {
         //?} else {
         /*visitor.setInvulnerable(true);
         *///?}
-        visitor.setCustomName(Component.literal(GalleryLayout.VISITOR_NAME));
-        visitor.setCustomNameVisible(true);
-        visitor.addTag(GalleryLayout.ENTITY_TAG);
-        level.addFreshEntity(visitor);
+        return visitor;
     }
 
     // --- the racks ------------------------------------------------------------------------------------

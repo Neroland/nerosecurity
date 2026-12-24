@@ -145,6 +145,8 @@ names of an installation's own owners and members. Alarm messages and security m
 a player. Alarm messages go to the installation's online owners, and also to its officers only after an
 owner runs `/nerosecurity notify-officers <installation> on`. Server owners can switch the log off with
 `auditLogEnabled=false`. Dissolving an installation deletes its log.
+The exhibit in Neroland Core's demo world is owned by nobody, and every row of its log is stored without the acting
+player, whatever the event.
 
 **Recording notice.** The first time in a session that a player enters the area around an installation that
 records anything, they see one action-bar line naming the installation and saying that presence and access

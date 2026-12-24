@@ -178,6 +178,11 @@ public final class NeroSecurityCommon {
 
         SecurityMapLayers.register(); // 6b. Map layers through Core's map registry; no map mod is named.
 
+        // 6c. The exhibit in Neroland Core's Nero Mods Demo world.
+        //? if >=26.3 {
+        za.co.neroland.nerosecurity.demo.NeroSecurityDemoModule.register();
+        //?}
+
         // 7. Link module LAST — it reads everything above. Guarded; can never break startup.
         SecurityLinkModule.init();
     }

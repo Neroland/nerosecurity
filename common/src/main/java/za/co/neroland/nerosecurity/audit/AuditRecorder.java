@@ -4,6 +4,7 @@ import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.BooleanSupplier;
 import java.util.function.IntSupplier;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 import net.minecraft.server.MinecraftServer;
@@ -15,6 +16,8 @@ import za.co.neroland.nerosecurity.config.NeroSecurityConfig;
 import za.co.neroland.nerosecurity.event.SecurityEvent;
 import za.co.neroland.nerosecurity.event.SecurityEventBus;
 import za.co.neroland.nerosecurity.event.SecurityEventType;
+import za.co.neroland.nerosecurity.installation.Installation;
+import za.co.neroland.nerosecurity.installation.SecurityInstallations;
 import za.co.neroland.nerosecurity.server.ServerHooks;
 
 /**
@@ -23,7 +26,8 @@ import za.co.neroland.nerosecurity.server.ServerHooks;
  * log is switched off or the event is {@code AUDIT_PURGED} (never stored: a purge must not create rows).
  *
  * <p>Before storing, the actor passes through the {@link ActorPolicy} (the privacy opt-out): a withheld
- * actor is stored as {@code null} with {@code actorWithheld = true}. This is the only class that
+ * actor is stored as {@code null} with {@code actorWithheld = true}. For a demo-world exhibit
+ * ({@link Installation#isExhibit()}) every actor of every event type is withheld. This is the only class that
  * constructs audit entries.
  *
  * <p>Producers (devices, services) never call this class: they publish on the bus, and the bus isolates
@@ -54,7 +58,12 @@ public final class AuditRecorder {
                 () -> bound,
                 NeroSecurityConfig::isAuditLogEnabled,
                 NeroSecurityConfig::privacyAuditMaxEntriesPerInstallation,
-                () -> policy));
+                () -> policy,
+                id -> {
+                    MinecraftServer server = bound;
+                    return server != null && SecurityInstallations.get(server).byId(id)
+                            .map(Installation::isExhibit).orElse(false);
+                }));
     }
 
     /** Installs the privacy opt-out lookup (the default withholds nobody). */
@@ -76,6 +85,17 @@ public final class AuditRecorder {
     public static SecurityEventBus.Listener listener(Supplier<@Nullable SecurityAuditLog> store,
             Supplier<@Nullable MinecraftServer> server, BooleanSupplier auditEnabled, IntSupplier cap,
             Supplier<ActorPolicy> actorPolicy) {
+        return listener(store, server, auditEnabled, cap, actorPolicy, id -> false);
+    }
+
+    /**
+     * {@link #listener(Supplier, Supplier, BooleanSupplier, IntSupplier, Supplier)} with the exhibit lookup.
+     *
+     * @param exhibit      whether an installation id is a demo-world exhibit, whose rows never name anyone
+     */
+    public static SecurityEventBus.Listener listener(Supplier<@Nullable SecurityAuditLog> store,
+            Supplier<@Nullable MinecraftServer> server, BooleanSupplier auditEnabled, IntSupplier cap,
+            Supplier<ActorPolicy> actorPolicy, Predicate<UUID> exhibit) {
         return event -> {
             if (event == null || event.type() == SecurityEventType.AUDIT_PURGED || !auditEnabled.getAsBoolean()) {
                 return;
@@ -88,7 +108,10 @@ public final class AuditRecorder {
                 }
                 return;
             }
-            target.append(event.installationId(), entryFor(event, server.get(), actorPolicy.get()), cap.getAsInt());
+            AuditEntry entry = event.actor() != null && exhibit.test(event.installationId())
+                    ? new AuditEntry(event.at(), event.type(), null, true, event.devicePos(), event.severity())
+                    : entryFor(event, server.get(), actorPolicy.get());
+            target.append(event.installationId(), entry, cap.getAsInt());
         };
     }
 

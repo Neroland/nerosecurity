@@ -59,6 +59,8 @@ public final class LaserRegistrations {
                 .setId(key)
                 .mapColor(MapColor.METAL)
                 .strength(5.0F, 600.0F)
+                // The model does not fill the block: the faces next to it must still be drawn.
+                .noOcclusion()
                 .requiresCorrectToolForDrops()
                 //? if >=26.3 {
                 .pushReaction(PushReaction.IMMOVEABLE)

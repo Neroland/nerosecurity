@@ -1,0 +1,164 @@
+{
+  "modId": "nerosecurity",
+  "shots": [
+    {
+      "slug": "plot",
+      "camera": [
+        -3,
+        14,
+        19
+      ],
+      "target": [
+        15,
+        1,
+        12
+      ]
+    },
+    {
+      "slug": "entrance",
+      "camera": [
+        -9,
+        2.5,
+        12.5
+      ],
+      "target": [
+        12,
+        2.5,
+        12.5
+      ]
+    },
+    {
+      "slug": "desk",
+      "camera": [
+        7.5,
+        3,
+        12
+      ],
+      "target": [
+        7.5,
+        3,
+        6
+      ]
+    },
+    {
+      "slug": "cell",
+      "camera": [
+        20.5,
+        4,
+        17
+      ],
+      "target": [
+        20.5,
+        4,
+        6
+      ]
+    },
+    {
+      "slug": "cell_inside",
+      "camera": [
+        18.7,
+        3,
+        9.8
+      ],
+      "target": [
+        21,
+        2,
+        5
+      ]
+    },
+    {
+      "slug": "doors",
+      "camera": [
+        6.5,
+        3.5,
+        11
+      ],
+      "target": [
+        6.5,
+        2.8,
+        18
+      ]
+    },
+    {
+      "slug": "doors_open",
+      "camera": [
+        6.5,
+        2.6,
+        14.8
+      ],
+      "target": [
+        6.5,
+        2,
+        18
+      ],
+      "settleTicks": 20,
+      "open": [
+        8,
+        1,
+        18
+      ]
+    },
+    {
+      "slug": "keycards",
+      "camera": [
+        16.5,
+        3,
+        12
+      ],
+      "target": [
+        16.5,
+        2.8,
+        18
+      ]
+    },
+    {
+      "slug": "vault",
+      "camera": [
+        20.5,
+        5,
+        11.5
+      ],
+      "target": [
+        25.5,
+        3,
+        18
+      ]
+    },
+    {
+      "slug": "monitor_screen",
+      "camera": [
+        8.5,
+        2.5,
+        9
+      ],
+      "target": [
+        8.5,
+        2.5,
+        6
+      ],
+      "open": [
+        8,
+        2,
+        6
+      ]
+    },
+    {
+      "slug": "programmer_screen",
+      "camera": [
+        13.5,
+        2.5,
+        14
+      ],
+      "target": [
+        13.5,
+        1.5,
+        17
+      ],
+      "open": [
+        13,
+        1,
+        17
+      ]
+    }
+  ]
+}

@@ -38,6 +38,8 @@ public final class AlarmRegistrations {
                     .setId(key)
                     .mapColor(MapColor.METAL)
                     .strength(3.0F, 300.0F)
+                    // The model does not fill the block: the faces next to it must still be drawn.
+                    .noOcclusion()
                     .requiresCorrectToolForDrops()
                     .lightLevel(AlarmBlock::lightLevel)
                     //? if >=26.3 {

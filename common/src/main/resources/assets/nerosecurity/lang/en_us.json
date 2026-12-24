@@ -561,5 +561,19 @@
   "map.layer.nerosecurity.installations": "Security installations",
   "map.layer.nerosecurity.installation_devices": "Security devices",
   "map.layer.nerosecurity.fields": "Force fields",
-  "map.nerosecurity.device": "Security device"
+  "map.nerosecurity.device": "Security device",
+  "demo.nerosecurity.name": "NeroSecurity",
+  "demo.nerosecurity.guide.1": "One installation: a hub and what it guards.",
+  "demo.nerosecurity.guide.2": "You can walk through every door and field.",
+  "demo.nerosecurity.guide.3": "Its log never says who passed.",
+  "demo.nerosecurity.desk.title": "Control desk",
+  "demo.nerosecurity.desk.try": "Use the monitor to read the live event log",
+  "demo.nerosecurity.cell.title": "Guarded cell",
+  "demo.nerosecurity.cell.try": "Walk in: the field stops creatures, not you",
+  "demo.nerosecurity.doors.title": "Security Door and Blast Door",
+  "demo.nerosecurity.doors.try": "Use a door: it opens and closes itself",
+  "demo.nerosecurity.keycards.title": "Keycards",
+  "demo.nerosecurity.keycards.try": "Write a blank from the chest",
+  "demo.nerosecurity.vault.title": "Force field vault",
+  "demo.nerosecurity.vault.try": "Step through the field to the diamond"
 }
