@@ -14,7 +14,7 @@
   Add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerosecurity`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerosecurity`. Author: **Neroland**.
-- Version: **0.17.0** (`mod_version` in `gradle.properties`; untagged). Core pin 1.37.2.
+- Version: **0.17.0** (`mod_version` in `gradle.properties`; untagged). Core pin 1.37.3.
 - **Demo exhibit (0.17.0).** `demo/NeroSecurityDemoModule` is the plot in Neroland Core's Nero Mods Demo world (`>=26.3`
   only), placed through `command/ExhibitBuilder` with the gallery's own helpers. Its installation has the tombstone owner
   and the saved `exhibit` mark (`Installation.isExhibit`): `AuditRecorder` withholds every actor for it and it opens no
