@@ -57,6 +57,8 @@ public final class CameraRegistrations {
                 .setId(key)
                 .mapColor(MapColor.METAL)
                 .strength(3.0F, 300.0F)
+                // The model does not fill the block: the faces next to it must still be drawn.
+                .noOcclusion()
                 .requiresCorrectToolForDrops()
                 //? if >=26.3 {
                 .pushReaction(PushReaction.IMMOVEABLE)

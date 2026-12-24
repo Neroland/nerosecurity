@@ -98,8 +98,8 @@ public final class InstallationService {
         if (!store(actor).dissolve(installation.id())) {
             return ServiceResult.failure(Component.translatable("tool.nerosecurity.hub_gone"));
         }
+        publish(SecurityEventType.INSTALLATION_DISSOLVED, installation.id(), hub, dissolver(actor, installation));
         afterDissolve(actor.level().getServer(), installation.id());
-        publish(SecurityEventType.INSTALLATION_DISSOLVED, installation.id(), hub, actor.getUUID());
         return ServiceResult.success(Component.translatable("hub.nerosecurity.dissolved"));
     }
 
@@ -589,16 +589,27 @@ public final class InstallationService {
         if (!SecurityInstallations.get(source.getServer()).dissolve(installation.id())) {
             return ServiceResult.failure(Component.translatable("command.nerosecurity.not_found"));
         }
-        afterDissolve(source.getServer(), installation.id());
         ServerPlayer player = source.getPlayer();
-        publish(SecurityEventType.INSTALLATION_DISSOLVED, installation.id(), hub, player == null ? null : player.getUUID());
+        publish(SecurityEventType.INSTALLATION_DISSOLVED, installation.id(), hub, dissolver(player, installation));
+        afterDissolve(source.getServer(), installation.id());
         return ServiceResult.success(Component.translatable("command.nerosecurity.admin.dissolved",
                 InstallationNames.shortId(installation.id())));
     }
 
     // --- helpers --------------------------------------------------------------------------------
 
-    /** A dissolved installation's audit log goes with it; its notice area is dropped. */
+    /**
+     * The actor of an {@code INSTALLATION_DISSOLVED} event: nobody for an exhibit. The record is already gone when
+     * the event is published, so the audit recorder can no longer tell it was one.
+     */
+    private static @Nullable UUID dissolver(@Nullable ServerPlayer player, Installation installation) {
+        return player == null || installation.isExhibit() ? null : player.getUUID();
+    }
+
+    /**
+     * A dissolved installation's audit log goes with it; its notice area is dropped. Called after the
+     * {@code INSTALLATION_DISSOLVED} event: the audit recorder stores a row for that event, which must go too.
+     */
     private static void afterDissolve(MinecraftServer server, UUID installationId) {
         InstallationAreas.invalidate(installationId);
         SUPPRESSION_REPORTED.remove(installationId);

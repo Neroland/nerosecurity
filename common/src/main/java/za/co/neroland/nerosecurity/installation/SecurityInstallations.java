@@ -226,6 +226,17 @@ public final class SecurityInstallations extends SavedData {
         return new CreateResult(CreateStatus.OK, installation);
     }
 
+    /** Marks a demo-world exhibit (see {@link Installation#isExhibit()}). There is no way back. */
+    public synchronized boolean markExhibit(UUID id) {
+        Installation installation = byId.get(id);
+        if (installation == null) {
+            return false;
+        }
+        installation.setExhibit(true);
+        setDirty();
+        return true;
+    }
+
     /** Removes the record and every index row. */
     public synchronized boolean dissolve(UUID id) {
         Installation removed = byId.remove(id);
@@ -845,13 +856,14 @@ public final class SecurityInstallations extends SavedData {
      * (optional, 0 = none; same schema version).
      */
     private record Entry(Row row, LedgerRow ledger, BindingRow bindings, long lastAlarmLockdownEndedAt,
-            long alarmSilencedUntil) {
+            long alarmSilencedUntil, boolean exhibit) {
         static final Codec<Entry> CODEC = RecordCodecBuilder.create(inst -> inst.group(
                 Row.MAP_CODEC.forGetter(Entry::row),
                 LedgerRow.MAP_CODEC.forGetter(Entry::ledger),
                 BindingRow.MAP_CODEC.forGetter(Entry::bindings),
                 Codec.LONG.optionalFieldOf("last_alarm_lockdown_ended_at", 0L).forGetter(Entry::lastAlarmLockdownEndedAt),
-                Codec.LONG.optionalFieldOf("alarm_silenced_until", 0L).forGetter(Entry::alarmSilencedUntil)
+                Codec.LONG.optionalFieldOf("alarm_silenced_until", 0L).forGetter(Entry::alarmSilencedUntil),
+                Codec.BOOL.optionalFieldOf("exhibit", false).forGetter(Entry::exhibit)
         ).apply(inst, Entry::new));
     }
 
@@ -892,7 +904,7 @@ public final class SecurityInstallations extends SavedData {
                     Optional.ofNullable(i.auditRetentionDaysOverride()), List.of()), ledger,
                     new BindingRow(Optional.ofNullable(i.boundColony()).map(UUID::toString),
                             i.colonyMaxLevel().jsonName()),
-                    i.lastAlarmLockdownEndedAt(), i.alarmSilencedUntil()));
+                    i.lastAlarmLockdownEndedAt(), i.alarmSilencedUntil(), i.isExhibit()));
         }
         return new Root(SCHEMA_VERSION, rows);
     }
@@ -978,6 +990,7 @@ public final class SecurityInstallations extends SavedData {
             row.lockdown().ifPresent(l -> installation.setLockdown(l.toLockdown()));
             installation.setLastAlarmLockdownEndedAt(entry.lastAlarmLockdownEndedAt());
             installation.setAlarmSilencedUntil(entry.alarmSilencedUntil());
+            installation.setExhibit(entry.exhibit());
             row.boundFaction().map(Identifier::tryParse).ifPresent(installation::setBoundFaction);
             installation.setFactionMaxLevel(AccessLevel.byName(row.factionMaxLevel())
                     .filter(level -> level == AccessLevel.MEMBER || level == AccessLevel.OFFICER)

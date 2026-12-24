@@ -103,9 +103,12 @@ public final class KeycardService {
             return issued;
         }
         publish(SecurityEventType.KEYCARD_WRITTEN, installation, at, actor.getUUID());
-        SecurityMilestones.record(actor, SecurityMilestones.Milestone.FIRST_KEYCARD);
-        if (encrypted) {
-            SecurityMilestones.record(actor, SecurityMilestones.Milestone.FIRST_ENCRYPTED_KEYCARD);
+        // A demo-world exhibit opens no player's milestones.
+        if (!installation.isExhibit()) {
+            SecurityMilestones.record(actor, SecurityMilestones.Milestone.FIRST_KEYCARD);
+            if (encrypted) {
+                SecurityMilestones.record(actor, SecurityMilestones.Milestone.FIRST_ENCRYPTED_KEYCARD);
+            }
         }
         return ServiceResult.success(Component.translatable("programmer.nerosecurity.written", level.displayName()));
     }

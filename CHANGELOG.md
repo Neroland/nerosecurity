@@ -7,9 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-24
+
+### Added
+
+- A NeroSecurity exhibit in Neroland Core's demo world (Singleplayer, Nero Mods Demo) on Minecraft 26.3 and newer:
+  a control desk, a guarded cell with laser beams and a camera, a Security Door and a Blast Door, a keycard desk and a
+  force field vault. It belongs to nobody, and its log never names a visitor.
+
 ### Changed
 
+- Requires Neroland Core 1.37.3.
+- Builds against NeroEconomy 0.14.1, NeroColonies 1.7.1.
+- Updated the Neroland build plugins to 0.6.1.
+- Updated NeoForge, Forge and Fabric API to their latest builds.
+- Crash reports name two tags differently (`mc_side` and `build`), because Sentry reserves the old names.
 - Rewritten store page description: shorter, current, with a first-hour guide.
+
+### Fixed
+
+- The creative inventory no longer crashes when a Forge client joins a server without NeroSecurity.
+- Keycard Programmers, Security Monitors, cameras, laser nodes, alarms and force field emitters no longer hide the faces
+  of the blocks next to them, so the walls and floor around them no longer show through.
+- Dissolving an installation deletes its whole log. Before, the last entry was written again afterwards and stayed until its retention ended.
+- On Fabric, door power is registered once, which removes two start-up warnings.
 
 ## [0.16.0] - 2026-12-20
 

@@ -14,7 +14,12 @@
   Add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerosecurity`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerosecurity`. Author: **Neroland**.
-- Version: **0.15.1** (`mod_version` in `gradle.properties`; untagged). Core pin 1.35.0.
+- Version: **0.17.0** (`mod_version` in `gradle.properties`; untagged). Core pin 1.37.3.
+- **Demo exhibit (0.17.0).** `demo/NeroSecurityDemoModule` is the plot in Neroland Core's Nero Mods Demo world (`>=26.3`
+  only), placed through `command/ExhibitBuilder` with the gallery's own helpers. Its installation has the tombstone owner
+  and the saved `exhibit` mark (`Installation.isExhibit`): `AuditRecorder` withholds every actor for it and it opens no
+  milestones. Every device a visitor can reach is PUBLIC, and there is no alarm. Check it with
+  `:fabric:26.4.1:captureDemo` (shots in `fabric/src/gametest/resources/demo_shots.json`, images in `art/demo/`).
 - **Range is Core's (0.14.0).** NeroSecurity's own modules are Encryption, Hardness, Open Speed and Strength
   (`upgrade/SecurityModule`). Laser nodes, cameras and force field emitters take Core's Range Module through
   `SecurityModuleSlots`' Core types (`UpgradeModules.typeOf(stack) == UpgradeType.RANGE`, counted by

@@ -181,6 +181,20 @@ class SecurityInstallationsTest {
     }
 
     @Test
+    void theExhibitMarkIsSavedAndIsOffByDefault() {
+        SecurityInstallations store = new SecurityInstallations();
+        Installation plain = create(store, UUID.randomUUID(), "Plain", at(0, 64, 0));
+        Installation shown = create(store, Installation.TOMBSTONE_OWNER, "Shown", at(50, 64, 0));
+        assertTrue(store.markExhibit(shown.id()));
+        assertFalse(store.markExhibit(UUID.randomUUID()));
+
+        JsonElement json = SecurityInstallations.CODEC.encodeStart(JsonOps.INSTANCE, store).getOrThrow();
+        SecurityInstallations loaded = SecurityInstallations.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow();
+        assertFalse(loaded.byId(plain.id()).orElseThrow().isExhibit());
+        assertTrue(loaded.byId(shown.id()).orElseThrow().isExhibit());
+    }
+
+    @Test
     void resolveByIdPrefixAndName() {
         SecurityInstallations store = new SecurityInstallations();
         Installation a = create(store, UUID.randomUUID(), "Alpha", at(0, 64, 0));

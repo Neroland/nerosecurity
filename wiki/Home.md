@@ -2,7 +2,7 @@
 
 Fabric supports Minecraft 1.20 through 1.20.6. Forge supports 1.20 through 1.20.4 and 1.20.6. NeoForge supports 1.20.2 through 1.20.6, with the Forge jar for legacy NeoForge 1.20.1.
 Later builds cover 1.21.1 through 26.4 on all three loaders.
-Use Neroland Core 1.33.0 or newer (below 2.0) for the same Minecraft version and loader.
+Use Neroland Core 1.37.3 or newer (below 2.0) for the same Minecraft version and loader.
 
 
 Player- and contributor-facing documentation for **NeroSecurity**, part of the Neroland ecosystem.
@@ -16,13 +16,14 @@ this player allowed here? The server answers it every time, and any refusal wins
 Bases stay raidable. Anyone can break every device except the hub, force fields overload under fire, and
 nothing makes a door unbreakable. Owners are never locked out of their own base.
 
-> **Status:** version `0.5.0-beta.1`, a beta. Some textures are still simple placeholders.
+> **Status:** version `0.17.0`. Some textures are still simple placeholders.
 
 ## Contents
 
 ### Playing
 
 - [Getting Started](Getting-Started.md) — hub, Linking Tool and your first door in five steps
+- [Demo World](Demo-World.md) — a ready-built exhibit to walk through before you build anything
 - [Access Levels](Access-Levels.md) — PUBLIC, MEMBER, OFFICER, OWNER, and how a decision is made
 - [Keycards](Keycards.md) — writing, copying, wiping and revoking cards
 - [Doors and Chests](Doors-and-Chests.md) — security doors, blast doors, secure chests and automation

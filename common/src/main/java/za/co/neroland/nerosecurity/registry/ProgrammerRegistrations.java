@@ -37,6 +37,8 @@ public final class ProgrammerRegistrations {
                     .setId(key)
                     .mapColor(MapColor.METAL)
                     .strength(3.5F, 6.0F)
+                    // The model does not fill the block: the faces next to it must still be drawn.
+                    .noOcclusion()
                     //? if >=26.4 {
                     .sound(BlockSoundSets.METAL)));
                     //?} else {

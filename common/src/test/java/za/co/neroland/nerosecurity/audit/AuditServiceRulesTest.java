@@ -70,6 +70,23 @@ class AuditServiceRulesTest {
         recorder.on(SecurityEvent.of(type, installation.id(), DOOR, actor, NOW - 1000L));
     }
 
+    /** A demo-world exhibit's rows never name anyone, whatever the event type; other installations are unaffected. */
+    @Test
+    void anExhibitWithholdsEveryActor() {
+        UUID exhibit = UUID.randomUUID();
+        SecurityEventBus.Listener listener = AuditRecorder.listener(() -> audit, () -> null, auditEnabled::get,
+                () -> 500, () -> policy, exhibit::equals);
+        for (SecurityEventType type : SecurityEventType.values()) {
+            listener.on(SecurityEvent.of(type, exhibit, DOOR, member, NOW));
+        }
+        assertFalse(audit.newestFirst(exhibit, 500).isEmpty());
+        for (AuditEntry entry : audit.newestFirst(exhibit, 500)) {
+            assertNull(entry.actor(), entry.type() + " must not name a visitor");
+            assertTrue(entry.actorWithheld());
+        }
+        assertFalse(audit.hasActorRows(member));
+    }
+
     /** 6. */
     @Test
     void logReadRequiresOfficerAndIsAudited() {

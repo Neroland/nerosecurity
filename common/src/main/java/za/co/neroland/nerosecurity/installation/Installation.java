@@ -37,6 +37,8 @@ import za.co.neroland.nerosecurity.access.AccessLevel;
  *       holds the one player UUID allowed to present it; nothing else about a card is personal.
  *       Serials only grow ({@code nextSerial}) and a floor ({@code minValidSerial}) kills every card
  *       issued before a "revoke all".</li>
+ *   <li><b>exhibit</b> — set on the demo world's ready-built installation only: its audit rows never name a
+ *       player. Not personal data.</li>
  *   <li><b>automation level</b> — how far hoppers and pipes may reach into this installation's secure
  *       chests (off, MEMBER or OFFICER). Not personal data.</li>
  * </ul>
@@ -61,6 +63,8 @@ public final class Installation {
     private long lastAlarmLockdownEndedAt;
     private final byte[] secret;
     private boolean orphaned;
+    /** The demo world's installation: the audit log withholds every actor (see {@link #isExhibit()}). */
+    private boolean exhibit;
     private final long createdAt;
 
     // Card ledger and automation policy. Mutated only by SecurityInstallations.
@@ -132,6 +136,14 @@ public final class Installation {
 
     public boolean isOrphaned() {
         return orphaned;
+    }
+
+    /**
+     * Whether this is a demo-world exhibit: owned by nobody (the tombstone owner), and every audit row about it is
+     * stored without its actor, whatever the event type, so walking through the exhibit records no player.
+     */
+    public boolean isExhibit() {
+        return exhibit;
     }
 
     /** Epoch ms the last alarm lockdown ended, 0 when none ever has. Not personal data. */
@@ -283,6 +295,10 @@ public final class Installation {
 
     void setOrphaned(boolean orphaned) {
         this.orphaned = orphaned;
+    }
+
+    void setExhibit(boolean exhibit) {
+        this.exhibit = exhibit;
     }
 
     void setBoundFaction(@Nullable Identifier boundFaction) {
