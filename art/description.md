@@ -1,88 +1,63 @@
-[![NeroLink App](https://img.shields.io/badge/NeroLink_App-Available_Now-60d4e8?style=for-the-badge)](https://nerolandmc.net/nerolink/) [![Explore the Neroland ecosystem](https://img.shields.io/badge/Explore-The_Neroland_Ecosystem-1a5a6c?style=for-the-badge)](https://nerolandmc.net/ecosystem/)
-
-> 📱 **The NeroLink App — your Neroland world on your phone.** Check energy, alerts and machines live, claim quest rewards and search your storage without logging in. **[Get the app at nerolandmc.net →](https://nerolandmc.net/nerolink/)**
->
-> 🌌 **Explore the Neroland ecosystem.** See how NeroSecurity fits together with the rest of the Nero mods — every mod, wiki and changelog in one place. **[View the ecosystem at nerolandmc.net →](https://nerolandmc.net/ecosystem/)** · [NeroSecurity on the website](https://nerolandmc.net/mods/nerosecurity/)
-
----
-
 # NeroSecurity
 
-**Lock it down — keycards, blast doors, force fields, cameras and turret-grade defence for tech bases, colony outposts and orbital stations.**
+**Lock the doors, string up the lasers and let the alarm tell you who should not be there.**
 
-NeroSecurity is the **locks, access control & base defence** mod of the Neroland ecosystem. It layers keycards, powered security doors, projected force fields, surveillance cameras, alarms, laser grids, tiered player access levels, base lockdown and secure containers into a coherent defence stack, so a NeroColonies outpost or a Nerospace station can be genuinely defensible rather than relying on raw block hardness or vanilla doors. Security is about *who* can get in — not how much obsidian you stacked.
+![Red laser beams guarding a corridor](https://raw.githubusercontent.com/Neroland/nerosecurity/main/art/gallery/nerosecurity_gallery_04_laser_grid.png)
 
-Built on **Neroland Core**, so its power framework, upgrade modules, progression gates, `c:` material tags, and — crucially — its data-erasure hook for access and camera logs are shared with the rest of the lineup. *(Planned — in design; not yet released.)*
+NeroSecurity is a Minecraft base security mod for anyone who has ever opened a chest and thought "that was full yesterday". Place one Security Hub, link your doors, chests and sensors to it, and decide who gets in. It feels like running your own secret base, and it gives honest raiders something fun to beat.
 
----
+## Why you'll want it
 
-## 1. Keycards & the access-resolution service
+- 🚨 **Catch intruders in the act.** Cross a laser without permission and the alarm sounds, the light spins and a message reaches you. You can wire it to redstone too.
+- 🛡️ **Walk through walls. Only yours.** Force fields let your friends stroll through and stop everyone else, along with mobs and arrows.
+- 💳 **Hand out keycards.** Write a card for a visitor, choose what it opens, and cancel it when they leave.
+- 🔒 **One big red button.** Start a lockdown and doors seal, chests close and only owners get through.
+- 🚪 **Doors that know you.** Sleek security doors and heavy blast doors open for the right people and flash red at the wrong ones.
+- 📦 **Chests with manners.** Secure Chests check who is asking, and hoppers only get in if you allow it.
+- ⚔️ **Still fair to raid.** Devices can be broken and force fields overload under attack. You are never locked out of your own base.
 
-Every gated block asks Core a single question — *may player P perform action A here at access level L?* — resolved **server-side, every time**, so keycards and camera access can't be spoofed by a client.
+![A guarded bay with a force field, an alarm and a red access denied stripe](https://raw.githubusercontent.com/Neroland/nerosecurity/main/art/gallery/nerosecurity_gallery_06_access_denied_bay.png)
 
-- 💳 **Keycards** — physical item tokens carrying an encoded access level and (optionally) a bound owner UUID; readers validate them through the service rather than trusting the card blindly.
-- 🖊️ **Programmer block** — writes and clones cards, but itself demands a sufficient access level, so you can't mint an admin card without admin rights. Encryption is an upgrade module, so high-tier cards can't be copied on a basic reader.
-- 🪪 **Tiered access levels** — a small ordered scale (Public → Member → Officer → Owner/Admin) per installation, the backbone every other feature depends on.
+## Your first hour
 
-## 2. Doors, force fields & laser grids
+1. Craft a **Security Hub** from iron, an observer and a block of redstone. Place it and your base has a security system.
+2. Make a **Linking Tool** from redstone, iron and a stick. Sneak and use it on the hub.
+3. Craft a **Security Door** from an iron door, iron and redstone. Place it, then use the Linking Tool on it.
+4. Open the hub, press **Add** and let a friend in while they are online. Everyone else now needs to knock.
+5. Add an **Alarm** made from iron, redstone and a note block. It works without power and reacts when a door is refused or forced.
 
-- 🚪 **Security doors** — powered, access-gated blast doors with an optional keycard-only mode; upgrade slots for hardness and open speed.
-- 🛡️ **Force fields** — an emitter projects a controllable energy barrier across a configurable area, passable only to permitted players; cost scales with size and strength, and it's config-capped for PvP/raid servers.
-- 🔦 **Laser grids** — paired nodes project detection beams; a break raises an event on the installation bus (and can deal damage if configured) — the energy-tier successor to vanilla tripwire.
+## Even better together
 
-## 3. Cameras, alarms & the security-event bus
+All of these are optional.
 
-Detection blocks *produce* events; alarms, lockdown and logging *consume* them — so adding a sensor or response is a matter of the shared bus, never rewiring redstone by hand.
+- **[NeroTech](https://www.curseforge.com/minecraft/mc-mods/nerotech)**: make the power that lasers, cameras and force fields run on.
+- **[NeroFactions](https://www.curseforge.com/minecraft/mc-mods/nerofactions)**: give your faction members access based on their standing.
+- **[NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies)**: give colony allies access, and let colonies build a guarded Gatehouse.
+- **[Nerospace](https://www.curseforge.com/minecraft/mc-mods/nerospace)**: tie a base to a space station you own.
+- **[NeroMaps](https://www.curseforge.com/minecraft/mc-mods/neromaps)**: see your bases and get a warning pin when one is under attack.
 
-- 📹 **Cameras** — viewable through a monitor or handheld viewer with an access level required to open the feed; may optionally log motion events (**personal-data sensitive** — see below).
-- 🚨 **Alarm blocks** — subscribe to the bus and fire on forced doors, tripped grids, camera motion or unauthorised access, responding with redstone, sound, a beacon highlight, or a message to online owners.
+## Good to know
 
-## 4. Lockdown & secure storage
-
-- 🔒 **Base lockdown mode** — a hub block runs a Normal → Lockdown → released state machine: force-seals doors, raises fields to full, arms alarms and drops access for all but top-tier cards. Trigger it by hand, by alarm event, or by server command.
-- 🗄️ **Secure chests** — access-gated containers that refuse unauthorised players server-side, with an optional audit trail (**personal-data sensitive**), and standard item capabilities so automation can be allowed or denied per access policy.
-
-## 5. Claim integration
-
-- 🧭 **Claim-aware** — reads claim/ownership state from mods like **FTB Chunks** and **Open Parties and Claims** through Core compat tags and feeds it into access resolution. NeroSecurity only ever *adds* restrictions on top of a claim — it never overrides one to grant access.
-
-## Privacy (POPIA / GDPR)
-
-NeroSecurity is the most privacy-sensitive mod in the ecosystem, because cameras, access logs and secure-chest audit trails record **personal data** — player identities, timestamps and locations. It is compliant **by default**, and the defaults always err toward less data and shorter retention:
-
-- 🔑 **Keyed by UUID, never names** — logs record who, what and when on *that* installation, and nothing more. No chat, no unrelated player movement, no inventory beyond the action performed.
-- ⏳ **Short, configurable retention** — camera footage lives in a buffer measured in minutes; access and audit logs purge after a small, configurable number of days. Old data is auto-deleted, never kept indefinitely.
-- 🧹 **One erase clears everything** — logging routes through Core's shared **data-erasure hook**, so a single erasure request purges a player's access and camera records across NeroSecurity *and* every other Neroland mod at once, alongside export for the right of access.
-- 🙈 **Opt-out & per-feature toggles** — players and servers can opt out of being logged where feasible, and cameras, logging, force fields and lockdown are each independently disableable in a clearly labelled `privacy` config section.
-- 👁️ **No silent recording** — an unmistakable "recording active" indicator surfaces whenever surveillance is in effect, and reading the audit log is itself privileged and itself audited.
-- 📡 **Anonymous crash telemetry, opt-out** — carries only version strings (mod / MC / loader / OS / Java), never IPs, names, UUIDs or world data, and is disableable in config.
-
-> **Telemetry notice:** NeroSecurity sends anonymous error reports (stack trace + mod/game
-> versions only — never IPs, usernames, UUIDs, or world data) to the developers via Sentry
-> (EU servers) so crashes can be fixed. On by default — opt out any time by setting `telemetryEnabled = false`
-> in `config/nerosecurity.properties`. Full details:
-> [PRIVACY.md](https://github.com/Neroland/nerosecurity/blob/main/PRIVACY.md).
-
-## Why it fits the ecosystem
-
-- 🧩 **Built on Neroland Core** — one power type, one upgrade-module system, one progression arc, shared `c:` tags, and Core's permission/reputation/faction APIs as the access backbone. NeroSecurity ships in its own creative tab.
-- 🤝 **Interoperates, never hard-depends** — **NeroFactions** rank, **NeroColonies** membership and **Nerospace** station ownership feed straight into access levels, so a faction can lock a station deck to officers with no per-player setup. All optional: absent, NeroSecurity falls back to per-player ownership.
-- 🌌 **Progression-gated** — cheap "locked workshop" tiers craft on Earth, while force fields and laser grids need space-tier power budgets, naturally gating advanced defence behind reaching orbit.
-- 🧱 **Cross-loader** — NeoForge, Forge and Fabric on Minecraft **26.1.2** and **26.2**.
-
-## Requirements & compatibility
-
-- **Requires [Neroland Core](https://nerolandmc.net/mods/neroland-core/)** — install it alongside NeroSecurity (it loads first).
-- Conventional `c:` tags and loader-native power/item capabilities mean **Create**, **AE2**, **Mekanism**, **Ad Astra** and **Energized Power** interoperate — powering fields and doors, or exposing secure chests via item handlers — as the 26.x ecosystem fills in, with no hard dependency on any of them.
-- **Modpacks are allowed and encouraged** — any platform, no need to ask. Use the official files and credit *NeroSecurity by Neroland* with links to the [CurseForge page](https://www.curseforge.com/minecraft/mc-mods/nerosecurity) and the [GitHub repository](https://github.com/Neroland/nerosecurity). Full terms: [LICENSE](https://github.com/Neroland/nerosecurity/blob/main/LICENSE).
+- **Minecraft 1.20 to 26.4.1** on NeoForge (1.20.2 and later), Forge (every version except 1.20.5) and Fabric.
+- **Requires [Neroland Core](https://www.curseforge.com/minecraft/mc-mods/neroland-core)**, plus Fabric API on Fabric.
+- **Power:** doors, chests and alarms work without it by default. Lasers, cameras and force fields need energy from another mod.
+- **Cameras are motion sensors.** They notice someone and raise the alert. They do not show or record pictures.
+- **Servers:** Open Parties and Claims is respected, and nearly every limit can be changed in the config.
+- **See everything:** operators in creative can run `/nerosecurity gallery`.
+- **Modpacks:** allowed and encouraged, no need to ask. Use the official files and credit *NeroSecurity by Neroland* with links to this page and the [GitHub repository](https://github.com/Neroland/nerosecurity). Full terms: [LICENSE](https://github.com/Neroland/nerosecurity/blob/main/LICENSE).
 
 ## Links
 
-- 📖 **[Wiki](https://github.com/Neroland/nerosecurity/wiki)** — every block, device and system documented.
-- 💬 **[Discord](https://discord.gg/ArPXvYUzJG)** — chat, help, and sneak peeks.
-- 🐞 **[Issues](https://github.com/Neroland/nerosecurity/issues)** — bug reports and feature requests.
-- 🗒️ **[Changelog](https://github.com/Neroland/nerosecurity/blob/main/CHANGELOG.md)**
-- 🔥 **[Also on CurseForge](https://www.curseforge.com/minecraft/mc-mods/nerosecurity)**
+- 🌐 [NeroSecurity on the Neroland website](https://nerolandmc.net/mods/nerosecurity/)
+- 📖 [Wiki](https://github.com/Neroland/nerosecurity/wiki)
+- 💬 [Discord](https://discord.gg/ArPXvYUzJG)
+- 🐞 [Issues](https://github.com/Neroland/nerosecurity/issues)
+- 🗒️ [Changelog](https://github.com/Neroland/nerosecurity/blob/main/CHANGELOG.md)
+- 📱 [NeroLink app](https://nerolandmc.net/nerolink/): see your bases and alerts, silence an alarm and choose to get security notifications on your phone.
+
+## Privacy
+
+Crash reports are on by default and contain the error, recent mod activity, version numbers and your list of other mods, sent to Sentry in the EU. They never contain your name, IP address, player ID or world data. To turn them off, set `telemetryEnabled=false` in `config/nerosecurity.properties`. Your server keeps your player ID for bases you own or belong to, and a short log of who did what at which device, for 7 days by default. It never records chat, chest contents or where players walk. Use `/nerosecurity privacy optout` to stay unnamed, `/nerosecurity privacy export` for a copy or `/neroland data eraseme` to be removed. Full details: [PRIVACY.md](https://github.com/Neroland/nerosecurity/blob/main/PRIVACY.md).
 
 ---
 
