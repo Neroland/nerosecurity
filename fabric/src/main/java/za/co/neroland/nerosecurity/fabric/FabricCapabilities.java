@@ -37,13 +37,8 @@ public final class FabricCapabilities {
 
     /** Called once from the Fabric entry point, after common init registered the types. */
     public static void register() {
-        // Doors: the controller block entities, then every door block so the non-controller parts
-        // (which carry no block entity) accept power too. Fabric consults the block providers first;
-        // both resolve through DoorEnergyAccess.
-        FabricEnergyLookup.ENERGY.registerForBlockEntity((be, dir) -> DoorEnergyAccess.of(be, dir),
-                DoorRegistrations.SECURITY_DOOR_ENTITY.get());
-        FabricEnergyLookup.ENERGY.registerForBlockEntity((be, dir) -> DoorEnergyAccess.of(be, dir),
-                DoorRegistrations.BLAST_DOOR_ENTITY.get());
+        // Doors: registered for the blocks, so the parts without a block entity accept power like the
+        // controller does. Never for the block entities as well: a block takes one provider.
         FabricEnergyLookup.ENERGY.registerForBlocks(
                 (level, pos, state, be, dir) -> DoorEnergyAccess.at(level, pos, dir),
                 DoorRegistrations.SECURITY_DOOR.get(), DoorRegistrations.BLAST_DOOR.get());

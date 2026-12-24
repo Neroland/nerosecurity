@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The creative inventory no longer crashes when a Forge client joins a server without NeroSecurity.
 - Keycard Programmers, Security Monitors, cameras, laser nodes, alarms and force field emitters no longer hide the faces
   of the blocks next to them, so the walls and floor around them no longer show through.
+- Dissolving an installation deletes its whole log. Before, the last entry was written again afterwards and stayed until its retention ended.
+- On Fabric, door power is registered once, which removes two start-up warnings.
 
 ## [0.16.0] - 2026-12-20
 

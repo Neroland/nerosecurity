@@ -98,8 +98,8 @@ public final class InstallationService {
         if (!store(actor).dissolve(installation.id())) {
             return ServiceResult.failure(Component.translatable("tool.nerosecurity.hub_gone"));
         }
-        afterDissolve(actor.level().getServer(), installation.id());
         publish(SecurityEventType.INSTALLATION_DISSOLVED, installation.id(), hub, dissolver(actor, installation));
+        afterDissolve(actor.level().getServer(), installation.id());
         return ServiceResult.success(Component.translatable("hub.nerosecurity.dissolved"));
     }
 
@@ -589,9 +589,9 @@ public final class InstallationService {
         if (!SecurityInstallations.get(source.getServer()).dissolve(installation.id())) {
             return ServiceResult.failure(Component.translatable("command.nerosecurity.not_found"));
         }
-        afterDissolve(source.getServer(), installation.id());
         ServerPlayer player = source.getPlayer();
         publish(SecurityEventType.INSTALLATION_DISSOLVED, installation.id(), hub, dissolver(player, installation));
+        afterDissolve(source.getServer(), installation.id());
         return ServiceResult.success(Component.translatable("command.nerosecurity.admin.dissolved",
                 InstallationNames.shortId(installation.id())));
     }
@@ -606,7 +606,10 @@ public final class InstallationService {
         return player == null || installation.isExhibit() ? null : player.getUUID();
     }
 
-    /** A dissolved installation's audit log goes with it; its notice area is dropped. */
+    /**
+     * A dissolved installation's audit log goes with it; its notice area is dropped. Called after the
+     * {@code INSTALLATION_DISSOLVED} event: the audit recorder stores a row for that event, which must go too.
+     */
     private static void afterDissolve(MinecraftServer server, UUID installationId) {
         InstallationAreas.invalidate(installationId);
         SUPPRESSION_REPORTED.remove(installationId);
