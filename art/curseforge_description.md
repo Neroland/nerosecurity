@@ -10,6 +10,7 @@ NeroSecurity is a Minecraft base security mod for anyone who has ever opened a c
 
 - 🚨 **Catch intruders in the act.** Cross a laser without permission and the alarm sounds, the light spins and a message reaches you. You can wire it to redstone too.
 - 🛡️ **Walk through walls. Only yours.** Force fields let your friends stroll through and stop everyone else, along with mobs and arrows.
+- 🎯 **Turrets that know who to shoot.** Bolts for one target, electric arcs for a crowd, or a Suppressor that slows them all. They leave pets, villagers and your cows alone.
 - 💳 **Hand out keycards.** Write a card for a visitor, choose what it opens, and cancel it when they leave.
 - 🔒 **One big red button.** Start a lockdown and doors seal, chests close and only owners get through.
 - 🚪 **Doors that know you.** Sleek security doors and heavy blast doors open for the right people and flash red at the wrong ones.
@@ -30,7 +31,7 @@ NeroSecurity is a Minecraft base security mod for anyone who has ever opened a c
 
 All of these are optional.
 
-- **[NeroTech](https://www.curseforge.com/minecraft/mc-mods/nerotech)**: make the power that lasers, cameras and force fields run on.
+- **[NeroTech](https://www.curseforge.com/minecraft/mc-mods/nerotech)**: make the power that lasers, cameras, turrets and force fields run on.
 - **[NeroFactions](https://www.curseforge.com/minecraft/mc-mods/nerofactions)**: give your faction members access based on their standing.
 - **[NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies)**: give colony allies access, and let colonies build a guarded Gatehouse.
 - **[Nerospace](https://www.curseforge.com/minecraft/mc-mods/nerospace)**: tie a base to a space station you own.
@@ -40,7 +41,7 @@ All of these are optional.
 
 - **Minecraft 1.20 to 26.4.1** on NeoForge (1.20.2 and later), Forge (every version except 1.20.5) and Fabric.
 - **Requires [Neroland Core](https://www.curseforge.com/minecraft/mc-mods/neroland-core)**, plus Fabric API on Fabric.
-- **Power:** doors, chests and alarms work without it by default. Lasers, cameras and force fields need energy from another mod.
+- **Power:** doors, chests and alarms work without it by default. Lasers, cameras, force fields and turrets need energy from another mod.
 - **Cameras are motion sensors.** They notice someone and raise the alert. They do not show or record pictures.
 - **Servers:** Open Parties and Claims is respected, and nearly every limit can be changed in the config.
 - **See everything:** operators in creative can run `/nerosecurity gallery`.

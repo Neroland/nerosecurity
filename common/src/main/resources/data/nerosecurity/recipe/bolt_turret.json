@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "D": "minecraft:dispenser",
+    "R": "minecraft:redstone",
+    "S": "minecraft:smooth_stone",
+    "B": "minecraft:iron_block"
+  },
+  "pattern": [
+    "IDI",
+    "RIR",
+    "SBS"
+  ],
+  "result": {
+    "id": "nerosecurity:bolt_turret",
+    "count": 1
+  }
+}

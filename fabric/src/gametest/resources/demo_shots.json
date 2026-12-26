@@ -125,6 +125,37 @@
       ]
     },
     {
+      "slug": "turrets",
+      "camera": [
+        28.5,
+        2.6,
+        8.6
+      ],
+      "target": [
+        28.5,
+        1.6,
+        5
+      ]
+    },
+    {
+      "slug": "turret_screen",
+      "camera": [
+        26.5,
+        2.5,
+        8
+      ],
+      "target": [
+        26.5,
+        1.5,
+        5
+      ],
+      "open": [
+        26,
+        1,
+        5
+      ]
+    },
+    {
       "slug": "monitor_screen",
       "camera": [
         8.5,

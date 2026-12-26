@@ -1,5 +1,6 @@
 package za.co.neroland.nerosecurity.installation;
 
+import java.util.Collection;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -29,6 +30,7 @@ import za.co.neroland.nerosecurity.audit.SecurityAuditLog;
 import za.co.neroland.nerosecurity.block.DeviceIds;
 import za.co.neroland.nerosecurity.block.field.FieldPassability;
 import za.co.neroland.nerosecurity.block.SecurityDevice;
+import za.co.neroland.nerosecurity.block.turret.TurretBlockEntity;
 import za.co.neroland.nerosecurity.config.NeroSecurityConfig;
 import za.co.neroland.nerosecurity.event.SecurityEvent;
 import za.co.neroland.nerosecurity.event.SecurityEventBus;
@@ -286,6 +288,11 @@ public final class InstallationService {
         int before = installation.deviceCount();
         int maxDevices = NeroSecurityConfig.maxDevicesPerInstallation();
         Identifier blockId = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        if (DeviceIds.isTurret(blockId) && !installation.devices().containsKey(device)
+                && turretsFull(installation.devices().values(), NeroSecurityConfig.maxTurretsPerInstallation())) {
+            return ServiceResult.failure(Component.translatable("tool.nerosecurity.too_many_turrets",
+                    NeroSecurityConfig.maxTurretsPerInstallation()));
+        }
         SecurityInstallations.LinkResult result = store(actor).link(installation.id(), device, blockId, maxDevices);
         return switch (result) {
             case OK -> {
@@ -293,6 +300,9 @@ public final class InstallationService {
                 publish(SecurityEventType.DEVICE_LINKED, installation.id(), device, actor.getUUID());
                 if (state.getBlock() instanceof SecurityDevice securityDevice) {
                     securityDevice.onLinked(level, pos, installation.id());
+                }
+                if (level.getBlockEntity(pos) instanceof TurretBlockEntity turret) {
+                    turret.adoptGround(actor, level);
                 }
                 if (before == 0) {
                     MinecraftServer server = level.getServer();
@@ -320,6 +330,11 @@ public final class InstallationService {
             case LIMIT_REACHED -> ServiceResult.failure(Component.translatable("tool.nerosecurity.device_limit", maxDevices));
             case NO_INSTALLATION -> ServiceResult.failure(Component.translatable("tool.nerosecurity.hub_gone"));
         };
+    }
+
+    /** Whether an installation with these devices has no room for one more turret. Pure. */
+    public static boolean turretsFull(Collection<Identifier> devices, int max) {
+        return devices.stream().filter(DeviceIds::isTurret).count() >= max;
     }
 
     /**

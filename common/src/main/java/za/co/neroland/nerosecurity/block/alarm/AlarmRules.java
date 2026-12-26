@@ -22,12 +22,13 @@ public final class AlarmRules {
     public static final List<SecurityEventType> BREACHES = List.of(SecurityEventType.LASER_TRIPPED,
             SecurityEventType.MOTION_DETECTED, SecurityEventType.DOOR_FORCED, SecurityEventType.CHEST_FORCED,
             SecurityEventType.DEVICE_FORCED, SecurityEventType.FIELD_OVERLOADED,
-            SecurityEventType.FIELD_BREACH_ATTEMPT);
+            SecurityEventType.FIELD_BREACH_ATTEMPT, SecurityEventType.TURRET_ENGAGED);
     /** Denied access: someone tried and was refused. */
     public static final List<SecurityEventType> DENIALS = List.of(SecurityEventType.DOOR_DENIED,
             SecurityEventType.CHEST_DENIED, SecurityEventType.KEYCARD_REJECTED);
     /** System: the installation itself is in trouble. */
-    public static final List<SecurityEventType> SYSTEM = List.of(SecurityEventType.POWER_LOST);
+    public static final List<SecurityEventType> SYSTEM = List.of(SecurityEventType.POWER_LOST,
+            SecurityEventType.DEVICE_WORN_OUT);
 
     private static final Set<SecurityEventType> SUBSCRIBABLE;
 
@@ -54,9 +55,11 @@ public final class AlarmRules {
         return type != null && SUBSCRIBABLE.contains(type);
     }
 
-    /** A new alarm listens to every subscribable type. */
+    /** A new alarm listens to every subscribable type except a turret shooting, which is an ordinary night's work. */
     public static EnumSet<SecurityEventType> defaultSubscribed() {
-        return EnumSet.copyOf(SUBSCRIBABLE);
+        EnumSet<SecurityEventType> types = EnumSet.copyOf(SUBSCRIBABLE);
+        types.remove(SecurityEventType.TURRET_ENGAGED);
+        return types;
     }
 
     /** Redstone, sound, light and chat; never lockdown (that is an owner's opt-in). */

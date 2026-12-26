@@ -18,6 +18,14 @@ public final class NeroSecurityDamageTypes {
     public static final ResourceKey<DamageType> LASER = ResourceKey.create(Registries.DAMAGE_TYPE,
             Identifier.fromNamespaceAndPath(NeroSecurityCommon.MOD_ID, "laser"));
 
+    /** A Bolt Turret's shot. */
+    public static final ResourceKey<DamageType> TURRET_BOLT = ResourceKey.create(Registries.DAMAGE_TYPE,
+            Identifier.fromNamespaceAndPath(NeroSecurityCommon.MOD_ID, "turret_bolt"));
+
+    /** An Arc Turret's discharge. */
+    public static final ResourceKey<DamageType> TURRET_ARC = ResourceKey.create(Registries.DAMAGE_TYPE,
+            Identifier.fromNamespaceAndPath(NeroSecurityCommon.MOD_ID, "turret_arc"));
+
     private NeroSecurityDamageTypes() {
     }
 }

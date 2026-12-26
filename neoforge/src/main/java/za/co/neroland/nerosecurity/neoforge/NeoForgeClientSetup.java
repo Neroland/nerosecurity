@@ -30,6 +30,7 @@ import za.co.neroland.nerosecurity.client.screen.alarm.AlarmScreen;
 import za.co.neroland.nerosecurity.client.screen.chest.SecureChestSettingsScreen;
 import za.co.neroland.nerosecurity.client.screen.door.SecurityDoorScreen;
 import za.co.neroland.nerosecurity.client.screen.field.FieldSettingsScreen;
+import za.co.neroland.nerosecurity.client.screen.turret.TurretScreen;
 import za.co.neroland.nerosecurity.client.screen.monitor.MonitorScreen;
 import za.co.neroland.nerosecurity.client.screen.sensor.SensorSettingsScreen;
 import za.co.neroland.nerosecurity.network.SecurityNetwork;
@@ -37,6 +38,7 @@ import za.co.neroland.nerosecurity.registry.AlarmRegistrations;
 import za.co.neroland.nerosecurity.registry.ChestRegistrations;
 import za.co.neroland.nerosecurity.registry.DoorRegistrations;
 import za.co.neroland.nerosecurity.registry.FieldRegistrations;
+import za.co.neroland.nerosecurity.registry.TurretRegistrations;
 import za.co.neroland.nerosecurity.registry.LaserRegistrations;
 import za.co.neroland.nerosecurity.registry.MonitorRegistrations;
 import za.co.neroland.nerosecurity.registry.NeroSecurityMenus;
@@ -99,6 +101,7 @@ public final class NeoForgeClientSetup {
             menuScreen(helper, AlarmRegistrations.ALARM_MENU.get(), AlarmScreen::new);
             menuScreen(helper, MonitorRegistrations.MENU.get(), MonitorScreen::new);
             menuScreen(helper, FieldRegistrations.FIELD_MENU.get(), FieldSettingsScreen::new);
+            menuScreen(helper, TurretRegistrations.TURRET_MENU.get(), TurretScreen::new);
         });
         event.register(net.minecraft.client.core.registries.ClientRegistries.BLOCK_ENTITY_RENDERER, helper ->
                 ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
@@ -145,6 +148,7 @@ public final class NeoForgeClientSetup {
         event.register(AlarmRegistrations.ALARM_MENU.get(), AlarmScreen::new);
         event.register(MonitorRegistrations.MENU.get(), MonitorScreen::new);
         event.register(FieldRegistrations.FIELD_MENU.get(), FieldSettingsScreen::new);
+        event.register(TurretRegistrations.TURRET_MENU.get(), TurretScreen::new);
     }
     *///?} else if <1.20.4 {
     /*private static void registerLegacyScreens() {
@@ -156,6 +160,7 @@ public final class NeoForgeClientSetup {
         net.minecraft.client.gui.screens.MenuScreens.register(AlarmRegistrations.ALARM_MENU.get(), AlarmScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(MonitorRegistrations.MENU.get(), MonitorScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(FieldRegistrations.FIELD_MENU.get(), FieldSettingsScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(TurretRegistrations.TURRET_MENU.get(), TurretScreen::new);
     }
     *///?}
 }

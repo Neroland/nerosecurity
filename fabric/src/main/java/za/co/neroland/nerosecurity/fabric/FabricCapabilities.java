@@ -1,5 +1,7 @@
 package za.co.neroland.nerosecurity.fabric;
 
+import net.minecraft.core.Direction;
+
 import java.util.Collections;
 import java.util.Iterator;
 
@@ -16,6 +18,7 @@ import za.co.neroland.nerosecurity.block.camera.CameraEnergyAccess;
 import za.co.neroland.nerosecurity.block.chest.GatedChestAccess;
 import za.co.neroland.nerosecurity.block.chest.SecureChestBlockEntity;
 import za.co.neroland.nerosecurity.block.laser.LaserEnergyAccess;
+import za.co.neroland.nerosecurity.energy.TurretEnergyAccess;
 import za.co.neroland.nerosecurity.energy.DoorEnergyAccess;
 import za.co.neroland.nerosecurity.energy.FieldEnergyAccess;
 import za.co.neroland.nerosecurity.registry.CameraRegistrations;
@@ -23,6 +26,7 @@ import za.co.neroland.nerosecurity.registry.ChestRegistrations;
 import za.co.neroland.nerosecurity.registry.DoorRegistrations;
 import za.co.neroland.nerosecurity.registry.FieldRegistrations;
 import za.co.neroland.nerosecurity.registry.LaserRegistrations;
+import za.co.neroland.nerosecurity.registry.TurretRegistrations;
 
 /**
  * Fabric capability wiring: Core's shared energy lookup on both doors (every part of a door resolves to
@@ -52,6 +56,12 @@ public final class FabricCapabilities {
         // Force field emitter: insert-only for every side, so no cable can drain the field down.
         FabricEnergyLookup.ENERGY.registerForBlockEntity((be, dir) -> FieldEnergyAccess.of(be, dir),
                 FieldRegistrations.EMITTER_BE.get());
+
+        // Turrets: insert-only power, and bolts in from any side (an unsided query is treated as UP), never out.
+        FabricEnergyLookup.ENERGY.registerForBlockEntity((be, dir) -> TurretEnergyAccess.of(be, dir),
+                TurretRegistrations.TURRET_BE.get());
+        ItemStorage.SIDED.registerForBlockEntity(
+                (be, dir) -> ContainerStorage.of(be, dir == null ? Direction.UP : dir), TurretRegistrations.TURRET_BE.get());
 
         // Secure chest: always sided, always gated.
         ItemStorage.SIDED.registerForBlockEntity(

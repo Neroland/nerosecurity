@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": "minecraft:flint",
+    "N": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    "F",
+    "N",
+    "N"
+  ],
+  "result": {
+    "id": "nerosecurity:turret_bolt",
+    "count": 4
+  }
+}

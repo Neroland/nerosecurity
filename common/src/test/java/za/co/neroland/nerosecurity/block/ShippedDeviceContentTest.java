@@ -33,9 +33,11 @@ class ShippedDeviceContentTest {
 
     private static final List<String> DEVICES =
             List.of("keycard_programmer", "security_door", "blast_door", "secure_chest",
-                    "laser_grid_node", "security_camera", "alarm", "security_monitor", "force_field_emitter");
+                    "laser_grid_node", "security_camera", "alarm", "security_monitor", "force_field_emitter",
+                    "bolt_turret", "arc_turret", "suppressor");
     private static final List<String> IRON_TIER = List.of("security_door", "blast_door", "secure_chest",
-            "laser_grid_node", "security_camera", "alarm", "security_monitor", "force_field_emitter");
+            "laser_grid_node", "security_camera", "alarm", "security_monitor", "force_field_emitter",
+                    "bolt_turret", "arc_turret", "suppressor");
 
     @Test
     void everyDeviceIsTaggedMineableAndDropsItself() throws IOException {

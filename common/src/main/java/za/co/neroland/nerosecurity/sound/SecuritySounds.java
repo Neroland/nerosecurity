@@ -53,6 +53,13 @@ public enum SecuritySounds {
     /*FIELD_COLLAPSE(() -> SoundEvents.GLASS_BREAK, 1.0F, 0.6F),
     *///?}
     FIELD_RESTORE(() -> SoundEvents.BEACON_ACTIVATE, 0.8F, 1.3F),
+    TURRET_BOLT(() -> SoundEvents.CROSSBOW_SHOOT, 0.7F, 1.5F),
+    TURRET_ARC(() -> SoundEvents.FIREWORK_ROCKET_TWINKLE, 0.8F, 1.7F),
+    TURRET_SUPPRESS(() -> SoundEvents.BEACON_POWER_SELECT, 0.35F, 1.9F),
+    /** A turret found a target after a quiet spell. */
+    TURRET_ALERT(() -> SoundEvents.NOTE_BLOCK_BIT.value(), 0.7F, 0.9F),
+    /** Raiders wore a turret or a field emitter out. */
+    DEVICE_WORN_OUT(() -> SoundEvents.ANVIL_DESTROY, 0.5F, 1.3F),
     LINK(() -> SoundEvents.NOTE_BLOCK_BIT.value(), 0.6F, 1.6F);
 
     private final Supplier<SoundEvent> event;

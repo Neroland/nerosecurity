@@ -38,6 +38,11 @@ class SecuritySoundsTest {
         spec.put(SecuritySounds.FIELD_HUM, new float[] {0.25F, 1.4F});
         spec.put(SecuritySounds.FIELD_COLLAPSE, new float[] {1.0F, 0.6F});
         spec.put(SecuritySounds.FIELD_RESTORE, new float[] {0.8F, 1.3F});
+        spec.put(SecuritySounds.TURRET_BOLT, new float[] {0.7F, 1.5F});
+        spec.put(SecuritySounds.TURRET_ARC, new float[] {0.8F, 1.7F});
+        spec.put(SecuritySounds.TURRET_SUPPRESS, new float[] {0.35F, 1.9F});
+        spec.put(SecuritySounds.TURRET_ALERT, new float[] {0.7F, 0.9F});
+        spec.put(SecuritySounds.DEVICE_WORN_OUT, new float[] {0.5F, 1.3F});
         spec.put(SecuritySounds.LINK, new float[] {0.6F, 1.6F});
         assertEquals(EnumSet.allOf(SecuritySounds.class), EnumSet.copyOf(spec.keySet()), "every entry is specified");
         for (Map.Entry<SecuritySounds, float[]> entry : spec.entrySet()) {

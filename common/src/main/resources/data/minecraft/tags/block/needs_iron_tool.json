@@ -10,6 +10,9 @@
     "nerosecurity:security_monitor",
     "nerosecurity:force_field_emitter",
     "nerosecurity:keycard_programmer",
-    "nerosecurity:security_hub"
+    "nerosecurity:security_hub",
+    "nerosecurity:bolt_turret",
+    "nerosecurity:arc_turret",
+    "nerosecurity:suppressor"
   ]
 }

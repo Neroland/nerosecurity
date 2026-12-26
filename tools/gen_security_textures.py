@@ -908,6 +908,155 @@ def emitter_core():
     return img
 
 
+COPPER = _rgba("#C97B45")
+PALE = _rgba("#C9D2DC")
+
+
+def turret_base():
+    """The foot every turret stands on: a bolted plate with a hazard edge."""
+    img = plate("turret_base")
+    px = img.load()
+    haz_band(px, 1, 4)
+    haz_band(px, S - 5, S - 2)
+    rect(px, 7, 8, 24, 23, GRAPHITE[2])
+    outline(px, 7, 8, 24, 23, G_DARK)
+    rivets(img, pts=((9, 10), (21, 10), (9, 20), (21, 20)), col=G_LIGHT)
+    return img
+
+
+def turret_ring(active):
+    """The turning ring under a head; its slot lights up while the turret is on watch."""
+    img = plate("turret_ring_active" if active else "turret_ring")
+    px = img.load()
+    glow = INK_CYAN if active else _mix(INK_CYAN, G_DARK, 0.8)
+    rect(px, 2, 12, 29, 19, G_DARK)
+    for x in range(3, 29):
+        if x % 7 not in (0, 1):
+            px[x, 15] = _mix(glow, WHITE, 0.3) if active else glow
+            px[x, 16] = glow
+            px[x, 14] = _mix(glow, G_DARK, 0.5)
+            px[x, 17] = _mix(glow, G_DARK, 0.5)
+    return img
+
+
+def bolt_turret_body():
+    """Dark armour with one yellow cheek stripe and cooling slots."""
+    img = plate("bolt_turret_body")
+    px = img.load()
+    rect(px, 3, 11, 28, 14, HAZ_Y)
+    rect(px, 3, 14, 28, 14, _bright(HAZ_Y, 0.7))
+    for x in (6, 11, 16, 21):
+        rect(px, x, 18, x + 2, 26, G_DARK)
+        rect(px, x, 18, x, 26, _mix(G_LIGHT, G_DARK, 0.6))
+    rect(px, 5, 4, 26, 8, GRAPHITE[2])
+    outline(px, 5, 4, 26, 8, G_DARK)
+    return img
+
+
+def bolt_turret_drum():
+    """The magazine: bolt heads in a row behind a slotted cover."""
+    img = plate("bolt_turret_drum")
+    px = img.load()
+    rect(px, 3, 7, 28, 24, G_DARK)
+    for i in range(5):
+        x = 4 + i * 5
+        rect(px, x, 9, x + 3, 22, G_LIGHT)
+        rect(px, x, 9, x, 22, _mix(G_LIGHT, WHITE, 0.5))
+        rect(px, x + 3, 9, x + 3, 22, TRIM)
+        rect(px, x, 9, x + 3, 12, HAZ_Y)
+        rect(px, x + 1, 7, x + 2, 8, _bright(HAZ_Y, 0.8))
+    return img
+
+
+def bolt_turret_barrel():
+    """A ribbed barrel, dark at the muzzle."""
+    img = new_img()
+    px = img.load()
+    noise_fill(img, [TRIM, _bright(TRIM, 0.92), _bright(TRIM, 1.08), _bright(TRIM, 0.86)],
+               rng_for("bolt_turret_barrel"))
+    for y in range(0, S, 6):
+        rect(px, 0, y, S - 1, y, G_LIGHT)
+        rect(px, 0, y + 1, S - 1, y + 1, G_DARK)
+    bevel(img)
+    circle(px, 16.0, 16.0, 7.0, G_DARK)
+    circle(px, 16.0, 16.0, 4.5, GLASS)
+    return img
+
+
+def arc_turret_body():
+    """A ceramic core with copper bands."""
+    img = new_img()
+    px = img.load()
+    rng = rng_for("arc_turret_body")
+    noise_fill(img, [_rgba("#39434F"), _rgba("#3E4956"), _rgba("#343D48"), _rgba("#424E5C")], rng)
+    for y in (4, 13, 22):
+        rect(px, 0, y, S - 1, y + 4, COPPER)
+        rect(px, 0, y, S - 1, y, _mix(COPPER, WHITE, 0.45))
+        rect(px, 0, y + 4, S - 1, y + 4, _bright(COPPER, 0.6))
+    bevel(img)
+    return img
+
+
+def arc_turret_coil():
+    """A copper winding seen edge on."""
+    img = new_img()
+    px = img.load()
+    for y in range(S):
+        for x in range(S):
+            band = (x + y // 8) % 4
+            px[x, y] = (_mix(COPPER, WHITE, 0.35), COPPER, _bright(COPPER, 0.8), _bright(COPPER, 0.55))[band]
+    outline(px, 0, 0, S - 1, S - 1, _bright(COPPER, 0.42))
+    circle(px, 16.0, 16.0, 9.0, _rgba("#343D48"))
+    circle(px, 16.0, 16.0, 9.0, _bright(COPPER, 0.42), ring=1.2)
+    return img
+
+
+def suppressor_body():
+    """A pale shell with a violet seam."""
+    img = new_img()
+    px = img.load()
+    noise_fill(img, [PALE, _bright(PALE, 0.96), _bright(PALE, 1.04), _bright(PALE, 0.92)], rng_for("suppressor_body"))
+    bevel(img, WHITE, _rgba("#77818D"))
+    rect(px, 2, 15, 29, 17, ENC)
+    rect(px, 2, 14, 29, 14, _bright(ENC, 0.6))
+    rect(px, 2, 18, 29, 18, _mix(ENC, WHITE, 0.4))
+    rivets(img, pts=((4, 4), (26, 4), (4, 26), (26, 26)), col=TRIM)
+    return img
+
+
+def suppressor_dish():
+    """The sound dish: violet rings on a dark mesh."""
+    img = new_img()
+    px = img.load()
+    noise_fill(img, [_rgba("#23262E"), _rgba("#282C35"), _rgba("#1E2128"), _rgba("#2D313B")], rng_for("suppressor_dish"))
+    for y in range(0, S, 3):
+        for x in range((y // 3) % 2, S, 2):
+            px[x, y] = G_DARK
+    for r in (13.5, 9.5, 5.5):
+        circle(px, 16.0, 16.0, r, ENC, ring=1.2)
+    circle(px, 16.0, 16.0, 3.0, _mix(ENC, WHITE, 0.5))
+    outline(px, 0, 0, S - 1, S - 1, PALE)
+    outline(px, 1, 1, S - 2, S - 2, _bright(PALE, 0.7))
+    return img
+
+
+def turret_bolt():
+    """A heavy bolt with a yellow collar, point up and to the right."""
+    img = new_img()
+    px = img.load()
+    line(px, 7, 24, 23, 8, G_DARK, 5)
+    line(px, 7, 24, 23, 8, TRIM, 3)
+    line(px, 7, 23, 22, 8, G_LIGHT, 1)
+    line(px, 17, 14, 19, 12, HAZ_Y, 4)
+    for y in range(3, 14):                      # the point: a wedge with its tip up and to the right
+        for x in range(17, 29):
+            if x - y >= 9 and 2 * y - x <= -1 + 6 and 2 * x - y <= 53 and x + y >= 27:
+                px[x, y] = _mix(G_LIGHT, WHITE, 0.4 if x + y < 31 else 0.0)
+    for (x, y) in ((4, 21), (5, 22), (9, 26), (10, 27), (6, 21), (10, 25)):   # fins
+        rect(px, x, y, x + 1, y + 1, LOCK)
+    return img
+
+
 def security_led():
     """Opaque near-white LED sprite (centre 255 falling to ~226 at the corners) for LED and bloom quads; the
     renderers tint it by vertex colour, so it stays white enough that the tint reads true."""
@@ -975,6 +1124,16 @@ MANIFEST = [
     ("block", "force_field", _field("force_field", False), 16),
     ("block", "force_field_lockdown", _field("force_field_lockdown", True), 16),
     ("block", "security_led", _static(security_led), 1),
+    ("block", "turret_base", _static(turret_base), 1),
+    ("block", "turret_ring", _static(turret_ring, False), 1),
+    ("block", "turret_ring_active", _static(turret_ring, True), 1),
+    ("block", "bolt_turret_body", _static(bolt_turret_body), 1),
+    ("block", "bolt_turret_drum", _static(bolt_turret_drum), 1),
+    ("block", "bolt_turret_barrel", _static(bolt_turret_barrel), 1),
+    ("block", "arc_turret_body", _static(arc_turret_body), 1),
+    ("block", "arc_turret_coil", _static(arc_turret_coil), 1),
+    ("block", "suppressor_body", _static(suppressor_body), 1),
+    ("block", "suppressor_dish", _static(suppressor_dish), 1),
     ("item", "keycard_base", _static(card, "keycard_base", None), 1),
     ("item", "keycard_band", _static(keycard_band, "keycard_band", WHITE), 1),
     ("item", "keycard_band_encrypted", _static(keycard_band, "keycard_band_encrypted", ENC), 1),
@@ -983,6 +1142,7 @@ MANIFEST = [
     ("item", "encryption_module", _static(chip, "encryption_module", ENC), 1),
     ("item", "hardness_module", _static(chip, "hardness_module", TRIM), 1),
     ("item", "open_speed_module", _static(chip, "open_speed_module", P["L_MEMBER"]), 1),
+    ("item", "turret_bolt", _static(turret_bolt), 1),
     ("item", "strength_module", _static(chip, "strength_module", P["L_OFFICER"]), 1),
 ]
 

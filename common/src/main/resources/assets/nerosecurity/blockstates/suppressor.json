@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "active=false,facing=north": {
+      "model": "nerosecurity:block/suppressor"
+    },
+    "active=false,facing=east": {
+      "model": "nerosecurity:block/suppressor",
+      "y": 90
+    },
+    "active=false,facing=south": {
+      "model": "nerosecurity:block/suppressor",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "nerosecurity:block/suppressor",
+      "y": 270
+    },
+    "active=false,facing=up": {
+      "model": "nerosecurity:block/suppressor",
+      "x": 270
+    },
+    "active=false,facing=down": {
+      "model": "nerosecurity:block/suppressor",
+      "x": 90
+    },
+    "active=true,facing=north": {
+      "model": "nerosecurity:block/suppressor_active"
+    },
+    "active=true,facing=east": {
+      "model": "nerosecurity:block/suppressor_active",
+      "y": 90
+    },
+    "active=true,facing=south": {
+      "model": "nerosecurity:block/suppressor_active",
+      "y": 180
+    },
+    "active=true,facing=west": {
+      "model": "nerosecurity:block/suppressor_active",
+      "y": 270
+    },
+    "active=true,facing=up": {
+      "model": "nerosecurity:block/suppressor_active",
+      "x": 270
+    },
+    "active=true,facing=down": {
+      "model": "nerosecurity:block/suppressor_active",
+      "x": 90
+    }
+  }
+}

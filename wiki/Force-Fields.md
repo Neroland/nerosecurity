@@ -66,6 +66,9 @@ A field is meant to slow a raid, not to stop one forever.
 - When the load is full, the whole field collapses ("Force field overloaded") and the emitter cannot
   project for 60 seconds. Breaking and re-placing the emitter does not cut that short.
 - The emitter itself can always be broken, like any device.
+- **Raiders** count too: their hits and shots on a field add load, and those on the emitter lower its condition. At zero
+  the emitter is broken and projects nothing until you use a Field Repair Kit on it. Its screen shows the condition. See
+  [Turrets](Turrets.md#damage-and-repair).
 - During a lockdown the field runs at the server's maximum strength, if the server allows it, for no
   extra power. A lockdown never resets the load.
 
@@ -95,6 +98,7 @@ keeps its default. Put them in `config/nerosecurity.properties`.
 ## See also
 
 - [Lockdown](Lockdown.md)
+- [Turrets](Turrets.md)
 - [Blocks and Screens](Blocks-and-Screens.md)
 - [Home](Home.md)
 

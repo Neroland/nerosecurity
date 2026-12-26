@@ -49,6 +49,13 @@ public final class AccessResolver {
     public static final AccessResolver DEFAULT = new AccessResolver(
             AccessSources::all, AdminCheck.SERVER, NeroSecurityConfig::isLockdownEnabled);
 
+    /**
+     * Who has access here once a lockdown is over: every rule but the lockdown one. For a device that must not treat
+     * people as strangers only because the doors are shut (a turret). Never used to grant access.
+     */
+    public static final AccessResolver OUTSIDE_LOCKDOWN = new AccessResolver(
+            AccessSources::all, AdminCheck.SERVER, () -> false);
+
     /** Sources that have already been logged as failing this session (log once per source). */
     private static final Set<String> WARNED = ConcurrentHashMap.newKeySet();
 

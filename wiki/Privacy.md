@@ -111,6 +111,7 @@ NeroSecurity stores none of it. See [Maps](Maps.md).
 | `camerasEnabled` | Every camera is dark and records nothing. |
 | `auditLogEnabled` | Nothing is written to the audit log. |
 | `forceFieldsEnabled` | No force field projects. |
+| `turretsEnabled` | No turret looks for or shoots anything. |
 | `lockdownEnabled` | Lockdown cannot start; stored lockdowns are ignored. |
 | `pushNotificationsEnabled` | No phone notifications, stored alerts or login summaries. |
 

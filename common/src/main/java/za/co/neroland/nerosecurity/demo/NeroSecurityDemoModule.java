@@ -20,9 +20,10 @@ import za.co.neroland.nerosecurity.access.AccessLevel;
 import za.co.neroland.nerosecurity.command.ExhibitBuilder;
 import za.co.neroland.nerosecurity.field.FieldShape;
 import za.co.neroland.nerosecurity.registry.NeroSecurityItems;
+import za.co.neroland.nerosecurity.turret.TurretKind;
 
-// NeroSecurity's exhibit in a Neroland Core Nero Mods Demo world: five stops on one installation, facing the path
-// through the middle of the plot. North: the control desk and a guarded cell. South: the doors, the keycards and a
+// NeroSecurity's exhibit in a Neroland Core Nero Mods Demo world: six stops on one installation, facing the path
+// through the middle of the plot. North: the control desk, a guarded cell and the turrets. South: the doors, the keycards and a
 // force field vault. The installation belongs to nobody and its log never names a visitor (see ExhibitBuilder).
 public final class NeroSecurityDemoModule implements DemoModule {
 
@@ -79,6 +80,7 @@ public final class NeroSecurityDemoModule implements DemoModule {
         doors(ctx, exhibit);
         keycards(ctx, exhibit);
         vault(ctx, exhibit);
+        turrets(ctx, exhibit);
     }
 
     // North west: the hub and the monitor side by side on a desk.
@@ -139,6 +141,16 @@ public final class NeroSecurityDemoModule implements DemoModule {
         exhibit.field(ctx.at(25, 3, 21), Direction.NORTH, FieldShape.BOX, 3, 5);
         // In front of the box: a sign's hidden stand inside it would leave a hole in the field.
         sign(ctx, "vault", 25, 7, 15);
+    }
+
+    // East: the three turrets in a row in front of a low wall, looking south.
+    private static void turrets(DemoBuildContext ctx, ExhibitBuilder exhibit) {
+        fill(ctx, 26, 0, 3, 30, 0, 12, Blocks.POLISHED_DEEPSLATE);
+        fill(ctx, 26, 1, 3, 30, 3, 3, Blocks.SMOOTH_QUARTZ);
+        for (TurretKind kind : TurretKind.values()) {
+            exhibit.turret(ctx.at(26 + 2 * kind.ordinal(), 1, 5), kind);
+        }
+        sign(ctx, "turrets", 28, 5, 4);
     }
 
     private static void fill(DemoBuildContext ctx, int x0, int y0, int z0, int x1, int y1, int z1, Block block) {

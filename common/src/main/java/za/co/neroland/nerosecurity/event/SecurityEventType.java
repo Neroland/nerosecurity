@@ -73,7 +73,13 @@ public enum SecurityEventType {
     STATION_BOUND(SecuritySeverity.INFO),
     STATION_UNBOUND(SecuritySeverity.INFO),
     /** A force field has placed fewer blocks than its shape asks for over two reconciles (no actor; rate-limited). */
-    FIELD_OBSTRUCTED(SecuritySeverity.WARN);
+    FIELD_OBSTRUCTED(SecuritySeverity.WARN),
+    /** A turret started shooting (never names a target; rate-limited per turret). */
+    TURRET_ENGAGED(SecuritySeverity.WARN),
+    /** Raiders wore a turret or a field emitter out (no actor). */
+    DEVICE_WORN_OUT(SecuritySeverity.CRITICAL),
+    /** A worn-out device was repaired (never says by whom). */
+    DEVICE_REPAIRED(SecuritySeverity.INFO);
 
     public final SecuritySeverity defaultSeverity;
 

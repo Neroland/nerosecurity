@@ -22,6 +22,7 @@ falls back to its safest choice (for example `linkLockdownMode` reads anything u
 | `lockdownEnabled` | true | No lockdown can start; stored lockdowns are kept but ignored. |
 | `lockdownChannelEnabled` | true | Lockdown changes are not announced on Neroland Core's `nerosecurity:lockdown` channel. |
 | `forceFieldsEnabled` | true | Emitters stay idle; leftover field blocks let everyone through and fade. |
+| `turretsEnabled` | true | Every turret stands still and keeps what is inside it. |
 | `camerasEnabled` | true | Every camera is dark and raises nothing. |
 | `auditLogEnabled` | true | Nothing is written to the audit log; events still drive alarms. |
 | `alarmChatEnabled` | true | Alarms send no chat messages. |
@@ -138,6 +139,20 @@ falls back to its safest choice (for example `linkLockdownMode` reads anything u
 | `fieldBreachEventCooldownTicks` | 200 | 20–6000 | One "force field attacked" event per attacker per emitter in this time. |
 
 For a PvP server, see the raid-server preset on the [Force Fields](Force-Fields.md) page.
+
+## Turrets and wear
+
+| Key | Default | Range | What it does |
+| --- | --- | --- | --- |
+| `turretsTargetPlayers` | false | | Whether turrets may shoot players. Even when true: only in a lockdown, only people without access, and only where PvP is on. |
+| `turretRange` | 12 | 4–32 | Range without modules. An Arc Turret reaches half as far. |
+| `turretMaxRange` | 24 | 4–32 | Range cap after modules; each Range Module adds 3. |
+| `maxTurretsPerInstallation` | 16 | 0–256 | Turrets one installation may link. Those already linked stay. |
+| `turretScansPerTick` | 8 | 1–256 | Turrets on the whole server that may look for a target in one tick. The others wait. |
+| `turretDamageMultiplier` | 1.0 | 0–20 | Multiplies the damage of Bolt and Arc Turrets. |
+| `raidersWearDevices` | true | | Whether raiders wear down turrets, emitters and force fields. |
+
+See [Turrets](Turrets.md).
 
 ## NeroLink companion app
 

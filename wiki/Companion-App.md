@@ -41,9 +41,9 @@ caused the event is never notified about it.
 
 | Notified | Live feed only, no notification | Never sent live or notified |
 | --- | --- | --- |
-| Laser grid tripped, Door forced, Chest forced, Device broken, Force field overloaded | Single denied attempts (see below) | Members seen by a camera |
+| Laser grid tripped, Door forced, Chest forced, Device broken, Device broken by raiders, Force field overloaded | Single denied attempts (see below) | Members seen by a camera |
 | Motion detected, Power lost, Force field collapsed | Lockdown confirmed by owner | Doors and chests opened, chest changes |
-| Lockdown entered, cleared, released automatically, or cleared by an operator | Alarm triggered, alarm silenced, alarm lockdown suppressed | Keycard bookkeeping, member and device changes, log reads, purges |
+| Lockdown entered, cleared, released automatically, or cleared by an operator | Alarm triggered, alarm silenced, alarm lockdown suppressed | Keycard bookkeeping, member and device changes, turrets shooting, repairs, log reads, purges |
 
 The app's **event list** for an installation (owners and officers only) is read from the audit log, so
 it shows every kind of logged event, including the ones in the last column. The live feed and the

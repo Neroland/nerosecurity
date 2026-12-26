@@ -43,8 +43,10 @@ import za.co.neroland.nerosecurity.registry.NeroSecurityDataComponents;
 import za.co.neroland.nerosecurity.registry.NeroSecurityItems;
 import za.co.neroland.nerosecurity.registry.NeroSecurityMenus;
 import za.co.neroland.nerosecurity.registry.ProgrammerRegistrations;
+import za.co.neroland.nerosecurity.registry.TurretRegistrations;
 import za.co.neroland.nerosecurity.server.ServerHooks;
 import za.co.neroland.nerosecurity.telemetry.NeroSecurityTelemetry;
+import za.co.neroland.nerosecurity.turret.ScanBudget;
 
 /**
  * Loader-agnostic entry point for NeroSecurity. Each loader entry point (Fabric / Forge / NeoForge)
@@ -106,6 +108,8 @@ public final class NeroSecurityCommon {
         MonitorRegistrations.init();
         // 3c. Force fields: the force field emitter, the field block it projects and the field settings menu.
         FieldRegistrations.init();
+        // 3d. Turrets: the three turrets, their bolts and their shared settings menu.
+        TurretRegistrations.init();
         NeroSecurityItems.addToCreativeTab();
         ProgrammerRegistrations.addToCreativeTab();
         DoorRegistrations.addToCreativeTab();
@@ -115,6 +119,7 @@ public final class NeroSecurityCommon {
         AlarmRegistrations.addToCreativeTab();
         MonitorRegistrations.addToCreativeTab();
         FieldRegistrations.addToCreativeTab();
+        TurretRegistrations.addToCreativeTab();
         ModCreativeTab.init();
 
         // 4. Player-data erasure (POPIA/GDPR), registered early: before any store or compat code,
@@ -149,6 +154,7 @@ public final class NeroSecurityCommon {
         //     once-per-session suspension notices reset when the server stops.
         CompatSources.init();
         ServerHooks.onStopping(server -> CompatSources.clearSessionState());
+        ServerHooks.onStopping(server -> ScanBudget.session().reset());
         // 4k. Force fields react to lockdown at once (strength boost, repaint, resync); isolated by
         //     LockdownHooks, and only an accelerator: emitters also read lockdown on their own tick.
         LockdownHooks.register(new FieldLockdownHook());

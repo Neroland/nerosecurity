@@ -1,7 +1,8 @@
 # Blocks and Screens
 
 Every NeroSecurity block and item, what its tooltip says, how it is made, and what each screen shows.
-All recipes use vanilla materials.
+All recipes use vanilla materials. Using a Field Repair Kit (Neroland Core) on a turret or a force field emitter repairs
+it instead of opening its screen.
 
 ## Blocks
 
@@ -17,10 +18,13 @@ All recipes use vanilla materials.
 | Security Monitor | Shows the installation's cameras, lasers and recent events as text. | Opens the monitor (MEMBER) | — |
 | Alarm | Reacts to security events: redstone, sound, light, a chat message — and, if the owner allows it, lockdown. | — | Opens its settings (OFFICER) |
 | Force Field Emitter | Projects a wall or shell of field blocks that permitted players walk through and everyone else cannot. Needs power; overloads under fire. | Opens its settings (OFFICER) | — |
+| Bolt Turret | Shoots one target at a time with turret bolts. Needs a little power and a supply of bolts. | Opens its settings (OFFICER) | — |
+| Arc Turret | Short range. Its arc jumps between targets that stand close together. Runs on power alone. | Opens its settings (OFFICER) | — |
+| Suppressor | Does no damage. Slows its target and marks it, so you can see it through walls. Runs on power alone. | Opens its settings (OFFICER) | — |
 | Force Field | Solid to anyone not permitted, to mobs, projectiles and vehicles — mounted players included. | Placed only by an emitter | — |
 
 The levels in brackets are the lowest level that may do it, at the device's own installation. A device
-that is not linked to an installation has no owner: doors and chests are public, sensors and emitters do
+that is not linked to an installation has no owner: doors and chests are public, sensors, emitters and turrets do
 nothing.
 
 Every device except the hub and the force field can be broken by anyone. Breaking a device you could
@@ -35,16 +39,18 @@ not use is logged as forced.
 | Encryption Module | Fit to a keycard programmer to write and copy encrypted keycards (owner only). |
 | Hardness Module | Fit to a door: harder to break and more blast resistant. |
 | Open-Speed Module | Fit to a door: opens and closes faster. |
-| Strength Module | Fit to an emitter: +1 strength (more load before overload, more power). |
+| Strength Module | Emitter: +1 strength (more load before overload, more power). Turret: more damage, more power. |
+| Turret Bolt | Ammunition for a Bolt Turret. A hopper can feed it in. |
 
 Range comes from Neroland Core's **Range Module** (`nerolandcore:range_module`), the shared module every Nero
 mod's machines take; it is crafted and documented in Neroland Core. Each one fitted to a laser grid node, a
-camera or a force field emitter adds 4 blocks of range, up to the server's cap. A Range Module from an older
+camera or a force field emitter adds 4 blocks of range, up to the server's cap; on a turret it adds 3. Turrets also take
+Core's Speed and Efficiency Modules. A Range Module from an older
 NeroSecurity version turns into Core's when the world loads, including any already fitted to a device.
 
 Hovering an empty module slot in a device's screen lists the modules that device takes: Hardness and Open-Speed
 Modules on a security door, Range Modules on a laser grid node or camera, Strength and Range Modules on a force
-field emitter, and the Encryption Module in the keycard programmer's Module slot. Each slot holds one module.
+field emitter, Range, Speed, Efficiency and Strength Modules on a turret, and the Encryption Module in the keycard programmer's Module slot. Each slot holds one module.
 
 ## Recipes
 
@@ -64,6 +70,10 @@ All are shaped crafting recipes except the keycard. `.` is an empty slot.
 | Security Monitor | `III` `IGI` `IRI` | I iron ingot, G glass pane, R redstone |
 | Alarm | `IRI` `INI` `III` | I iron ingot, R redstone, N note block |
 | Force Field Emitter | `GGG` `IRI` `IOI` | G glass, I iron ingot, R block of redstone, O observer |
+| Bolt Turret | `IDI` `RIR` `SBS` | I iron ingot, D dispenser, R redstone, S smooth stone, B block of iron |
+| Arc Turret | `CLC` `CRC` `SBS` | C copper ingot, L lightning rod, R block of redstone, S smooth stone, B block of iron |
+| Suppressor | `AEA` `IRI` `SBS` | A amethyst shard, E ender pearl, I iron ingot, R redstone, S smooth stone, B block of iron |
+| Turret Bolt ×4 | `F` `N` `N` (one column) | F flint, N iron nugget |
 | Encryption Module | `NXN` `XCX` `NXN` | N iron nugget, X redstone, C ender pearl |
 | Hardness Module | `NXN` `XCX` `NXN` | N iron nugget, X iron ingot, C obsidian |
 | Open-Speed Module | `NXN` `XCX` `NXN` | N iron nugget, X redstone, C piston |

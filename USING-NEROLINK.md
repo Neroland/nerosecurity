@@ -11,11 +11,15 @@ app. Without the NeroLink mod the module is inert. The player-facing version of 
 | Field | Value |
 | --- | --- |
 | Module id | `nerosecurity` |
-| Schema version | `1` (every section and live row carries `schema_version`) |
+| Schema version | `2` (every section and live row carries `schema_version`) |
 | Sections | `installations`, `events`, `devices`, `log` (legacy), `wiki` |
 | Actions | `lockdown`, `ack_event`, `silence_alarm` |
 | Live topic | `nerosecurity.events` (Core topic `events` under module `nerosecurity`) |
 | Module switch | `linkModuleEnabled` (default true; restart to apply). False registers nothing at all. |
+
+Schema 2 (0.18.0) adds turrets: `turrets` in `deviceCounts`, three device kinds with their states, the `broken` state of
+a force field emitter, and the `device_worn_out` notification. Nothing was removed, so an app that reads schema 1 keeps
+working.
 
 Registration is the last step of common init and is guarded: a missing or older Core link API logs one
 warning and leaves every installation working.
@@ -63,7 +67,7 @@ An owner or officer row:
 | `id`, `name`, `dimension`, `role` | the installation; `dimension` may be null |
 | `orphaned` | true when the last real owner was erased |
 | `lockdown` | `{active, since, source: manual\|alarm, autoReleaseAt, byOwner}`; inactive while lockdown is switched off on the server |
-| `deviceCounts` | `{doors, fields, lasers, cameras, alarms, chests, other, total}` |
+| `deviceCounts` | `{doors, fields, lasers, cameras, alarms, chests, turrets, other, total}` |
 | `powered` | true if a loaded powered device has power, false if loaded ones exist and none has, null when unknown |
 | `lastEventAt`, `lastEvent` | the newest audit row: `{type, severity, sentence}`, or null |
 | `unackedAlerts` | the requester's unread alerts for this installation |
@@ -120,10 +124,13 @@ and, for a loaded device, `powered` (when it uses power), `state`, `tripped` (la
 | `laser_grid_node` | `unpaired`, `armed`, `unpowered`, `disarmed` |
 | `security_camera` | `armed`, `unpowered`, `disarmed` |
 | `alarm` | `active`, `armed`, `silenced` |
-| `force_field_emitter` | `projecting`, `cooldown`, `collapsed`, `off`, `unpowered` |
+| `force_field_emitter` | `projecting`, `cooldown`, `collapsed`, `off`, `unpowered`, `broken` |
+| `bolt_turret` | `watching`, `engaging`, `off`, `unpowered`, `no_bolts`, `broken` |
+| `arc_turret`, `suppressor` | `watching`, `engaging`, `off`, `unpowered`, `broken` |
 
 Kinds are `security_door`, `blast_door`, `laser_grid_node`, `security_camera`, `alarm`, `secure_chest`,
-`force_field_emitter`, `keycard_programmer`, `security_monitor`, or `other`. The number of devices read
+`force_field_emitter`, `keycard_programmer`, `security_monitor`, `bolt_turret`, `arc_turret`, `suppressor`, or `other`.
+A turret row says how the turret is doing, never what or whom it is shooting at. The number of devices read
 is bounded by `maxDevicesPerInstallation`.
 
 ### `log` (legacy)
@@ -187,10 +194,10 @@ are nearby.
 
 | Mapping | Event types |
 | --- | --- |
-| Row and notification | `laser_tripped`, `door_forced`, `chest_forced`, `device_forced`, `field_overloaded` (critical); `motion_detected`, `power_lost`, `field_collapsed` (warn); `lockdown_entered` (critical), `lockdown_exited`, `lockdown_auto_released` (info), `admin_unlock` (warn) |
+| Row and notification | `laser_tripped`, `door_forced`, `chest_forced`, `device_forced`, `field_overloaded`, `device_worn_out` (critical); `motion_detected`, `power_lost`, `field_collapsed` (warn); `lockdown_entered` (critical), `lockdown_exited`, `lockdown_auto_released` (info), `admin_unlock` (warn) |
 | Row; notification only as `repeated_denied` | `door_denied`, `chest_denied`, `keycard_rejected` |
 | Row only | `lockdown_confirmed`, `alarm_triggered`, `alarm_silenced`, `alarm_lockdown_suppressed` |
-| Never live | everything else, for example `camera_member_seen`, `door_opened`, `chest_opened`, `chest_changed`, `log_read`, `audit_purged` and keycard bookkeeping |
+| Never live | everything else, for example `turret_engaged`, `device_repaired`, `camera_member_seen`, `door_opened`, `chest_opened`, `chest_changed`, `log_read`, `audit_purged` and keycard bookkeeping |
 
 These rows still appear in the `events` section, which reads the audit log.
 

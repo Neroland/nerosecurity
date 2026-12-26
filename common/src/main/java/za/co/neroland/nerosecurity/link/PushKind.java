@@ -29,7 +29,8 @@ public enum PushKind {
     /** {@code pushDeniedThreshold} denials within {@code pushDeniedWindowSeconds} at one installation. */
     REPEATED_DENIED(null, LinkAlert.Severity.WARN, false),
     /** A coalescer window closed with further events counted into it. */
-    SUMMARY(null, LinkAlert.Severity.INFO, false);
+    SUMMARY(null, LinkAlert.Severity.INFO, false),
+    DEVICE_WORN_OUT(SecurityEventType.DEVICE_WORN_OUT, LinkAlert.Severity.CRITICAL, false);
 
     /** The event type this kind stands for; null for the two link-level kinds. */
     final SecurityEventType eventType;

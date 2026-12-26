@@ -1,0 +1,148 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:villager",
+    "minecraft:wandering_trader",
+    "minecraft:iron_golem",
+    "minecraft:snow_golem",
+    "minecraft:allay",
+    "minecraft:bat",
+    "minecraft:axolotl",
+    "minecraft:cat",
+    "minecraft:ocelot",
+    "minecraft:parrot",
+    "minecraft:fox",
+    "minecraft:wolf",
+    "minecraft:bee",
+    "minecraft:chicken",
+    "minecraft:cow",
+    "minecraft:mooshroom",
+    "minecraft:pig",
+    "minecraft:sheep",
+    "minecraft:goat",
+    "minecraft:rabbit",
+    "minecraft:horse",
+    "minecraft:donkey",
+    "minecraft:mule",
+    "minecraft:llama",
+    "minecraft:trader_llama",
+    "minecraft:camel",
+    "minecraft:skeleton_horse",
+    "minecraft:zombie_horse",
+    "minecraft:strider",
+    "minecraft:panda",
+    "minecraft:polar_bear",
+    "minecraft:turtle",
+    "minecraft:sniffer",
+    {
+      "id": "minecraft:armadillo",
+      "required": false
+    },
+    "minecraft:frog",
+    "minecraft:tadpole",
+    "minecraft:dolphin",
+    "minecraft:squid",
+    "minecraft:glow_squid",
+    "minecraft:cod",
+    "minecraft:salmon",
+    "minecraft:pufferfish",
+    "minecraft:tropical_fish",
+    "minecraft:armor_stand",
+    {
+      "id": "minecraft:happy_ghast",
+      "required": false
+    },
+    {
+      "id": "minecraft:copper_golem",
+      "required": false
+    },
+    {
+      "id": "minecraft:mannequin",
+      "required": false
+    },
+    {
+      "id": "nerocolonies:colonist",
+      "required": false
+    },
+    {
+      "id": "nerocompanion:carry_bot",
+      "required": false
+    },
+    {
+      "id": "nerocompanion:combat_bot",
+      "required": false
+    },
+    {
+      "id": "nerocompanion:mining_bot",
+      "required": false
+    },
+    {
+      "id": "nerocompanion:personal_drone",
+      "required": false
+    },
+    {
+      "id": "nerocompanion:repair_bot",
+      "required": false
+    },
+    {
+      "id": "nerocompanion:scout_drone",
+      "required": false
+    },
+    {
+      "id": "nerocompanion:scrapling",
+      "required": false
+    },
+    {
+      "id": "nerofactions:faction_envoy",
+      "required": false
+    },
+    {
+      "id": "nerofactions:faction_guard",
+      "required": false
+    },
+    {
+      "id": "nerologistics:delivery_drone",
+      "required": false
+    },
+    {
+      "id": "nerospace:alien_villager",
+      "required": false
+    },
+    {
+      "id": "nerospace:salvage_drone",
+      "required": false
+    },
+    {
+      "id": "nerocreatures:lode_tortoise",
+      "required": false
+    },
+    {
+      "id": "nerocreatures:mossback",
+      "required": false
+    },
+    {
+      "id": "nerocreatures:prism_stag",
+      "required": false
+    },
+    {
+      "id": "nerocreatures:rime_yak",
+      "required": false
+    },
+    {
+      "id": "nerocreatures:terraforming_drone",
+      "required": false
+    },
+    {
+      "id": "nerocreatures:glacite_wisp",
+      "required": false
+    },
+    {
+      "id": "nerocreatures:xertz_forager",
+      "required": false
+    },
+    {
+      "id": "nerocreatures:lumen_moth",
+      "required": false
+    }
+  ]
+}

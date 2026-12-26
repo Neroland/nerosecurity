@@ -255,6 +255,12 @@ Core removes them with the same erasure request described above.
   at most once every five minutes per emitter), "overloaded", "collapsed" and "restored" rows name nobody. Every
   field row carries the emitter's position (the owner's own block), never the position of the field block, so it
   never traces where a player stood. They follow the same retention, cap and erasure as every other audit row.
+- **Turrets.** A turret decides on the spot whether it may shoot what it sees and keeps no record of it. By default it never
+  shoots players. Where a server allows it (`turretsTargetPlayers`), it asks the same access check as every other device.
+  "Turret started shooting", "Device broken by raiders" and "Device repaired" rows carry the device's position and name
+  **nobody**: not the target, not who was hit or killed, and not who repaired it. A turret's own list of rules holds kinds
+  of creature only, never a player. To stay out of other players' claims it stores which chunks around it are allowed, not
+  who placed it. The app shows a turret's state, never its target.
 - **Residual.** While an installation is in lockdown its force fields change colour, which anyone within sight
   can see.
 
@@ -282,6 +288,7 @@ server while the game runs:
 | `camerasEnabled` | every camera is dark and records nothing |
 | `auditLogEnabled` | nothing is written to the audit log; events still drive alarms |
 | `forceFieldsEnabled` | no force field projects |
+| `turretsEnabled` | no turret looks for or shoots anything |
 | `lockdownEnabled` | lockdown cannot start and stored lockdowns are ignored |
 | `pushNotificationsEnabled` | no companion-app notifications, stored alerts or login summaries |
 

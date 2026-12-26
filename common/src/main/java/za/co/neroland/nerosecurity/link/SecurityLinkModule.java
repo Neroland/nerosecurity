@@ -36,7 +36,7 @@ public final class SecurityLinkModule {
 
     /** The link module id the bridge lists. */
     public static final String MODULE_ID = NeroSecurityCommon.MOD_ID;
-    public static final int SCHEMA_VERSION = 1;
+    public static final int SCHEMA_VERSION = 2;
 
     public static final String SECTION_INSTALLATIONS = "installations";
     public static final String SECTION_EVENTS = "events";

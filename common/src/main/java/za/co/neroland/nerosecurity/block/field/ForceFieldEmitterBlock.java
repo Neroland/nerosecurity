@@ -11,6 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -33,6 +34,7 @@ import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerolandcore.machine.AbstractMachineBlockEntity;
 import za.co.neroland.nerolandcore.registry.BlockCodecs;
+import za.co.neroland.nerolandcore.repair.FieldRepairKitItem;
 
 import za.co.neroland.nerosecurity.block.SecurityDevice;
 import za.co.neroland.nerosecurity.item.LinkingToolItem;
@@ -127,12 +129,12 @@ public class ForceFieldEmitterBlock extends BaseEntityBlock implements SecurityD
 
     // --- using ----------------------------------------------------------------------------------
 
-    /** The linking tool must reach its own use handler; anything else opens the settings. */
+    /** The linking tool and the repair kit must reach their own use handlers; anything else opens the settings. */
     //? if >=1.21.2 {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
-        if (stack.getItem() instanceof LinkingToolItem) {
+        if (stack.getItem() instanceof LinkingToolItem || FieldRepairKitItem.isKit(stack)) {
             return InteractionResult.PASS;
         }
         return super.useItemOn(stack, state, level, pos, player, hand, hit);
@@ -141,7 +143,7 @@ public class ForceFieldEmitterBlock extends BaseEntityBlock implements SecurityD
     /*@Override
     protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
-        if (stack.getItem() instanceof LinkingToolItem) {
+        if (stack.getItem() instanceof LinkingToolItem || FieldRepairKitItem.isKit(stack)) {
             return net.minecraft.world.ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         }
         return super.useItemOn(stack, state, level, pos, player, hand, hit);
@@ -156,7 +158,8 @@ public class ForceFieldEmitterBlock extends BaseEntityBlock implements SecurityD
     /*@Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
             net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
-        if (player.getItemInHand(hand).getItem() instanceof LinkingToolItem) {
+        if (player.getItemInHand(hand).getItem() instanceof LinkingToolItem
+                || FieldRepairKitItem.isKit(player.getItemInHand(hand))) {
             return InteractionResult.PASS;
         }
     *///?}
@@ -166,6 +169,17 @@ public class ForceFieldEmitterBlock extends BaseEntityBlock implements SecurityD
         }
         FieldPayloadHandlers.openSettings(serverPlayer, emitter);
         return InteractionResult.SUCCESS;
+    }
+
+    /** A raider's projectile wears the emitter down. */
+    @Override
+    protected void onProjectileHit(Level level, BlockState state, BlockHitResult hit, Projectile projectile) {
+        super.onProjectileHit(level, state, hit, projectile);
+        if (level instanceof ServerLevel serverLevel
+                && level.getBlockEntity(hit.getBlockPos()) instanceof ForceFieldEmitterBlockEntity emitter
+                && emitter.wear().projectile(serverLevel, hit.getBlockPos(), emitter.installationNow(serverLevel), projectile)) {
+            emitter.setChanged();
+        }
     }
 
     // --- breaking -------------------------------------------------------------------------------

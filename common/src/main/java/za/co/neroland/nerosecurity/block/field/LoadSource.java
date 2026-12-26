@@ -7,5 +7,7 @@ public enum LoadSource {
     /** An arrow, trident, fireball or any other projectile ({@code fieldProjectileLoad}). */
     PROJECTILE,
     /** An explosion, once per explosion per emitter ({@code fieldExplosionLoadPerRadius} x radius). */
-    EXPLOSION
+    EXPLOSION,
+    /** Raiders pushing against the field: once a second, {@code fieldMeleeLoad} for each of them. */
+    RAIDER
 }

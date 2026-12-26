@@ -22,6 +22,7 @@ make a new one whenever you want a fresh copy.
 | Guarded cell | A villager behind a force field, three laser beams and a camera | Walk in: the field and the beams let players pass |
 | Security Door and Blast Door | Both doors in one free-standing wall | Use a door: it opens, then closes itself |
 | Keycards | A Keycard Programmer, a Secure Chest of cards and four cards on the wall | Take a blank from the chest and write it |
+| Turrets | A Bolt Turret, an Arc Turret and a Suppressor, linked and powered | Use one: you decide which creatures it shoots |
 | Force field vault | A closed box of force field around a block of diamond | Step through the field to the diamond |
 
 ![A villager behind a force field and laser beams, watched by a camera](https://raw.githubusercontent.com/Neroland/nerosecurity/main/art/demo/nerosecurity_demo_cell_inside.png)
@@ -29,6 +30,8 @@ make a new one whenever you want a fresh copy.
 ![The Security Door and the Blast Door](https://raw.githubusercontent.com/Neroland/nerosecurity/main/art/demo/nerosecurity_demo_doors.png)
 
 ![A closed force field box around a block of diamond](https://raw.githubusercontent.com/Neroland/nerosecurity/main/art/demo/nerosecurity_demo_vault.png)
+
+![The three turrets](https://raw.githubusercontent.com/Neroland/nerosecurity/main/art/demo/nerosecurity_demo_turrets.png)
 
 ![The Security Monitor listing sensors and recent events](https://raw.githubusercontent.com/Neroland/nerosecurity/main/art/demo/nerosecurity_demo_monitor_screen.png)
 

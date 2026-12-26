@@ -45,6 +45,7 @@ import za.co.neroland.nerosecurity.registry.NeroSecurityItems;
 import za.co.neroland.nerosecurity.registry.ProgrammerRegistrations;
 import za.co.neroland.nerosecurity.sensor.SensorEntityMode;
 import za.co.neroland.nerosecurity.sensor.SensorSettings;
+import za.co.neroland.nerosecurity.turret.TurretKind;
 
 // Places working devices for the demo world, on one installation that belongs to nobody: the tombstone owner, no
 // members, no bound cards, and the exhibit mark that keeps every actor out of its audit log. Devices are placed with
@@ -146,6 +147,11 @@ public final class ExhibitBuilder {
     public void field(BlockPos pos, Direction facing, FieldShape shape, int offset, int size) {
         GalleryCommands.placeEmitter(level, linker, pos, facing, new FieldSettings(shape, offset, size, size,
                 shape == FieldShape.BOX ? size : 1, PUBLIC, true), pos, null);
+    }
+
+    // A charged turret with its battery under it. Turrets shoot hostile mobs only; never a visitor or the villager.
+    public void turret(BlockPos pos, TurretKind kind) {
+        GalleryCommands.placeTurret(level, linker, pos, kind);
     }
 
     // The unnamed villager the beams and the camera watch.

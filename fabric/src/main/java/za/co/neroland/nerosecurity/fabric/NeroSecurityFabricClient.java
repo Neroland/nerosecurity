@@ -26,6 +26,7 @@ import za.co.neroland.nerosecurity.client.screen.alarm.AlarmScreen;
 import za.co.neroland.nerosecurity.client.screen.chest.SecureChestSettingsScreen;
 import za.co.neroland.nerosecurity.client.screen.door.SecurityDoorScreen;
 import za.co.neroland.nerosecurity.client.screen.field.FieldSettingsScreen;
+import za.co.neroland.nerosecurity.client.screen.turret.TurretScreen;
 import za.co.neroland.nerosecurity.client.screen.monitor.MonitorScreen;
 import za.co.neroland.nerosecurity.client.screen.sensor.SensorSettingsScreen;
 import za.co.neroland.nerosecurity.network.SecurityNetwork;
@@ -33,6 +34,7 @@ import za.co.neroland.nerosecurity.registry.AlarmRegistrations;
 import za.co.neroland.nerosecurity.registry.ChestRegistrations;
 import za.co.neroland.nerosecurity.registry.DoorRegistrations;
 import za.co.neroland.nerosecurity.registry.FieldRegistrations;
+import za.co.neroland.nerosecurity.registry.TurretRegistrations;
 import za.co.neroland.nerosecurity.registry.LaserRegistrations;
 import za.co.neroland.nerosecurity.registry.MonitorRegistrations;
 import za.co.neroland.nerosecurity.registry.NeroSecurityMenus;
@@ -57,6 +59,7 @@ public final class NeroSecurityFabricClient implements ClientModInitializer {
         menuScreen(AlarmRegistrations.ALARM_MENU.get(), AlarmScreen::new);
         menuScreen(MonitorRegistrations.MENU.get(), MonitorScreen::new);
         menuScreen(FieldRegistrations.FIELD_MENU.get(), FieldSettingsScreen::new);
+        menuScreen(TurretRegistrations.TURRET_MENU.get(), TurretScreen::new);
         //?} else {
         /*MenuScreens.register(NeroSecurityMenus.SECURITY_HUB.get(), SecurityHubScreen::new);
         MenuScreens.register(ProgrammerRegistrations.MENU.get(), KeycardProgrammerScreen::new);
@@ -66,6 +69,7 @@ public final class NeroSecurityFabricClient implements ClientModInitializer {
         MenuScreens.register(AlarmRegistrations.ALARM_MENU.get(), AlarmScreen::new);
         MenuScreens.register(MonitorRegistrations.MENU.get(), MonitorScreen::new);
         MenuScreens.register(FieldRegistrations.FIELD_MENU.get(), FieldSettingsScreen::new);
+        MenuScreens.register(TurretRegistrations.TURRET_MENU.get(), TurretScreen::new);
         *///?}
 
         ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
