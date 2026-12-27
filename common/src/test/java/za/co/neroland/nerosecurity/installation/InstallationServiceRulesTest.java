@@ -137,4 +137,16 @@ class InstallationServiceRulesTest {
         assertFalse(InstallationService.claimRefuses(true, true), "the claim allows this player");
         assertTrue(InstallationService.claimRefuses(true, false), "someone else's claim refuses the link");
     }
+
+    @Test
+    void onlyTurretsCountTowardsTheTurretLimit() {
+        List<Identifier> devices = List.of(id("bolt_turret"), id("suppressor"), id("security_camera"), id("alarm"));
+        assertFalse(InstallationService.turretsFull(devices, 3));
+        assertTrue(InstallationService.turretsFull(devices, 2));
+        assertTrue(InstallationService.turretsFull(List.of(), 0), "a limit of 0 allows none");
+    }
+
+    private static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath("nerosecurity", path);
+    }
 }

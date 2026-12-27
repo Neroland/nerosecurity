@@ -1,7 +1,7 @@
 # Block entity renderer budget
 
 NeroSecurity draws only what must move with block entity renderers (BERs): door panels while they
-animate, laser beam halves, camera bodies, chest lids, emitter cores, alarm beacons and status LEDs.
+animate, laser beam halves, camera bodies, chest lids, emitter cores, alarm beacons, turret heads and status LEDs.
 Everything else is a static JSON model, and force field blocks have no BER at all (their motion is a
 16-frame animated texture). This page holds the budget those renderers must meet and the measurements
 taken against it.
@@ -32,6 +32,7 @@ Computed worst case for case (b): about 50 × 208 (doors) + 100 × 64 (laser nod
 | Security camera | body, lens, LED, bloom | block, +0.25 | 48 | 72 | always |
 | Alarm | 2 blades, light column | block to +6 Y | 64 | 48 | active |
 | Force field emitter | 2 core cubes | block | 48 | 96 | always (still when idle) |
+| Turret | head (7 parts, Arc 8), light; shot lines while firing | block to the target while firing | 64 | about 400 | always (still when idle) |
 
 ## Rules every renderer follows
 
@@ -39,7 +40,8 @@ Computed worst case for case (b): about 50 × 208 (doors) + 100 × 64 (laser nod
   returns a blanket `true`.
 - `shouldRenderOffScreen` is never overridden.
 - `extractRenderState` reads only the block entity's synced fields. It never queries entities,
-  neighbouring block states or saved data.
+  neighbouring block states or saved data. One exception: a firing turret looks its target up by the synced entity id,
+  a single map read, so the shot ends where the target is drawn.
 - A renderer with nothing to show submits nothing and counts the call as culled.
 - Motion is driven by client time from a synced anchor, so it needs no per-tick packets. With
   `renderAnimationsEnabled = false`, every device draws a still frame.

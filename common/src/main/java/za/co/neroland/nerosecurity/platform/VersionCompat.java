@@ -58,4 +58,13 @@ public final class VersionCompat {
         /*return player.serverLevel();
         *///?}
     }
+
+    /** Whether players may hurt each other in this world (the server's PvP setting, a game rule since 1.21.11). */
+    public static boolean pvpAllowed(ServerLevel level) {
+        //? if >=1.21.11 {
+        return level.isPvpAllowed();
+        //?} else {
+        /*return level.getServer().isPvpAllowed();
+        *///?}
+    }
 }

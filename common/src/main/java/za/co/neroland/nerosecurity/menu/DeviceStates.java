@@ -15,6 +15,8 @@ import za.co.neroland.nerosecurity.block.door.AbstractSecurityDoorBlock;
 import za.co.neroland.nerosecurity.block.door.DoorRules;
 import za.co.neroland.nerosecurity.block.door.SecurityDoorBlockEntity;
 import za.co.neroland.nerosecurity.block.field.ForceFieldEmitterBlockEntity;
+import za.co.neroland.nerosecurity.block.turret.TurretBlockEntity;
+import za.co.neroland.nerosecurity.turret.TurretState;
 import za.co.neroland.nerosecurity.config.NeroSecurityConfig;
 import za.co.neroland.nerosecurity.field.FieldState;
 import za.co.neroland.nerosecurity.sensor.SensorHost;
@@ -44,7 +46,11 @@ public final class DeviceStates {
         /** An alarm that is going off right now. */
         ACTIVE,
         /** A force field emitter that collapsed under load and is cooling down. */
-        OVERLOADED;
+        OVERLOADED,
+        /** Worn out by raiders until someone repairs it. */
+        BROKEN,
+        /** A Bolt Turret without bolts. */
+        NO_BOLTS;
 
         /** {@code "device.nerosecurity.state.<lower_name>"}. */
         public String translationKey() {
@@ -77,7 +83,10 @@ public final class DeviceStates {
             return alarm(state.hasProperty(AlarmBlock.ACTIVE) && state.getValue(AlarmBlock.ACTIVE));
         }
         if (be instanceof ForceFieldEmitterBlockEntity emitter) {
-            return emitter(emitter.fieldState());
+            return emitter.wear().health().broken() ? DeviceState.BROKEN : emitter(emitter.fieldState());
+        }
+        if (be instanceof TurretBlockEntity turret) {
+            return turret(turret.turretState());
         }
         return be == null ? DeviceState.UNLOADED : DeviceState.OK;
     }
@@ -115,6 +124,17 @@ public final class DeviceStates {
             case BROWNOUT -> DeviceState.UNPOWERED;
             case OVERLOADED -> DeviceState.OVERLOADED;
             case IDLE -> DeviceState.IDLE;
+        };
+    }
+
+    /** A turret: watching and shooting are both fine. */
+    public static DeviceState turret(TurretState state) {
+        return switch (state) {
+            case OFF -> DeviceState.IDLE;
+            case BROKEN -> DeviceState.BROKEN;
+            case NO_POWER -> DeviceState.UNPOWERED;
+            case NO_BOLTS -> DeviceState.NO_BOLTS;
+            case WATCHING, ENGAGING -> DeviceState.OK;
         };
     }
 }

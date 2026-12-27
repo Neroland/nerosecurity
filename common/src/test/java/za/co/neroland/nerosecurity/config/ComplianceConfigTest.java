@@ -30,7 +30,8 @@ class ComplianceConfigTest {
             "auditLog.enabled", "auditLogEnabled",
             "forceFields.enabled", "forceFieldsEnabled",
             "lockdown.enabled", "lockdownEnabled",
-            "pushNotifications.enabled", "pushNotificationsEnabled");
+            "pushNotifications.enabled", "pushNotificationsEnabled",
+            "turrets.enabled", "turretsEnabled");
 
     private static ConfigValue<?> key(String name) {
         ConfigValue<?> value = NeroSecurityConfig.SCHEMA.value(name);
@@ -89,7 +90,7 @@ class ComplianceConfigTest {
         });
         assertTrue(NeroSecurityConfig.isCamerasEnabled() && NeroSecurityConfig.isAuditLogEnabled()
                 && NeroSecurityConfig.isForceFieldsEnabled() && NeroSecurityConfig.isLockdownEnabled()
-                && NeroSecurityConfig.isPushNotificationsEnabled(), "accessors read the defaults");
+                && NeroSecurityConfig.isPushNotificationsEnabled() && NeroSecurityConfig.isTurretsEnabled(), "accessors read the defaults");
         assertFalse(CameraRules.armed(true, false, 1_000_000L, 0), "cameras off: no camera senses anything");
     }
 }

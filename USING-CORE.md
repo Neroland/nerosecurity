@@ -2,8 +2,8 @@
 
 Every Neroland Core surface this mod actually consumes, checked against the `za.co.neroland.nerolandcore`
 imports in `common/src` and the three loader source trees. NeroSecurity compiles against
-**Neroland Core 1.27.0** and floors every loader manifest at that compiled version
-(`[1.27.0,2.0)` on NeoForge/Forge, `>=1.27.0 <2.0.0` on Fabric), so an older Core is refused by
+**Neroland Core 1.39.0** and floors every loader manifest at that compiled version
+(`[1.39.0,2.0)` on NeoForge/Forge, `>=1.39.0 <2.0.0` on Fabric), so an older Core is refused by
 the loader with a clear message instead of failing later with a missing-method error.
 
 ## Getting Core at build time
@@ -28,6 +28,9 @@ once in `gradle.properties` (`nerolandcore_version`). `stonecutter.gradle.kts` r
 | `registry` | `RegistrationProvider` (+ `RegistryEntry`), `BlockCodecs` | Registering blocks, items, block entities, menus, data components and NeroSecurity's own creative tab; block codecs |
 | `machine` | `AbstractMachineBlockEntity` | Energy buffer and ticking for doors, laser nodes, cameras and emitters |
 | `energy` | `NeroEnergyStorage` | The energy buffer type and the insert-only views handed to other mods |
+| `repair` | `FieldRepairable`, `FieldRepairKitItem` | Repairing worn turrets and force field emitters |
+| `entity` | `EntityTags` | `neroland:raiders`: who wears turrets and field emitters down |
+| `upgrade` | `UpgradeModules`, `UpgradeType` | Range, Speed and Efficiency Modules in device slots |
 | `sideconfig` | `SideConfig`, `SideConfigComponent`, `Channel`, `ChannelConfig`, `RelativeFace`, `SideGating`, `SideMode`, `SidePreset` | Fixed insert-only energy routing on every powered device |
 | `platform` | `NeoForgeEnergyLookup`, `ForgeEnergyLookup`, `FabricEnergyLookup` | Exposing device energy through Core's shared capability on each loader |
 | `data` | `PlayerDataErasure`, `PlayerDataEraser`, `SavedDataRecovery` | Erasure fan-out; corruption-safe loading and backups of every store |

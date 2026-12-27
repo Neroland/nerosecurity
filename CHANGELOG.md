@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-27
+
+### Added
+
+- Three turrets that link to a Security Hub like any other device:
+  - **Bolt Turret**: shoots one target at a time with Turret Bolts, which a hopper can feed in.
+  - **Arc Turret**: short range and energy only; its arc hits up to four targets at once.
+  - **Suppressor**: does no damage; slows up to three targets and outlines them through walls.
+- Turrets shoot hostile mobs they can see. They never shoot pets, villagers, golems or livestock, nor the Nerans,
+  companions and guards of the other Nero mods. On a turret's screen you can set each kind of creature nearby to always
+  or never.
+- Turrets take Range, Speed, Efficiency and Strength Modules, four in total.
+- Raiders wear down turrets and force field emitters they stand next to or shoot at, and add load to force fields. A
+  worn-out device stops working but keeps everything inside; a Field Repair Kit repairs it. Servers can switch this off
+  with `raidersWearDevices`.
+- Alarms can react to a turret that starts shooting (off by default) and to a device broken by raiders (on by default).
+- The NeroLink app data has turret counts and states, and owners get a notification when raiders break a device.
+- Server settings: `turretsEnabled`, `turretsTargetPlayers` (off by default; even when on, only intruders during a
+  lockdown and only where PvP is on), `turretRange`, `turretMaxRange`, `maxTurretsPerInstallation`,
+  `turretScansPerTick`, `turretDamageMultiplier` and `raidersWearDevices`.
+- Turrets in `/nerosecurity gallery` and in the demo world exhibit.
+
+### Changed
+
+- A force field emitter's screen shows its condition.
+- Requires Neroland Core 1.39.0.
+- Builds against NeroEconomy 0.15.0, NeroFactions 0.15.0, NeroColonies 1.10.0 and Nerospace 2.24.0.
+- Updated the Neroland build plugins to 0.6.3 and NeoForge to its latest build.
+
+### Fixed
+
+- Crash reports no longer blame NeroSecurity for a mixin of another mod that failed earlier in the same session.
+
 ## [0.17.0] - 2026-12-24
 
 ### Added

@@ -17,6 +17,7 @@ import za.co.neroland.nerosecurity.client.screen.alarm.ClientAlarmState;
 import za.co.neroland.nerosecurity.client.screen.chest.ClientChestState;
 import za.co.neroland.nerosecurity.client.screen.door.ClientDoorState;
 import za.co.neroland.nerosecurity.client.screen.field.ClientFieldState;
+import za.co.neroland.nerosecurity.client.screen.turret.ClientTurretState;
 import za.co.neroland.nerosecurity.client.screen.monitor.ClientMonitorState;
 import za.co.neroland.nerosecurity.client.screen.sensor.ClientSensorState;
 import za.co.neroland.nerosecurity.feedback.FeedbackPayloads;
@@ -27,6 +28,7 @@ import za.co.neroland.nerosecurity.menu.alarm.AlarmPayloads;
 import za.co.neroland.nerosecurity.menu.chest.ChestPayloads;
 import za.co.neroland.nerosecurity.menu.door.DoorPayloads;
 import za.co.neroland.nerosecurity.menu.field.FieldPayloads;
+import za.co.neroland.nerosecurity.menu.turret.TurretPayloads;
 import za.co.neroland.nerosecurity.menu.monitor.MonitorPayloads;
 import za.co.neroland.nerosecurity.menu.sensor.SensorPayloads;
 import za.co.neroland.nerosecurity.platform.Services;
@@ -132,6 +134,7 @@ public final class SecurityNetwork {
         MonitorPayloads.declare();
         // Force fields: the force field settings screen, plus the local player's own field passability.
         FieldPayloads.declare();
+        TurretPayloads.declare();
         // Privacy and feedback: the hub's Privacy tab (bound to the open hub menu) and per-player device feedback.
         PrivacyPayloads.declare();
         FeedbackPayloads.declare();
@@ -152,6 +155,7 @@ public final class SecurityNetwork {
         ClientAlarmState.clear();
         ClientMonitorState.clear();
         ClientFieldState.clear();
+        ClientTurretState.clear();
         ClientFieldPassability.clear();
     }
 }

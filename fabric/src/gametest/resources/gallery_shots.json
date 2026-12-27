@@ -142,6 +142,49 @@
         201,
         -48
       ]
+    },
+    {
+      "slug": "turrets",
+      "commands": [],
+      "camera": [
+        -10.5,
+        201.2,
+        -15.0
+      ],
+      "yaw": 180.0,
+      "pitch": 20.0
+    },
+    {
+      "slug": "turrets_engaging",
+      "commands": [
+        "summon minecraft:husk -5.6 201 -18.9 {NoAI:1b,PersistenceRequired:1b,Rotation:[90f,0f],Health:1000f,attributes:[{id:\"minecraft:max_health\",base:1000}],Tags:[\"shot\"]}",
+        "summon minecraft:pillager -4.4 201 -19.6 {NoAI:1b,PersistenceRequired:1b,Rotation:[90f,0f],Health:1000f,attributes:[{id:\"minecraft:max_health\",base:1000}],Tags:[\"shot\"]}",
+        "summon minecraft:creeper -4.0 201 -18.2 {NoAI:1b,PersistenceRequired:1b,Rotation:[90f,0f],Health:1000f,attributes:[{id:\"minecraft:max_health\",base:1000}],Tags:[\"shot\"]}"
+      ],
+      "camera": [
+        -5.8,
+        201.3,
+        -14.4
+      ],
+      "yaw": 155.0,
+      "pitch": 16.0,
+      "settleTicks": 40
+    },
+    {
+      "slug": "turret_screen",
+      "commands": [],
+      "camera": [
+        -8.5,
+        201.0,
+        -16.5
+      ],
+      "yaw": 180.0,
+      "pitch": 28.0,
+      "open": [
+        -9,
+        201,
+        -19
+      ]
     }
   ]
 }

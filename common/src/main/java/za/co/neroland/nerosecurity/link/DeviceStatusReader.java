@@ -15,6 +15,8 @@ import za.co.neroland.nerosecurity.block.camera.SecurityCameraBlockEntity;
 import za.co.neroland.nerosecurity.block.chest.SecureChestBlockEntity;
 import za.co.neroland.nerosecurity.block.door.SecurityDoorBlockEntity;
 import za.co.neroland.nerosecurity.block.field.ForceFieldEmitterBlockEntity;
+import za.co.neroland.nerosecurity.block.turret.TurretBlockEntity;
+import za.co.neroland.nerosecurity.turret.TurretState;
 import za.co.neroland.nerosecurity.block.laser.LaserGridNodeBlockEntity;
 import za.co.neroland.nerosecurity.config.NeroSecurityConfig;
 import za.co.neroland.nerosecurity.installation.DevicePos;
@@ -91,7 +93,7 @@ final class DeviceStatusReader implements DeviceStatusSource {
         }
         if (be instanceof ForceFieldEmitterBlockEntity emitter) {
             boolean powered = emitter.energyAmount() > 0;
-            String state = switch (emitter.fieldState()) {
+            String state = emitter.wear().health().broken() ? "broken" : switch (emitter.fieldState()) {
                 case PROJECTING -> "projecting";
                 case OVERLOADED -> "cooldown";
                 case BROWNOUT -> "collapsed";
@@ -99,6 +101,21 @@ final class DeviceStatusReader implements DeviceStatusSource {
             };
             return Status.of(powered, state);
         }
+        if (be instanceof TurretBlockEntity turret) {
+            return Status.of(turret.energyAmount() > 0, turret(turret.turretState()));
+        }
         return Status.of(null, null);
+    }
+
+    /** The state word of a turret. */
+    static String turret(TurretState state) {
+        return switch (state) {
+            case OFF -> "off";
+            case BROKEN -> "broken";
+            case NO_POWER -> "unpowered";
+            case NO_BOLTS -> "no_bolts";
+            case WATCHING -> "watching";
+            case ENGAGING -> "engaging";
+        };
     }
 }

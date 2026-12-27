@@ -1,0 +1,6 @@
+{
+  "parent": "nerosecurity:block/bolt_turret",
+  "textures": {
+    "ring": "nerosecurity:block/turret_ring_active"
+  }
+}

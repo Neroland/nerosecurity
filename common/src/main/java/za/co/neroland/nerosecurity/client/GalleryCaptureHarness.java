@@ -357,6 +357,7 @@ public final class GalleryCaptureHarness {
         shots.add(shot(o, "hero", 13, 8.5, 2, -1, 2, -19));                    // the whole exhibit, 3/4 from the south-east
         shots.add(shot(o, "hub", 3.5, 3.6, -7, 0, 2.6, -13));                  // hub on the plinth, programmer and monitor
         shots.add(shot(o, "doors", 0, 3.2, -11, 0, 2, -22));                  // closed, blast (locked) and lever-held open
+        shots.add(shot(o, "turrets", -4, 2.6, -13, -4, 1.4, -19));             // the three turrets before the doors
         shots.add(shot(o, "door_open", 3, 2.6, -17, 6.5, 2, -22));            // the open door and its lever
         shots.add(shot(o, "laser_corridor", 9, 2.6, -24, 9, 2, -33));          // down the corridor to the camera
         shots.add(shot(o, "laser_grid", 7, 2, -25, 9.5, 2, -29));             // low 3/4 so all three beams read

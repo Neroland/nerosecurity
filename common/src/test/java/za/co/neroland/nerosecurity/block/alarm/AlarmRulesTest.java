@@ -26,12 +26,13 @@ class AlarmRulesTest {
     private static final long COOLDOWN = 10 * MIN;
 
     @Test
-    void defaultsListenToEverythingAndNeverLockDown() {
+    void defaultsListenToEverythingButTurretsShootingAndNeverLockDown() {
         assertEquals(EnumSet.of(SecurityEventType.LASER_TRIPPED, SecurityEventType.MOTION_DETECTED,
                 SecurityEventType.DOOR_FORCED, SecurityEventType.CHEST_FORCED, SecurityEventType.DEVICE_FORCED,
                 SecurityEventType.FIELD_OVERLOADED, SecurityEventType.FIELD_BREACH_ATTEMPT,
                 SecurityEventType.DOOR_DENIED, SecurityEventType.CHEST_DENIED, SecurityEventType.KEYCARD_REJECTED,
-                SecurityEventType.POWER_LOST), AlarmRules.defaultSubscribed());
+                SecurityEventType.POWER_LOST, SecurityEventType.DEVICE_WORN_OUT), AlarmRules.defaultSubscribed());
+        assertTrue(AlarmRules.isSubscribable(SecurityEventType.TURRET_ENGAGED), "but it can be switched on");
         assertEquals(EnumSet.of(AlarmResponse.REDSTONE, AlarmResponse.SOUND, AlarmResponse.HIGHLIGHT,
                 AlarmResponse.CHAT), AlarmRules.defaultResponses());
         assertFalse(AlarmRules.attemptsLockdown(AlarmRules.defaultResponses()), "lockdown is opt-in");

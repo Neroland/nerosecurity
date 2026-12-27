@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:enderman",
+    "minecraft:zombified_piglin",
+    {
+      "id": "nerocreatures:crystal_golem",
+      "required": false
+    }
+  ]
+}

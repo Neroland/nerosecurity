@@ -61,9 +61,9 @@ public enum Status {
         }
         return switch (state) {
             case OK -> OK;
-            case UNPOWERED, UNPAIRED, ACTIVE -> WARN;
+            case UNPOWERED, UNPAIRED, ACTIVE, NO_BOLTS -> WARN;
             case IDLE, UNLOADED -> OFF;
-            case SEALED, OVERLOADED -> BAD;
+            case SEALED, OVERLOADED, BROKEN -> BAD;
         };
     }
 }

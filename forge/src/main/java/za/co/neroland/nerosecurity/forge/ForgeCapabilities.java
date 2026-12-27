@@ -30,6 +30,8 @@ import za.co.neroland.nerosecurity.block.chest.SecureChestBlockEntity;
 import za.co.neroland.nerosecurity.block.door.SecurityDoorBlockEntity;
 import za.co.neroland.nerosecurity.block.field.ForceFieldEmitterBlockEntity;
 import za.co.neroland.nerosecurity.block.laser.LaserEnergyAccess;
+import za.co.neroland.nerosecurity.block.turret.TurretBlockEntity;
+import za.co.neroland.nerosecurity.energy.TurretEnergyAccess;
 import za.co.neroland.nerosecurity.block.laser.LaserGridNodeBlockEntity;
 import za.co.neroland.nerosecurity.energy.DoorEnergyAccess;
 import za.co.neroland.nerosecurity.energy.FieldEnergyAccess;
@@ -56,6 +58,10 @@ public final class ForgeCapabilities {
             Identifier.fromNamespaceAndPath(NeroSecurityCommon.MOD_ID, "camera_energy");
     private static final Identifier FIELD_ENERGY =
             Identifier.fromNamespaceAndPath(NeroSecurityCommon.MOD_ID, "field_energy");
+    private static final Identifier TURRET_ENERGY =
+            Identifier.fromNamespaceAndPath(NeroSecurityCommon.MOD_ID, "turret_energy");
+    private static final Identifier TURRET_BOLTS =
+            Identifier.fromNamespaceAndPath(NeroSecurityCommon.MOD_ID, "turret_bolts");
     private static final Identifier CHEST_ITEMS =
             Identifier.fromNamespaceAndPath(NeroSecurityCommon.MOD_ID, "secure_chest_items");
 
@@ -94,6 +100,13 @@ public final class ForgeCapabilities {
                     new EnergyProvider<>(emitter, FieldEnergyAccess::of);
             event.addCapability(FIELD_ENERGY, provider);
             event.addListener(provider::invalidate);
+        } else if (event.getObject() instanceof TurretBlockEntity turret) {
+            EnergyProvider<TurretBlockEntity> provider = new EnergyProvider<>(turret, TurretEnergyAccess::of);
+            event.addCapability(TURRET_ENERGY, provider);
+            event.addListener(provider::invalidate);
+            BoltProvider bolts = new BoltProvider(turret);
+            event.addCapability(TURRET_BOLTS, bolts);
+            event.addListener(bolts::invalidate);
         } else if (event.getObject() instanceof SecureChestBlockEntity chest) {
             ChestProvider provider = new ChestProvider(chest);
             event.addCapability(CHEST_ITEMS, provider);
@@ -137,6 +150,31 @@ public final class ForgeCapabilities {
         public long extract(long maxAmount, boolean simulate) {
             NeroEnergyStorage view = current();
             return view == null ? 0L : view.extract(maxAmount, simulate);
+        }
+    }
+
+    /** Bolts into a turret, from any side (an unsided query is treated as UP); nothing comes out. */
+    private static final class BoltProvider implements ICapabilityProvider {
+
+        private final TurretBlockEntity turret;
+        private final EnumMap<Direction, LazyOptional<net.minecraftforge.items.IItemHandler>> sided =
+                new EnumMap<>(Direction.class);
+
+        BoltProvider(TurretBlockEntity turret) {
+            this.turret = turret;
+        }
+
+        @Override
+        public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
+            if (cap != net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER) {
+                return LazyOptional.empty();
+            }
+            return this.sided.computeIfAbsent(side == null ? Direction.UP : side, d -> LazyOptional.of(
+                    () -> new net.minecraftforge.items.wrapper.SidedInvWrapper(this.turret, d))).cast();
+        }
+
+        void invalidate() {
+            this.sided.values().forEach(LazyOptional::invalidate);
         }
     }
 

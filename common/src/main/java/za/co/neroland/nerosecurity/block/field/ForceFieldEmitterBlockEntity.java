@@ -21,6 +21,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -30,16 +31,19 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
 
 import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerolandcore.machine.AbstractMachineBlockEntity;
+import za.co.neroland.nerolandcore.repair.FieldRepairable;
 import za.co.neroland.nerolandcore.sideconfig.SideConfigComponent;
 import za.co.neroland.nerolandcore.upgrade.UpgradeType;
 
 import za.co.neroland.nerosecurity.access.AccessAction;
 import za.co.neroland.nerosecurity.access.AccessDecision;
 import za.co.neroland.nerosecurity.access.AccessResolver;
+import za.co.neroland.nerosecurity.block.DeviceWear;
 import za.co.neroland.nerosecurity.config.NeroSecurityConfig;
 import za.co.neroland.nerosecurity.energy.InputOnlyEnergy;
 import za.co.neroland.nerosecurity.event.SecurityEvent;
@@ -58,6 +62,7 @@ import za.co.neroland.nerosecurity.installation.SecurityInstallations;
 import za.co.neroland.nerosecurity.menu.field.FieldMenu;
 import za.co.neroland.nerosecurity.notice.RecordingNotice;
 import za.co.neroland.nerosecurity.sound.SecuritySounds;
+import za.co.neroland.nerosecurity.turret.DeviceHealth;
 import za.co.neroland.nerosecurity.upgrade.SecurityModule;
 import za.co.neroland.nerosecurity.upgrade.SecurityModuleSlots;
 
@@ -87,7 +92,10 @@ import za.co.neroland.nerosecurity.upgrade.SecurityModuleSlots;
  * ({@link RenderSync}).
  */
 public class ForceFieldEmitterBlockEntity extends AbstractMachineBlockEntity
-        implements FieldPassability.Emitter, MenuProvider {
+        implements FieldPassability.Emitter, FieldRepairable, MenuProvider {
+
+    /** Health of an emitter; raiders wear it down ({@link DeviceWear}). */
+    public static final int MAX_HEALTH = 200;
 
     public static final int MODULE_SLOTS = 4;
     public static final int MAX_TRANSFER = 4000;
@@ -116,6 +124,7 @@ public class ForceFieldEmitterBlockEntity extends AbstractMachineBlockEntity
     private FieldSettings settings = FieldSettings.DEFAULT;
     private final SecurityModuleSlots modules = new SecurityModuleSlots(MODULE_SLOTS,
             EnumSet.of(SecurityModule.STRENGTH), EnumSet.of(UpgradeType.RANGE), this::onModulesChanged);
+    private final DeviceWear wear = new DeviceWear(MAX_HEALTH);
     private FieldState fieldState = FieldState.IDLE;
     private double load;
     private long cooldownUntil;
@@ -423,7 +432,7 @@ public class ForceFieldEmitterBlockEntity extends AbstractMachineBlockEntity
      * the block's).
      *
      * @param actor       the attacker or shooter, null for an explosion or an unknown shooter
-     * @param radius      the explosion radius (explosions only)
+     * @param radius      the explosion radius (explosions), or how many raiders push (raiders)
      * @param explosionId identity of the explosion (explosions only): one explosion loads an emitter once
      */
     public void absorb(LoadSource source, @Nullable UUID actor, double radius, int explosionId) {
@@ -449,6 +458,7 @@ public class ForceFieldEmitterBlockEntity extends AbstractMachineBlockEntity
             case MELEE -> NeroSecurityConfig.fieldMeleeLoad();
             case PROJECTILE -> NeroSecurityConfig.fieldProjectileLoad();
             case EXPLOSION -> NeroSecurityConfig.fieldExplosionLoadPerRadius() * Math.max(0.0D, radius);
+            case RAIDER -> NeroSecurityConfig.fieldMeleeLoad() * Math.max(0.0D, radius); // radius = how many raiders
         };
         if (!(added > 0.0D) || Double.isInfinite(added)) {
             return;
@@ -495,11 +505,24 @@ public class ForceFieldEmitterBlockEntity extends AbstractMachineBlockEntity
             applyLockdownBoost(serverLevel, boost);
         }
 
+        // 1b. Raiders wear the emitter down, and the field while it is up.
+        if (wear.tick(serverLevel, pos, linked)) {
+            setChanged();
+        }
+        if (fieldState == FieldState.PROJECTING && linked != null && DeviceWear.due(now, pos)
+                && NeroSecurityConfig.isRaidersWearDevices()) {
+            int pushing = raidersAtField(serverLevel);
+            if (pushing > 0) {
+                absorb(LoadSource.RAIDER, null, pushing, 0);
+            }
+        }
+
         // 2. The state machine.
         FieldState before = fieldState;
         int draw = drawPerTick();
         FieldStateMachine.Inputs inputs = new FieldStateMachine.Inputs(linked != null,
-                NeroSecurityConfig.isForceFieldsEnabled(), settings.enabled(), settingsValid(), energy.getAmount(), draw,
+                NeroSecurityConfig.isForceFieldsEnabled(), settings.enabled() && !wear.health().broken(), settingsValid(),
+                energy.getAmount(), draw,
                 FieldPower.restartThreshold(draw, NeroSecurityConfig.fieldRestartTicks()), load, loadCapacity(),
                 NeroSecurityConfig.isForceFieldBreachable(), cooldownUntil, now, brownoutTicks,
                 NeroSecurityConfig.fieldBrownoutGraceTicks(), NeroSecurityConfig.forceFieldOverloadSeconds() * 20,
@@ -566,6 +589,50 @@ public class ForceFieldEmitterBlockEntity extends AbstractMachineBlockEntity
             BlockState current = getBlockState();
             level.sendBlockUpdated(pos, current, current, Block.UPDATE_CLIENTS);
         }
+    }
+
+    /** Raiders touching a field block of this emitter, at most {@link DeviceHealth#MAX_RAIDERS}. */
+    private int raidersAtField(ServerLevel level) {
+        if (projected.isEmpty()) {
+            return 0;
+        }
+        int minX = Integer.MAX_VALUE;
+        int minY = Integer.MAX_VALUE;
+        int minZ = Integer.MAX_VALUE;
+        int maxX = Integer.MIN_VALUE;
+        int maxY = Integer.MIN_VALUE;
+        int maxZ = Integer.MIN_VALUE;
+        for (BlockPos at : projected) {
+            minX = Math.min(minX, at.getX());
+            minY = Math.min(minY, at.getY());
+            minZ = Math.min(minZ, at.getZ());
+            maxX = Math.max(maxX, at.getX());
+            maxY = Math.max(maxY, at.getY());
+            maxZ = Math.max(maxZ, at.getZ());
+        }
+        int pushing = 0;
+        for (Entity raider : DeviceWear.raiders(level,
+                new AABB(minX - 1.0D, minY - 1.0D, minZ - 1.0D, maxX + 2.0D, maxY + 2.0D, maxZ + 2.0D))) {
+            AABB reach = raider.getBoundingBox().inflate(0.5D);
+            if (BlockPos.betweenClosedStream(reach).anyMatch(projected::contains) && ++pushing >= DeviceHealth.MAX_RAIDERS) {
+                break;
+            }
+        }
+        return pushing;
+    }
+
+    /** Raiders wear an emitter down; at 0 it stops projecting until it is repaired. */
+    public DeviceWear wear() {
+        return wear;
+    }
+
+    @Override
+    public Result fieldRepair(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
+        Result result = wear.repair(level, pos, installationNow(level));
+        if (result == Result.REPAIRED) {
+            setChanged();
+        }
+        return result;
     }
 
     /**
@@ -725,6 +792,7 @@ public class ForceFieldEmitterBlockEntity extends AbstractMachineBlockEntity
     *///?}
         settings.save(output.child(KEY_SETTINGS));
         modules.save(output.child(KEY_MODULES));
+        wear.save(output);
         output.putString(KEY_STATE, fieldState.jsonName());
         output.putDouble(KEY_LOAD, load);
         output.putBoolean(KEY_LOAD_BOOSTED, lockdownBoost);
@@ -747,6 +815,7 @@ public class ForceFieldEmitterBlockEntity extends AbstractMachineBlockEntity
         }
         this.settings = FieldSettings.load(input.childOrEmpty(KEY_SETTINGS));
         modules.load(input.childOrEmpty(KEY_MODULES));
+        wear.load(input);
         this.fieldState = FieldState.byName(input.getStringOr(KEY_STATE, FieldState.IDLE.jsonName()));
         double readLoad = input.getDoubleOr(KEY_LOAD, 0.0D);
         this.load = Double.isFinite(readLoad) ? Math.max(0.0D, Math.min(1.0E9D, readLoad)) : 0.0D;

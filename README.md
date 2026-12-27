@@ -2,8 +2,7 @@
 
 > Part of the Neroland sci-fi Minecraft mod ecosystem, built on **Neroland Core**.
 
-**Status:** `0.5.0-beta.1`, the first build with gameplay. Beta: some textures are still generated
-placeholders. Player documentation is in the [wiki](wiki/Home.md).
+**Status:** see [CHANGELOG.md](CHANGELOG.md) for the current version. Player documentation is in the [wiki](wiki/Home.md).
 
 NeroSecurity protects bases. A **Security Hub** controls an **installation**: its owners, its members
 and their levels, the devices linked to it, and its lockdown state. Every device asks one server-side
@@ -46,6 +45,10 @@ force fields overload, and an owner is never locked out.
 - **Force Field Emitter.** Projects a wall or shell of field blocks that permitted players walk through
   and everything else cannot. Draws power by size and strength; overloads under sustained attack and
   restarts after a cooldown. A raid-server preset is documented. See [Force Fields](wiki/Force-Fields.md).
+- **Bolt Turret, Arc Turret and Suppressor.** Shoot hostile mobs they can see, never pets, villagers or livestock; per-kind
+  rules; Range, Speed, Efficiency and Strength Modules. Players are never shot unless the server allows it, and then only
+  intruders during a lockdown. Raiders wear turrets and emitters down; a Field Repair Kit restores them. See
+  [Turrets](wiki/Turrets.md).
 - **NeroLink companion app module.** Read-only sections for your own installations (no coordinates, no
   player ids), coalesced phone notifications whose text is a fixed phrase plus the installation name,
   stored alerts, `/nerosecurity alerts` and a counts-only login line. Owners can acknowledge alerts and
@@ -61,7 +64,7 @@ force fields overload, and an owner is never locked out.
 ## Requirements
 
 - **Minecraft 1.20.x.** Fabric supports Minecraft 1.20 through 1.20.6. Forge supports 1.20 through 1.20.4 and 1.20.6. NeoForge supports 1.20.2 through 1.20.6, with the Forge jar for legacy NeoForge 1.20.1.
-  Use Neroland Core 1.37.3 or newer (below 2.0) for the same Minecraft version and loader.
+  Use Neroland Core 1.39.0 or newer (below 2.0) for the same Minecraft version and loader.
 - **Minecraft** 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.7–1.21.8, 1.21.9–1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3 or 26.4 on
   **NeoForge**, **MinecraftForge** or **Fabric**.
 - **Java 17** through Minecraft 1.20.4, **Java 21** from Minecraft 1.20.5 through 1.21.x, and **Java 25** for 26.x.

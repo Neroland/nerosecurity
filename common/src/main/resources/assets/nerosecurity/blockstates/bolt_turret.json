@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "active=false,facing=north": {
+      "model": "nerosecurity:block/bolt_turret"
+    },
+    "active=false,facing=east": {
+      "model": "nerosecurity:block/bolt_turret",
+      "y": 90
+    },
+    "active=false,facing=south": {
+      "model": "nerosecurity:block/bolt_turret",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "nerosecurity:block/bolt_turret",
+      "y": 270
+    },
+    "active=false,facing=up": {
+      "model": "nerosecurity:block/bolt_turret",
+      "x": 270
+    },
+    "active=false,facing=down": {
+      "model": "nerosecurity:block/bolt_turret",
+      "x": 90
+    },
+    "active=true,facing=north": {
+      "model": "nerosecurity:block/bolt_turret_active"
+    },
+    "active=true,facing=east": {
+      "model": "nerosecurity:block/bolt_turret_active",
+      "y": 90
+    },
+    "active=true,facing=south": {
+      "model": "nerosecurity:block/bolt_turret_active",
+      "y": 180
+    },
+    "active=true,facing=west": {
+      "model": "nerosecurity:block/bolt_turret_active",
+      "y": 270
+    },
+    "active=true,facing=up": {
+      "model": "nerosecurity:block/bolt_turret_active",
+      "x": 270
+    },
+    "active=true,facing=down": {
+      "model": "nerosecurity:block/bolt_turret_active",
+      "x": 90
+    }
+  }
+}

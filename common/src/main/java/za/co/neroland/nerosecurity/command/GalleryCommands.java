@@ -50,6 +50,8 @@ import za.co.neroland.nerosecurity.block.SecurityHubBlock;
 import za.co.neroland.nerosecurity.block.alarm.AlarmBlockEntity;
 import za.co.neroland.nerosecurity.block.alarm.AlarmResponse;
 import za.co.neroland.nerosecurity.block.alarm.AlarmRules;
+import za.co.neroland.nerosecurity.block.turret.TurretBlock;
+import za.co.neroland.nerosecurity.block.turret.TurretBlockEntity;
 import za.co.neroland.nerosecurity.config.NeroSecurityConfig;
 import za.co.neroland.nerosecurity.block.camera.SecurityCameraBlock;
 import za.co.neroland.nerosecurity.block.camera.SecurityCameraBlockEntity;
@@ -92,9 +94,11 @@ import za.co.neroland.nerosecurity.registry.MonitorRegistrations;
 import za.co.neroland.nerosecurity.registry.NeroSecurityBlocks;
 import za.co.neroland.nerosecurity.registry.NeroSecurityItems;
 import za.co.neroland.nerosecurity.registry.ProgrammerRegistrations;
+import za.co.neroland.nerosecurity.registry.TurretRegistrations;
 import za.co.neroland.nerosecurity.sensor.SensorEntityMode;
 import za.co.neroland.nerosecurity.sensor.SensorSettings;
 import za.co.neroland.nerosecurity.telemetry.NeroSecurityTelemetry;
+import za.co.neroland.nerosecurity.turret.TurretKind;
 
 /**
  * The creative showcase: {@code /nerosecurity gallery} builds a lit, symmetric exhibit of every NeroSecurity
@@ -105,7 +109,7 @@ import za.co.neroland.nerosecurity.telemetry.NeroSecurityTelemetry;
  * {@value GalleryLayout#INSTALLATION_NAME}, with every other block linked to it: the keycard programmer (an
  * encryption module fitted) and the monitor flanking the hub, the secure chest in front, an alarm on a post
  * behind it lit in its active state, a door wall with a closed security door, an OFFICER keycard-only blast
- * door and a security door held open by a lever, a camera over the plaza, a west pavilion with a force-field
+ * door and a security door held open by a lever, the three turrets on watch between them, a camera over the plaza, a west pavilion with a force-field
  * wall and a floating force-field box, an east pavilion with three armed laser beams and a camera at the end
  * of the corridor, a keycard rack (a card of every level, an encrypted card and a blank) and an item rack
  * (the linking tool and the five modules). Powered devices stand on, or in front of, hidden Neroland Core
@@ -303,6 +307,17 @@ public final class GalleryCommands {
 
         placeCamera(level, linker, GalleryLayout.PLAZA_CAMERA.at(origin), Direction.SOUTH,
                 "Security Camera — armed; watching the plaza, recording nobody");
+
+        // 5b. The turrets between the doors. They watch, and would shoot a hostile mob that walks up.
+        for (TurretKind kind : TurretKind.values()) {
+            BlockPos turretPos = GalleryLayout.TURRETS.get(kind.ordinal()).at(origin);
+            placeTurret(level, linker, turretPos, kind);
+            label(level, turretPos.above(2), switch (kind) {
+                case BOLT -> "Bolt Turret";
+                case ARC -> "Arc Turret";
+                case SUPPRESSOR -> "Suppressor";
+            });
+        }
 
         // 6. West pavilion: the force-field wall and the floating force-field box.
         placeEmitter(level, linker, GalleryLayout.FIELD_WALL_EMITTER.at(origin), GalleryLayout.FIELD_WALL_FACING,
@@ -801,6 +816,22 @@ public final class GalleryCommands {
         }
         if (text != null) {
             label(level, labelPos, text);
+        }
+    }
+
+    /** A turret standing on its battery, charged, with bolts if it uses them and a Range Module in its first module slot. */
+    static void placeTurret(ServerLevel level, Consumer<BlockPos> linker, BlockPos pos, TurretKind kind) {
+        level.setBlockAndUpdate(pos, TurretRegistrations.block(kind).defaultBlockState()
+                .setValue(TurretBlock.FACING, Direction.UP));
+        powerBelow(level, pos);
+        linker.accept(pos);
+        chargeMachine(level, pos);
+        if (level.getBlockEntity(pos) instanceof TurretBlockEntity turret) {
+            if (kind.usesBolts()) {
+                turret.setItem(0, new ItemStack(TurretRegistrations.TURRET_BOLT.get(), 64));
+            }
+            turret.modules().setStack(0,
+                    new ItemStack(za.co.neroland.nerolandcore.registry.ModItems.RANGE_MODULE.get()));
         }
     }
 

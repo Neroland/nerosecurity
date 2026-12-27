@@ -80,12 +80,12 @@ I I I     N = note block
 The alarm needs no power, so it works on a server without a power mod. **Sneak and use** it to open
 **"What should this alarm do?"** (OFFICER or higher).
 
-**When this happens** (all ticked on a new alarm):
+**When this happens** (all ticked on a new alarm, except Turret started shooting):
 
 - Breaches: Laser grid tripped, Motion detected, Door forced, Chest forced, Device broken, Force field
-  attacked, Force field overloaded.
+  attacked, Force field overloaded, Turret started shooting.
 - Denied access: Door access denied, Chest access denied, Keycard rejected.
-- System: Power lost.
+- System: Power lost, Device broken by raiders.
 
 **Do this:**
 

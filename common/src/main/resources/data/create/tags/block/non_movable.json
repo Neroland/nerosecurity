@@ -11,6 +11,9 @@
     "nerosecurity:security_camera",
     "nerosecurity:security_door",
     "nerosecurity:security_hub",
-    "nerosecurity:security_monitor"
+    "nerosecurity:security_monitor",
+    "nerosecurity:bolt_turret",
+    "nerosecurity:arc_turret",
+    "nerosecurity:suppressor"
   ]
 }

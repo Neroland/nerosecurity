@@ -29,6 +29,7 @@ class LinkEventMapperTest {
             Map.entry(SecurityEventType.MOTION_DETECTED, LinkAlert.Severity.WARN),
             Map.entry(SecurityEventType.POWER_LOST, LinkAlert.Severity.WARN),
             Map.entry(SecurityEventType.FIELD_COLLAPSED, LinkAlert.Severity.WARN),
+            Map.entry(SecurityEventType.DEVICE_WORN_OUT, LinkAlert.Severity.CRITICAL),
             Map.entry(SecurityEventType.LOCKDOWN_ENTERED, LinkAlert.Severity.CRITICAL),
             Map.entry(SecurityEventType.LOCKDOWN_EXITED, LinkAlert.Severity.INFO),
             Map.entry(SecurityEventType.LOCKDOWN_AUTO_RELEASED, LinkAlert.Severity.INFO),
@@ -66,7 +67,7 @@ class LinkEventMapperTest {
                 assertTrue(mapped.isEmpty(), type.name() + " must never reach the link bus");
             }
         }
-        for (SecurityEventType never : EnumSet.of(SecurityEventType.CAMERA_MEMBER_SEEN, SecurityEventType.DOOR_OPENED,
+        for (SecurityEventType never : EnumSet.of(SecurityEventType.TURRET_ENGAGED, SecurityEventType.CAMERA_MEMBER_SEEN, SecurityEventType.DOOR_OPENED,
                 SecurityEventType.CHEST_OPENED, SecurityEventType.CHEST_CHANGED, SecurityEventType.LOG_READ,
                 SecurityEventType.AUDIT_PURGED, SecurityEventType.KEYCARD_WRITTEN, SecurityEventType.KEYCARD_CLONED,
                 SecurityEventType.KEYCARD_WIPED)) {

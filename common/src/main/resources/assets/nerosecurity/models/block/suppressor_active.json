@@ -1,0 +1,6 @@
+{
+  "parent": "nerosecurity:block/suppressor",
+  "textures": {
+    "ring": "nerosecurity:block/turret_ring_active"
+  }
+}

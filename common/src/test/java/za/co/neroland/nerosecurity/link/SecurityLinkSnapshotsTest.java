@@ -73,7 +73,7 @@ class SecurityLinkSnapshotsTest {
     void installationsForAnOwnerAreFullAndClean() {
         SecurityLinkSnapshots s = setup();
         JsonObject out = s.snapshot(owner, "installations", Map.of());
-        assertEquals(1, out.get("schema_version").getAsInt());
+        assertEquals(2, out.get("schema_version").getAsInt());
         assertEquals("off", out.getAsJsonObject("actions").get("lockdown").getAsString(), "remote lockdown ships off");
         JsonObject row = out.getAsJsonArray("installations").get(0).getAsJsonObject();
         assertEquals("owner", row.get("role").getAsString());

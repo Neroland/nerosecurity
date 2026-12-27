@@ -32,6 +32,7 @@ import za.co.neroland.nerosecurity.field.FieldShape;
  *           -22  ===== [door] ========= [blast] ======== [door] =====   door wall, camera
  *           -21  /////////////////// hazard threshold ///////////////////
  *                |rack|          alarm post (0,-17)                |rack|
+ *                turrets at dz -19, west of the doors: suppressor (-13), arc (-11), bolt (-9)
  *           -13  |item|   programmer   [HUB on plinth]   monitor   |card|
  *            -8  |rack|               secure chest                 |rack|
  *            -4  |    |                                            |    |
@@ -142,6 +143,10 @@ public final class GalleryLayout {
     public static final Offset DOOR_LEVER = new Offset(5, 2, THRESHOLD_DZ);
     /** The camera that watches the plaza, mounted on the door wall's south face. */
     public static final Offset PLAZA_CAMERA = new Offset(10, 3, THRESHOLD_DZ);
+
+    /** The three turrets that guard the doors, in {@code TurretKind} order: bolt, arc, suppressor. */
+    public static final List<Offset> TURRETS =
+            List.of(new Offset(-9, 1, -19), new Offset(-11, 1, -19), new Offset(-13, 1, -19));
 
     // --- the two pavilions ---------------------------------------------------------------------------
 
@@ -398,6 +403,7 @@ public final class GalleryLayout {
         out.add(SECURITY_DOOR_CLOSED);
         out.add(BLAST_DOOR);
         out.add(SECURITY_DOOR_OPEN);
+        out.addAll(TURRETS);
         out.add(PLAZA_CAMERA);
         out.add(CORRIDOR_CAMERA);
         out.add(FIELD_WALL_EMITTER);

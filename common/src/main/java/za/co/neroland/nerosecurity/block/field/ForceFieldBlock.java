@@ -45,6 +45,7 @@ import za.co.neroland.nerosecurity.client.ClientFieldPassability;
 import za.co.neroland.nerosecurity.config.NeroSecurityConfig;
 import za.co.neroland.nerosecurity.installation.Installation;
 import za.co.neroland.nerosecurity.registry.FieldRegistrations;
+import za.co.neroland.nerosecurity.registry.SecurityTags;
 import za.co.neroland.nerosecurity.platform.VersionCompat;
 
 /**
@@ -237,6 +238,9 @@ public class ForceFieldBlock extends BaseEntityBlock {
             return;
         }
         Entity owner = projectile.getOwner();
+        if (SecurityTags.is(owner, SecurityTags.RAIDERS) && !NeroSecurityConfig.isRaidersWearDevices()) {
+            return;
+        }
         UUID shooter = owner instanceof Player player ? player.getUUID() : null;
         emitter.absorb(LoadSource.PROJECTILE, shooter, 0.0D, 0);
     }

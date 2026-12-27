@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "A": "minecraft:amethyst_shard",
+    "E": "minecraft:ender_pearl",
+    "R": "minecraft:redstone",
+    "S": "minecraft:smooth_stone",
+    "B": "minecraft:iron_block"
+  },
+  "pattern": [
+    "AEA",
+    "IRI",
+    "SBS"
+  ],
+  "result": {
+    "id": "nerosecurity:suppressor",
+    "count": 1
+  }
+}

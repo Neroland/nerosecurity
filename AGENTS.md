@@ -7,21 +7,27 @@
 ## The mod
 
 - **NeroSecurity** — part of the Neroland sci-fi Minecraft mod ecosystem, built on **Neroland Core**.
-  **Status: 0.5.0-beta.1, Stages 0–8 implemented (access resolver, installations and hub, keycards and
-  programmer, doors and secure chest, sensors, alarms, audit log and lockdown, force fields and optional
-  integrations, models/BERs/screens, privacy controls, NeroLink link module, docs). The latest changes
-  are uncommitted; nothing is tagged or released.** The owner still runs the in-game verification.
   Add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerosecurity`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerosecurity`. Author: **Neroland**.
-- Version: **0.17.0** (`mod_version` in `gradle.properties`; untagged). Core pin 1.37.3.
+- Version: **0.18.0** (`mod_version` in `gradle.properties`). Core pin 1.39.0.
+- **Turrets and wear (0.18.0).** `turret/` holds the pure, tested rules (`TurretKind` stats, `TurretMath` modules,
+  `TurretTargeting` who may be shot, `DeviceHealth` wear and repair, `ScanBudget` scans per tick, `ClaimCells`);
+  `block/turret/TurretBlockEntity` is the one block entity of all three. It is `FACING` six ways (floor = UP). Never load a
+  chunk, never break a block, never store, log or publish a target or a player: `TURRET_ENGAGED`, `DEVICE_WORN_OUT` and
+  `DEVICE_REPAIRED` have no actor. Players are targets only with `turretsTargetPlayers`, in a lockdown, without access
+  (`AccessResolver.OUTSIDE_LOCKDOWN`) and with PvP on. Creatures of other mods that must be spared go in the entity type tag
+  `nerosecurity:turret_never` as optional entries; raiders are Core's `neroland:raiders`. `block/DeviceWear` is shared with
+  the field emitter; a block with a screen lets Core's Field Repair Kit through first. The Gatehouse gets no turret: a
+  colony-built one has no owner. Head models come from `tools/gen_turret_models.py` (`--check`), textures from
+  `tools/gen_security_textures.py`.
 - **Demo exhibit (0.17.0).** `demo/NeroSecurityDemoModule` is the plot in Neroland Core's Nero Mods Demo world (`>=26.3`
   only), placed through `command/ExhibitBuilder` with the gallery's own helpers. Its installation has the tombstone owner
   and the saved `exhibit` mark (`Installation.isExhibit`): `AuditRecorder` withholds every actor for it and it opens no
   milestones. Every device a visitor can reach is PUBLIC, and there is no alarm. Check it with
   `:fabric:26.4.1:captureDemo` (shots in `fabric/src/gametest/resources/demo_shots.json`, images in `art/demo/`).
 - **Range is Core's (0.14.0).** NeroSecurity's own modules are Encryption, Hardness, Open Speed and Strength
-  (`upgrade/SecurityModule`). Laser nodes, cameras and force field emitters take Core's Range Module through
+  (`upgrade/SecurityModule`). Laser nodes, cameras, force field emitters and turrets take Core's Range Module through
   `SecurityModuleSlots`' Core types (`UpgradeModules.typeOf(stack) == UpgradeType.RANGE`, counted by
   `count(UpgradeType)`); Core's `LegacyIds` converts old `nerosecurity:range_module` stacks. Never re-add a
   NeroSecurity range module.

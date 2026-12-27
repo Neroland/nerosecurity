@@ -39,7 +39,7 @@ import za.co.neroland.nerosecurity.installation.SecurityInstallations;
 import za.co.neroland.nerosecurity.link.SecurityLinkAccess.Role;
 
 /**
- * NeroSecurity's read-only link sections ({@code SCHEMA_VERSION = 1}): {@code installations}, {@code events},
+ * NeroSecurity's read-only link sections ({@code SCHEMA_VERSION = 2}): {@code installations}, {@code events},
  * {@code devices}, the legacy {@code log} summary and the public {@code wiki}.
  *
  * <h2>What a section may contain</h2>

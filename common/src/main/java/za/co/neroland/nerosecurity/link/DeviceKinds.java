@@ -23,7 +23,7 @@ public final class DeviceKinds {
     /** Every kind the link module names; anything else is {@link #OTHER}. */
     public static final List<String> KINDS = List.of("security_door", "blast_door", "laser_grid_node",
             "security_camera", "alarm", "secure_chest", "force_field_emitter", "keycard_programmer",
-            "security_monitor");
+            "security_monitor", "bolt_turret", "arc_turret", "suppressor");
     public static final String OTHER = "other";
 
     private static final String LABEL_PREFIX = "link.nerosecurity.device.";
@@ -45,7 +45,7 @@ public final class DeviceKinds {
     }
 
     /**
-     * {@code {doors, fields, lasers, cameras, alarms, chests, other, total}}; doors are security and blast
+     * {@code {doors, fields, lasers, cameras, alarms, chests, turrets, other, total}}; doors are security and blast
      * doors, {@code other} is everything else (programmers, monitors, unknown ids), {@code total} every device.
      */
     public static JsonObject counts(Map<DevicePos, Identifier> devices) {
@@ -55,6 +55,7 @@ public final class DeviceKinds {
         int cameras = 0;
         int alarms = 0;
         int chests = 0;
+        int turrets = 0;
         int other = 0;
         for (Identifier id : devices.values()) {
             switch (kind(id)) {
@@ -64,6 +65,7 @@ public final class DeviceKinds {
                 case "security_camera" -> cameras++;
                 case "alarm" -> alarms++;
                 case "secure_chest" -> chests++;
+                case "bolt_turret", "arc_turret", "suppressor" -> turrets++;
                 default -> other++;
             }
         }
@@ -74,6 +76,7 @@ public final class DeviceKinds {
         out.addProperty("cameras", cameras);
         out.addProperty("alarms", alarms);
         out.addProperty("chests", chests);
+        out.addProperty("turrets", turrets);
         out.addProperty("other", other);
         out.addProperty("total", devices.size());
         return out;
@@ -126,6 +129,9 @@ public final class DeviceKinds {
             case "force_field_emitter" -> "Field %s";
             case "keycard_programmer" -> "Programmer %s";
             case "security_monitor" -> "Monitor %s";
+            case "bolt_turret" -> "Bolt turret %s";
+            case "arc_turret" -> "Arc turret %s";
+            case "suppressor" -> "Suppressor %s";
             default -> "Device %s";
         };
     }

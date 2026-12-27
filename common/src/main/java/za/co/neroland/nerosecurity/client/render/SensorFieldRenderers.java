@@ -10,13 +10,15 @@ import za.co.neroland.nerosecurity.client.render.alarm.AlarmBeaconRenderer;
 import za.co.neroland.nerosecurity.client.render.camera.SecurityCameraRenderer;
 import za.co.neroland.nerosecurity.client.render.field.ForceFieldEmitterRenderer;
 import za.co.neroland.nerosecurity.client.render.laser.LaserBeamRenderer;
+import za.co.neroland.nerosecurity.client.render.turret.TurretRenderer;
 import za.co.neroland.nerosecurity.registry.AlarmRegistrations;
 import za.co.neroland.nerosecurity.registry.CameraRegistrations;
 import za.co.neroland.nerosecurity.registry.FieldRegistrations;
 import za.co.neroland.nerosecurity.registry.LaserRegistrations;
+import za.co.neroland.nerosecurity.registry.TurretRegistrations;
 
 /**
- * The sensor and field renderer group: laser grid node, security camera, alarm and force field emitter. The force
+ * The sensor and field renderer group: laser grid node, security camera, alarm, force field emitter and turret. The force
  * field block itself has no renderer (its motion is an animated texture strip, and lockdown swaps its model).
  *
  * <p>Loader client init passes {@code SensorFieldRenderers::register} to
@@ -27,7 +29,7 @@ public final class SensorFieldRenderers {
     private SensorFieldRenderers() {
     }
 
-    /** Registers the four renderers of this group into the loader's sink. */
+    /** Registers the renderers of this group into the loader's sink. */
     public static void register(ClientBlockEntityRenderers.Sink sink) {
         if (sink == null) {
             return;
@@ -36,6 +38,7 @@ public final class SensorFieldRenderers {
         sink.register(CameraRegistrations.SECURITY_CAMERA_ENTITY.get(), context -> new SecurityCameraRenderer());
         sink.register(AlarmRegistrations.ALARM_BLOCK_ENTITY.get(), context -> new AlarmBeaconRenderer());
         sink.register(FieldRegistrations.EMITTER_BE.get(), context -> new ForceFieldEmitterRenderer());
+        sink.register(TurretRegistrations.TURRET_BE.get(), context -> new TurretRenderer());
     }
 
     /**

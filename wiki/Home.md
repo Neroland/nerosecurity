@@ -2,7 +2,7 @@
 
 Fabric supports Minecraft 1.20 through 1.20.6. Forge supports 1.20 through 1.20.4 and 1.20.6. NeoForge supports 1.20.2 through 1.20.6, with the Forge jar for legacy NeoForge 1.20.1.
 Later builds cover 1.21.1 through 26.4 on all three loaders.
-Use Neroland Core 1.37.3 or newer (below 2.0) for the same Minecraft version and loader.
+Use Neroland Core 1.39.0 or newer (below 2.0) for the same Minecraft version and loader.
 
 
 Player- and contributor-facing documentation for **NeroSecurity**, part of the Neroland ecosystem.
@@ -10,13 +10,15 @@ Built on **Neroland Core**.
 
 NeroSecurity lets you protect a base. A **Security Hub** controls an **installation**: who its owners
 and members are, which devices answer to it, and whether it is in lockdown. Doors, chests, keycards,
-laser grids, cameras, alarms and force fields all ask the hub's installation the same question: is
+laser grids, cameras, alarms, force fields and turrets all ask the hub's installation the same question: is
 this player allowed here? The server answers it every time, and any refusal wins.
+
+Turrets shoot the hostile mobs that come too close, and raiders wear your defences down until you repair them.
 
 Bases stay raidable. Anyone can break every device except the hub, force fields overload under fire, and
 nothing makes a door unbreakable. Owners are never locked out of their own base.
 
-> **Status:** version `0.17.0`. Some textures are still simple placeholders.
+> **Status:** version `0.18.0`. Some textures are still simple placeholders.
 
 ## Contents
 
@@ -30,6 +32,7 @@ nothing makes a door unbreakable. Owners are never locked out of their own base.
 - [Sensors and Alarms](Sensors-and-Alarms.md) — laser grids, cameras, alarms, the monitor and the log
 - [Lockdown](Lockdown.md) — sealing a whole installation, and alarm lockdowns
 - [Force Fields](Force-Fields.md) — emitters, power, overload and the raid-server preset
+- [Turrets](Turrets.md) — three turrets, what they shoot, modules, damage and repair
 - [NeroLink App and Notifications](Companion-App.md) — the companion app and phone notifications
 - [Maps](Maps.md) — your installations on a map, their cards and located alarm alerts
 - [Blocks and Screens](Blocks-and-Screens.md) — every block, item, recipe, tooltip and screen

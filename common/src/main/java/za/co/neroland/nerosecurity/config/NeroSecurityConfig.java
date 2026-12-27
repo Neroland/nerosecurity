@@ -411,6 +411,42 @@ public final class NeroSecurityConfig {
             "fieldBreachEventCooldownTicks", 200, 20, 6000, true,
             "One force-field-attacked event per attacker per emitter per this many ticks.");
 
+    // --- turrets and wear (server-authoritative) ------------------------------
+
+    private static final ConfigValue<Boolean> TURRETS_ENABLED = SCHEMA.bool(
+            "turretsEnabled", true, true,
+            "-- Turrets -- Whether turrets work. Off: every turret stands still and keeps what is inside it.");
+
+    private static final ConfigValue<Boolean> TURRETS_TARGET_PLAYERS = SCHEMA.bool(
+            "turretsTargetPlayers", false, true,
+            "Whether turrets may shoot players. Even when on, only during a lockdown, only people without access to the "
+                    + "installation, never an owner or a member, and only where the server allows PvP.");
+
+    private static final ConfigValue<Integer> TURRET_RANGE = SCHEMA.intRange(
+            "turretRange", 12, 4, 32, true,
+            "Range of a turret without Range Modules, in blocks. An Arc Turret reaches half as far.");
+
+    private static final ConfigValue<Integer> TURRET_MAX_RANGE = SCHEMA.intRange(
+            "turretMaxRange", 24, 4, 32, true,
+            "Longest range of a turret with Range Modules (+3 blocks each).");
+
+    private static final ConfigValue<Integer> MAX_TURRETS_PER_INSTALLATION = SCHEMA.intRange(
+            "maxTurretsPerInstallation", 16, 0, 256, true,
+            "Most turrets linked to one installation. Turrets that are already linked stay linked.");
+
+    private static final ConfigValue<Integer> TURRET_SCANS_PER_TICK = SCHEMA.intRange(
+            "turretScansPerTick", 8, 1, 256, true,
+            "Most turrets that look for a target in one server tick, over the whole server. The others wait a tick.");
+
+    private static final ConfigValue<Double> TURRET_DAMAGE_MULTIPLIER = SCHEMA.doubleRange(
+            "turretDamageMultiplier", 1.0, 0.0, 20.0, true,
+            "Multiplier for the damage of Bolt Turrets and Arc Turrets.");
+
+    private static final ConfigValue<Boolean> RAIDERS_WEAR_DEVICES = SCHEMA.bool(
+            "raidersWearDevices", true, true,
+            "Whether raiders (the entity type tag for raiders) wear down turrets, force field emitters and force fields "
+                    + "they stand next to or shoot at. A worn-out device stops until it is repaired; it is never destroyed.");
+
     // --- NeroLink (server-authoritative) --------------------------------------
 
     private static final ConfigValue<Boolean> LINK_MODULE_ENABLED = SCHEMA.bool(
@@ -870,6 +906,38 @@ public final class NeroSecurityConfig {
         public String jsonName() {
             return name().toLowerCase(java.util.Locale.ROOT);
         }
+    }
+
+    public static boolean isTurretsEnabled() {
+        return TURRETS_ENABLED.get();
+    }
+
+    public static boolean isTurretsTargetPlayers() {
+        return TURRETS_TARGET_PLAYERS.get();
+    }
+
+    public static int turretRange() {
+        return TURRET_RANGE.get();
+    }
+
+    public static int turretMaxRange() {
+        return TURRET_MAX_RANGE.get();
+    }
+
+    public static int maxTurretsPerInstallation() {
+        return MAX_TURRETS_PER_INSTALLATION.get();
+    }
+
+    public static int turretScansPerTick() {
+        return TURRET_SCANS_PER_TICK.get();
+    }
+
+    public static double turretDamageMultiplier() {
+        return TURRET_DAMAGE_MULTIPLIER.get();
+    }
+
+    public static boolean isRaidersWearDevices() {
+        return RAIDERS_WEAR_DEVICES.get();
     }
 
     public static boolean isLinkModuleEnabled() {

@@ -23,6 +23,7 @@ import za.co.neroland.nerosecurity.block.camera.CameraEnergyAccess;
 import za.co.neroland.nerosecurity.block.chest.GatedChestAccess;
 import za.co.neroland.nerosecurity.block.chest.SecureChestBlockEntity;
 import za.co.neroland.nerosecurity.block.laser.LaserEnergyAccess;
+import za.co.neroland.nerosecurity.energy.TurretEnergyAccess;
 import za.co.neroland.nerosecurity.energy.DoorEnergyAccess;
 import za.co.neroland.nerosecurity.energy.FieldEnergyAccess;
 import za.co.neroland.nerosecurity.registry.CameraRegistrations;
@@ -30,6 +31,7 @@ import za.co.neroland.nerosecurity.registry.ChestRegistrations;
 import za.co.neroland.nerosecurity.registry.DoorRegistrations;
 import za.co.neroland.nerosecurity.registry.FieldRegistrations;
 import za.co.neroland.nerosecurity.registry.LaserRegistrations;
+import za.co.neroland.nerosecurity.registry.TurretRegistrations;
 
 /**
  * NeoForge capability wiring: Core's shared energy capability on both doors (every part of a door, not
@@ -69,6 +71,19 @@ public final class NeoForgeCapabilities {
         event.registerBlockEntity(NeoForgeEnergyLookup.ENERGY, FieldRegistrations.EMITTER_BE.get(),
                 (be, side) -> FieldEnergyAccess.of(be, side));
 
+        // Turrets: insert-only power, and bolts in from any side, never out.
+        event.registerBlockEntity(NeoForgeEnergyLookup.ENERGY, TurretRegistrations.TURRET_BE.get(),
+                (be, side) -> TurretEnergyAccess.of(be, side));
+        //? if >=1.21.9 {
+        event.registerBlockEntity(Capabilities.Item.BLOCK, TurretRegistrations.TURRET_BE.get(),
+                (be, side) -> new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(be,
+                        side == null ? Direction.UP : side));
+        //?} else {
+        /*event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TurretRegistrations.TURRET_BE.get(),
+                (be, side) -> new net.neoforged.neoforge.items.wrapper.SidedInvWrapper(be,
+                        side == null ? Direction.UP : side));
+        *///?}
+
         // Secure chest: always sided (an unsided query is treated as UP), always gated.
         //? if >=1.21.9 {
         event.registerBlockEntity(Capabilities.Item.BLOCK, ChestRegistrations.SECURE_CHEST_BLOCK_ENTITY.get(),
@@ -102,6 +117,8 @@ public final class NeoForgeCapabilities {
             energy = side -> CameraEnergyAccess.of(cast(be), side);
         } else if (type == FieldRegistrations.EMITTER_BE.get()) {
             energy = side -> FieldEnergyAccess.of(cast(be), side);
+        } else if (type == TurretRegistrations.TURRET_BE.get()) {
+            energy = side -> TurretEnergyAccess.of(cast(be), side);
         }
         boolean chest = be instanceof SecureChestBlockEntity;
         if (energy == null && !chest) {
@@ -120,6 +137,12 @@ public final class NeoForgeCapabilities {
                 if (cap == net.neoforged.neoforge.common.capabilities.Capabilities.ITEM_HANDLER && chest) {
                     return net.neoforged.neoforge.common.util.LazyOptional.<IItemHandler>of(() -> new GatedChestItemHandler(
                             (SecureChestBlockEntity) be, side == null ? Direction.UP : side)).cast();
+                }
+                if (cap == net.neoforged.neoforge.common.capabilities.Capabilities.ITEM_HANDLER
+                        && be instanceof za.co.neroland.nerosecurity.block.turret.TurretBlockEntity turret) {
+                    return net.neoforged.neoforge.common.util.LazyOptional.<IItemHandler>of(
+                            () -> new net.neoforged.neoforge.items.wrapper.SidedInvWrapper(turret,
+                                    side == null ? Direction.UP : side)).cast();
                 }
                 return net.neoforged.neoforge.common.util.LazyOptional.empty();
             }

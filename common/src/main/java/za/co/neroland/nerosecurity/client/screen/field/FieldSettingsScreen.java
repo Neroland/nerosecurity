@@ -340,11 +340,19 @@ public class FieldSettingsScreen extends SecurityScreen<FieldMenu> {
         } else {
             text = Component.translatable(row.key());
         }
+        int condition = snap == null ? 100 : menu.conditionPercent();
+        if (condition <= 0) {
+            text = Component.translatable("turret.nerosecurity.state.broken");
+        } else if (condition < 100) {
+            text = Component.translatable("device.nerosecurity.condition.row", condition, text);
+        }
         int room = W - 2 * PAD;
-        StatusDot.drawGlyph(g, x + PAD, y + STATE_Y + 1, row.status());
+        StatusDot.drawGlyph(g, x + PAD, y + STATE_Y + 1, condition <= 0 ? Status.BAD : row.status());
         int tx = x + PAD + StatusDot.SIZE + 4;
         WidgetText.drawFitted(g, font, text, tx, y + STATE_Y, room - (StatusDot.SIZE + 4), WidgetColours.TEXT);
-        if (WidgetText.overflows(font, text, room - (StatusDot.SIZE + 4))) {
+        if (condition < 100) {
+            explain(g, x + PAD, y + STATE_Y, room, 9, Component.translatable("device.nerosecurity.condition.hint"));
+        } else if (WidgetText.overflows(font, text, room - (StatusDot.SIZE + 4))) {
             explain(g, x + PAD, y + STATE_Y, room, 9, text);
         }
 

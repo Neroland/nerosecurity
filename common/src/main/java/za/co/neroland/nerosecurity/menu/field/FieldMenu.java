@@ -65,7 +65,9 @@ public class FieldMenu extends AbstractContainerMenu {
     public static final int DATA_FLAGS = 13;
     /** Field blocks actually placed (next to {@link #DATA_AREA}, the count the shape asks for). */
     public static final int DATA_PLACED = 14;
-    public static final int DATA_COUNT = 15;
+    /** Condition, 0-100: raiders wear the emitter down. */
+    public static final int DATA_CONDITION = 15;
+    public static final int DATA_COUNT = 16;
 
     public static final int FLAG_LINKED = 1;
     public static final int FLAG_LOCKDOWN = 2;
@@ -150,6 +152,7 @@ public class FieldMenu extends AbstractContainerMenu {
                     case DATA_RANGE -> emitter.range();
                     case DATA_FLAGS -> flags(emitter);
                     case DATA_PLACED -> Math.min(0x7FFF, emitter.projectedCount());
+                    case DATA_CONDITION -> emitter.wear().health().percent();
                     default -> 0;
                 };
             }
@@ -232,6 +235,11 @@ public class FieldMenu extends AbstractContainerMenu {
     /** Field blocks actually placed; fewer than {@link #area()} means holes (junk, water, a claim, an entity). */
     public int placed() {
         return Math.max(0, data.get(DATA_PLACED));
+    }
+
+    /** 0 (broken) to 100. */
+    public int conditionPercent() {
+        return Math.max(0, Math.min(100, data.get(DATA_CONDITION)));
     }
 
     public int range() {
