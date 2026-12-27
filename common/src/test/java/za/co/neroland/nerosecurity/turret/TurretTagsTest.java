@@ -21,9 +21,8 @@ class TurretTagsTest {
 
     private static Set<String> ids(String tag) throws IOException {
         Set<String> ids = new HashSet<>();
-        String path = "/data/nerosecurity/tags/entity_type/" + tag + ".json";
-        try (InputStream in = TurretTagsTest.class.getResourceAsStream(path)) {
-            assertTrue(in != null, path);
+        try (InputStream in = open(tag)) {
+            assertTrue(in != null, tag);
             JsonObject root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
             assertFalse(root.get("replace").getAsBoolean(), tag);
             for (JsonElement entry : root.getAsJsonArray("values")) {
@@ -34,6 +33,13 @@ class TurretTagsTest {
             }
         }
         return ids;
+    }
+
+    /** The folder is {@code entity_types} below Minecraft 1.21; the build renames it. */
+    private static InputStream open(String tag) {
+        InputStream in = TurretTagsTest.class.getResourceAsStream("/data/nerosecurity/tags/entity_type/" + tag + ".json");
+        return in != null ? in
+                : TurretTagsTest.class.getResourceAsStream("/data/nerosecurity/tags/entity_types/" + tag + ".json");
     }
 
     @Test
