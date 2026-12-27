@@ -9,6 +9,8 @@ import net.minecraft.world.entity.EntityType;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.entity.EntityTags;
+
 import za.co.neroland.nerosecurity.NeroSecurityCommon;
 
 /** NeroSecurity's own tags that are not tied to one device family. */
@@ -25,8 +27,7 @@ public final class SecurityTags {
      * The ecosystem's raiders (Neroland Core's {@code neroland:raiders}): they wear down turrets, field emitters and
      * fields, and every turret treats them as hostile.
      */
-    public static final TagKey<EntityType<?>> RAIDERS = TagKey.create(Registries.ENTITY_TYPE,
-            Identifier.fromNamespaceAndPath("neroland", "raiders"));
+    public static final TagKey<EntityType<?>> RAIDERS = EntityTags.RAIDERS;
 
     /** Never a turret's target, whatever its lists say: villagers, golems, residents, companions, livestock. */
     public static final TagKey<EntityType<?>> TURRET_NEVER = TagKey.create(Registries.ENTITY_TYPE,

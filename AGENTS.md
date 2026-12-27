@@ -10,7 +10,7 @@
   Add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerosecurity`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerosecurity`. Author: **Neroland**.
-- Version: **0.18.0** (`mod_version` in `gradle.properties`). Core pin 1.38.1.
+- Version: **0.18.0** (`mod_version` in `gradle.properties`). Core pin 1.39.0.
 - **Turrets and wear (0.18.0).** `turret/` holds the pure, tested rules (`TurretKind` stats, `TurretMath` modules,
   `TurretTargeting` who may be shot, `DeviceHealth` wear and repair, `ScanBudget` scans per tick, `ClaimCells`);
   `block/turret/TurretBlockEntity` is the one block entity of all three. It is `FACING` six ways (floor = UP). Never load a
