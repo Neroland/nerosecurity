@@ -33,7 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A force field emitter's screen shows its condition.
 - Requires Neroland Core 1.39.0.
-- Builds against NeroEconomy 0.15.0, NeroFactions 0.15.0, NeroColonies 1.9.0 and Nerospace 2.23.1.
+- Builds against NeroEconomy 0.15.0, NeroFactions 0.15.0, NeroColonies 1.10.0 and Nerospace 2.24.0.
 - Updated the Neroland build plugins to 0.6.3 and NeoForge to its latest build.
 
 ### Fixed
