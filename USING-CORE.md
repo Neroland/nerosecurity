@@ -2,8 +2,8 @@
 
 Every Neroland Core surface this mod actually consumes, checked against the `za.co.neroland.nerolandcore`
 imports in `common/src` and the three loader source trees. NeroSecurity compiles against
-**Neroland Core 1.39.0** and floors every loader manifest at that compiled version
-(`[1.39.0,2.0)` on NeoForge/Forge, `>=1.39.0 <2.0.0` on Fabric), so an older Core is refused by
+**Neroland Core 1.39.2** and floors every loader manifest at that compiled version
+(`[1.39.2,2.0)` on NeoForge/Forge, `>=1.39.2 <2.0.0` on Fabric), so an older Core is refused by
 the loader with a clear message instead of failing later with a missing-method error.
 
 ## Getting Core at build time

@@ -7,8 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-28
+
 ### Changed
 
+- Block textures have new, slightly brighter shading. Every block keeps its own colours. The
+  Security Monitor and Keycard Programmer screens, laser beams, force fields, the alarm's lit dome and light beam, and
+  the small status lights on devices look the same as before.
+- Requires Neroland Core 1.39.2.
+- For contributors: block textures are finished by `tools/neroland_style.py` (`--check`), and
+  `tools/gen_security_textures.py` writes them through it.
 - For contributors: the Run, Debug and Server tasks in the workspace now build the Neroland mods they need before the game
   starts, through `tools/launch.py`, and the Fabric jars Gradle asks for whichever loader you start. They also cover
   Minecraft 26.4.1.

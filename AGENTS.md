@@ -10,7 +10,7 @@
   Add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerosecurity`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerosecurity`. Author: **Neroland**.
-- Version: **0.18.0** (`mod_version` in `gradle.properties`). Core pin 1.39.0.
+- Version: **0.19.0** (`mod_version` in `gradle.properties`). Core pin 1.39.2.
 - **Turrets and wear (0.18.0).** `turret/` holds the pure, tested rules (`TurretKind` stats, `TurretMath` modules,
   `TurretTargeting` who may be shot, `DeviceHealth` wear and repair, `ScanBudget` scans per tick, `ClaimCells`);
   `block/turret/TurretBlockEntity` is the one block entity of all three. It is `FACING` six ways (floor = UP). Never load a
@@ -111,6 +111,9 @@
 
 - **Resources are HAND-AUTHORED in `common/src/main/resources`** — the multiloader does not run datagen.
   Validate JSON after edits.
+- **Block textures go through `tools/neroland_style.py`** (`save_block` in a generator, `--check` for drift; needs Pillow).
+  It keeps every pixel's colour and only changes shading, and leaves screens, see-through textures and natural
+  blocks as drawn. Never run a hue change over a block. `tools/gen_security_textures.py` draws and writes them through it.
 - **Platform seams via ServiceLoader (no Architectury).** Put loader-agnostic code in `common/`; ship one
   impl per loader plus a `META-INF/services` entry. Keep `common/` free of `net.neoforged.*` /
   `net.fabricmc.*` / `net.minecraftforge.*` imports.
