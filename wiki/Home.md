@@ -2,7 +2,7 @@
 
 Fabric supports Minecraft 1.20 through 1.20.6. Forge supports 1.20 through 1.20.4 and 1.20.6. NeoForge supports 1.20.2 through 1.20.6, with the Forge jar for legacy NeoForge 1.20.1.
 Later builds cover 1.21.1 through 26.4 on all three loaders.
-Use Neroland Core 1.39.0 or newer (below 2.0) for the same Minecraft version and loader.
+Use Neroland Core 1.39.2 or newer (below 2.0) for the same Minecraft version and loader.
 
 
 Player- and contributor-facing documentation for **NeroSecurity**, part of the Neroland ecosystem.
@@ -18,7 +18,7 @@ Turrets shoot the hostile mobs that come too close, and raiders wear your defenc
 Bases stay raidable. Anyone can break every device except the hub, force fields overload under fire, and
 nothing makes a door unbreakable. Owners are never locked out of their own base.
 
-> **Status:** version `0.18.0`. Some textures are still simple placeholders.
+> **Status:** version `0.19.0`. Some textures are still simple placeholders.
 
 ## Contents
 

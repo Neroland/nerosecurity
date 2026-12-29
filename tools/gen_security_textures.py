@@ -4,8 +4,10 @@
 Ported from NeroTech's tools/gen_textures.py (same primitives: rng_for, new_img, noise_fill, 2px bevel,
 rivets, recess, led, haz_band, additive-only save with --force). Differences:
 
-* No Pillow. PNGs are written (and read back by --check) with the standard library only (zlib + struct),
-  so the generator and the CI check run on any Python 3.8+ with nothing installed.
+* Pillow only to finish block textures. The painters, the item PNGs and --check use the standard library alone
+  (zlib + struct), so --check runs on any Python 3.8+ with nothing installed.
+* Block textures are written through tools/neroland_style.py (save_block), the shading step every Neroland mod
+  shares. Never write a block PNG around it. Names in TINTED are marked as finished and keep their drawn shading.
 * One script also writes the .png.mcmeta files for the animated strips (screens 8 frames, fields 16).
 * Deterministic: every painter seeds its RNG from the texture name, so re-runs are byte-identical.
 * ADDITIVE-ONLY: save() skips any PNG that already exists; pass --force to replace the set (the one-shot
@@ -18,10 +20,11 @@ usage: python tools/gen_security_textures.py [--force] [--only NAME[,NAME...]] [
   --force   overwrite existing PNGs
   --only    paint a subset (names as in MANIFEST, without folder)
   --check   paint nothing; verify every texture in MANIFEST exists, is 32 px wide, has >= 6 distinct
-            colours and, for animated names, has height = 32 x frames and a sibling .mcmeta (static
-            names: height 32). Exit 1 on any miss. Also lists PNGs no MANIFEST entry owns (dead files).
+            colours, is finished with the block style (block textures) and, for animated names, has height =
+            32 x frames and a sibling .mcmeta (static names: height 32). Exit 1 on any miss. Also lists PNGs no MANIFEST entry owns (dead files).
 """
 import hashlib
+import io
 import json
 import math
 import os
@@ -1156,6 +1159,39 @@ def _path(folder, name):
     return os.path.join(DIRS[folder], name + ".png")
 
 
+# Light sprites the renderers tint by vertex colour: written as drawn, because the tone curve would change their soft
+# falloff into a hard-edged disc.
+TINTED = {"security_led"}
+
+
+def _save(folder, name, path, img):
+    """Writes one texture; a block texture gets the shared Neroland shading and its mark on the way."""
+    data = png_bytes(img)
+    if folder == "block":
+        from PIL import Image  # only needed to write block textures
+        from neroland_style import MARK, VERSION, save_block
+        out = Image.open(io.BytesIO(data))
+        if name in TINTED:
+            out.info[MARK] = VERSION     # counts as finished, so save_block writes it as drawn
+        save_block(out, path)
+        return
+    with open(path, "wb") as f:      # truncate in place (no unlink)
+        f.write(data)
+
+
+def _is_finished(path):
+    """True when the PNG has the block style's text chunk (standard library only)."""
+    with open(path, "rb") as f:
+        data = f.read()
+    pos = 8
+    while pos + 8 <= len(data):
+        (length,) = struct.unpack(">I", data[pos:pos + 4])
+        if data[pos + 4:pos + 8] == b"tEXt" and data[pos + 8:pos + 8 + length].startswith(b"neroland:style\0"):
+            return True
+        pos += 12 + length
+    return False
+
+
 def _mcmeta_text(frames):
     return json.dumps(MCMETA[frames], indent=2) + "\n"
 
@@ -1173,8 +1209,7 @@ def paint(force, only):
             skipped += 1
         else:
             img = painter(0) if frames == 1 else strip(painter, frames)
-            with open(path, "wb") as f:      # truncate in place (no unlink)
-                f.write(png_bytes(img))
+            _save(folder, name, path, img)
             print("wrote", os.path.relpath(path, ROOT))
             wrote += 1
         if frames > 1:
@@ -1209,6 +1244,8 @@ def check():
         colours = len(set(pixels))
         if colours < MIN_COLOURS:
             problems.append("%s: %d distinct colours, need >= %d" % (rel, colours, MIN_COLOURS))
+        if folder == "block" and not _is_finished(path):
+            problems.append("%s: not finished (run tools/neroland_style.py)" % rel)
         meta = path + ".mcmeta"
         if frames > 1:
             if not os.path.isfile(meta):
